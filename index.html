@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모국어 전문가 매칭</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="이민자가 사는 나라에서 모국어로 일을 맡기는 전문가 매칭 플랫폼의 첫 버전. 호주 시드니에서 시작하고 캐나다, 미국, 한국이 다음 나라다. 요청을 한 번 적으면 AI가 정리하고 운영자가 검증된 전문가 최대 3명에게 전달한 뒤 견적을 한 장으로 비교해 알려 준다. 연락처는 고객이 고른 전문가에게만 전달하고, 이곳을 통해 일을 마친 고객의 후기와 완료 건수만 프로필에 싣는다. 한국어, 중국어, 베트남어 화면, 전문가 목록과 등록 양식, 견적·연결·후기를 기록하는 운영 데스크가 있다. Claude 밖에서 열면 자체 서버에 연결되는 공개판으로 동작하고, 운영 데스크는 운영자 로그인 뒤에 열린다.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Serif:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: the promise in the reader's own language beside one guided request card (write, choose, leave contact); language is the top-level switch */
+  --bg:#F1F3EE; --surface:#FFFFFF; --soft:#E7EBE4; --ink:#13231B; --muted:#56665D; --line:#D5DBD3; --field:#8B978E;
+  --gold:#F1C232; --stamp:#C3352A; --ok:#276F45; --warn:#8A5D0B; --err:#B3261E; --on-ink:#FFFFFF;
+  --font-display:'Noto Serif KR','Noto Serif SC','Noto Serif',Georgia,serif;
+  --font-body:'Be Vietnam Pro','IBM Plex Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --gutter:clamp(16px,4vw,48px);
+  --shadow-card:0 1px 2px rgba(19,35,27,.06),0 16px 32px -16px rgba(19,35,27,.22);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1613; --surface:#17201B; --soft:#202B25; --ink:#E7EEE8; --muted:#9BAAA1; --line:#2E3B34; --field:#66756C;
+    --gold:#D9AE2B; --stamp:#EB6E60; --ok:#6CC08B; --warn:#E0B354; --err:#F2857C; --on-ink:#0F1613;
+    --shadow-card:0 1px 2px rgba(0,0,0,.4),0 16px 32px -16px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#17201B; --soft:#202B25; --ink:#E7EEE8; --muted:#9BAAA1; --line:#2E3B34; --field:#66756C;
+  --gold:#D9AE2B; --stamp:#EB6E60; --ok:#6CC08B; --warn:#E0B354; --err:#F2857C; --on-ink:#0F1613;
+  --shadow-card:0 1px 2px rgba(0,0,0,.4),0 16px 32px -16px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+:root[lang="zh"]{
+  --font-display:'Noto Serif SC','Noto Serif KR','Noto Serif',serif;
+  --font-body:'Be Vietnam Pro','Noto Sans SC','IBM Plex Sans KR',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+claude-header{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--gutter);border-bottom:1px solid var(--line);--claude-font-family:var(--font-body)}
+.bar{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);min-width:0}
+.brand{display:flex;align-items:center;gap:var(--s2);min-height:40px;text-decoration:none;font-family:var(--font-display);font-weight:900;font-size:20px;letter-spacing:-.01em}
+.brand svg{width:30px;height:18px;flex:none}
+.nav{display:flex;gap:var(--s1);min-width:0}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s3);border-radius:8px;text-decoration:none;font-weight:500;color:var(--muted);white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current="page"]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+.nav .nav-op{margin-left:var(--s2);font-size:14px}
+.langpick{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s1);min-height:40px;padding:0 var(--s2) 0 var(--s3);border:1px solid var(--field);border-radius:10px;background:var(--surface)}
+.langpick svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.langpick select{width:auto;min-height:38px;padding:0 var(--s1);border:0;background:none;font-weight:500}
+
+main{padding:0 var(--gutter) var(--s8)}
+.view{max-width:1180px;margin:0 auto}
+.note-preview{max-width:1180px;margin:var(--s3) auto 0;font-size:14px;color:var(--muted)}
+
+/* request view */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head card" "more card";grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,64px);row-gap:var(--s5);padding-top:clamp(24px,5vw,64px)}
+.promise-head{grid-area:head}
+.promise-more{grid-area:more;display:grid;gap:var(--s5);align-content:start}
+.promise-head h1{font-family:var(--font-display);font-weight:900;font-size:clamp(2.25rem,5.4vw,3.75rem);line-height:1.12;letter-spacing:-.02em}
+.promise-head .mark{background:linear-gradient(transparent 68%,var(--gold) 68%,var(--gold) 94%,transparent 94%)}
+.promise-head .sub{margin-top:var(--s4);max-width:30em;font-size:18px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;align-items:flex-start}
+.stack button{display:flex;align-items:baseline;gap:var(--s3);min-height:44px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font-family:var(--font-display);font-weight:600;font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.3;color:var(--muted)}
+.stack button:hover{color:var(--ink)}
+.stack button:hover span{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.stack small{font-family:var(--font-body);font-weight:500;font-size:14px;min-width:5.5em}
+.soon{font-size:14px;color:var(--muted)}
+.trust{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);max-width:32em}
+.trust li{display:grid;grid-template-columns:20px 1fr;gap:var(--s3)}
+.trust svg{width:18px;height:18px;margin-top:4px;color:var(--ok)}
+
+.card{grid-area:card;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.8vw,32px);box-shadow:var(--shadow-card)}
+.steps{list-style:none;margin:0 0 var(--s5);padding:0;display:flex;gap:var(--s2);font-size:14px;color:var(--muted)}
+.steps li{display:flex;align-items:center;gap:var(--s2);flex:1 1 auto;min-width:0}
+.steps li:last-child{flex:0 1 auto}
+.steps li:not(:last-child)::after{content:"";flex:1;min-width:var(--s2);height:1px;background:var(--line)}
+.steps b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--field);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.steps span{white-space:nowrap}
+.steps li[data-state="now"]{color:var(--ink);font-weight:600}
+.steps li[data-state="now"] b{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.steps li[data-state="done"] b{background:var(--ok);border-color:var(--ok);color:var(--on-ink)}
+.step{display:grid;gap:var(--s4)}
+.step + .step{margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--line)}
+.card h2{font-family:var(--font-display);font-weight:900;font-size:24px;line-height:1.25}
+.step-title{font-family:var(--font-display);font-weight:900;font-size:20px;line-height:1.3}
+.titleblock{display:grid;gap:var(--s1)}
+.hint{font-size:14px;color:var(--muted)}
+.field{display:grid;gap:var(--s2);min-width:0}
+.field label,.lbl{font-size:14px;font-weight:600}
+.opt{font-weight:400;color:var(--muted)}
+input[type="text"],input[type="email"],input[type="password"],select,textarea{width:100%;min-width:0;min-height:48px;padding:var(--s3) var(--s4);border:1px solid var(--field);border-radius:10px;background:var(--surface)}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+textarea.short{min-height:80px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.langchecks[aria-invalid="true"]{box-shadow:none}
+.ferr{font-size:14px;color:var(--err)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.quick{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{display:inline-flex;align-items:center;gap:var(--s2);min-height:40px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--field);background:var(--surface);font-size:14px;font-weight:500;cursor:pointer}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.chip i{font-style:normal;font-variant-numeric:tabular-nums;opacity:.7}
+.details{display:grid;gap:var(--s4);padding:var(--s4);border-radius:12px;background:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--field)}
+.btn.ghost:hover{background:var(--soft);opacity:1}
+.btn.small{min-height:40px;padding:0 var(--s4);font-size:14px}
+.link{min-height:44px;padding:0;border:0;background:none;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.link[data-armed]{color:var(--err);font-weight:600}
+.gate{max-width:30rem;margin-top:var(--s6)}
+.gate form{display:grid;gap:var(--s4)}
+.desk .gate h2{margin-top:0}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);font-size:14px;color:var(--muted)}
+.status{font-size:14px;color:var(--muted)}
+.status:empty{display:none}
+.status.ok{color:var(--ok)}
+.status.err{color:var(--err)}
+.thinking{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pinned{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);padding:var(--s1) var(--s4);border-radius:12px;background:var(--soft);font-size:14px}
+.pinned b{font-weight:600}
+.summary{display:grid;gap:var(--s3);padding:var(--s4);border-radius:12px;background:var(--soft)}
+.summary-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.summary h3,.summary h4{font-size:14px;font-weight:600;color:var(--muted)}
+.summary ul{margin:0;padding-left:var(--s5)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:14px}
+.facts b{margin-right:var(--s2);font-weight:600;color:var(--muted)}
+.regnote{font-size:14px;color:var(--warn)}
+.check{display:grid;grid-template-columns:20px 1fr;gap:var(--s3);align-items:start;min-height:44px;padding:var(--s2) 0;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.done{display:grid;gap:var(--s3);justify-items:start}
+.done h3{font-family:var(--font-display);font-weight:900;font-size:24px}
+.done .tick{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ok);color:var(--on-ink)}
+.done .tick svg{width:24px;height:24px}
+
+.after{display:grid;gap:var(--s3)}
+.after h2{font-size:14px;font-weight:600;color:var(--muted)}
+.after ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
+.after li{position:relative;padding-left:var(--s5);max-width:32em}
+.after li::before{content:"";position:absolute;left:3px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.after li:not(:last-child)::after{content:"";position:absolute;left:7px;top:24px;bottom:-20px;width:1px;background:var(--field)}
+.after strong{display:block;font-weight:600}
+.after p{font-size:14px;color:var(--muted)}
+.versus{margin-top:var(--s8)}
+.versus h2{font-family:var(--font-display);font-weight:900;font-size:24px;line-height:1.25}
+table.vs{width:100%;max-width:880px;margin-top:var(--s4);border-collapse:collapse;font-size:14px}
+table.vs th,table.vs td{padding:var(--s3) var(--s4) var(--s3) 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.vs thead th,table.vs thead td{border-top:0;font-weight:600;color:var(--muted)}
+table.vs thead th:last-child{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+table.vs tbody th{width:6.5em;font-weight:600;color:var(--muted)}
+table.vs td{color:var(--muted)}
+table.vs td:last-child{color:var(--ink);font-weight:500}
+.quotes{display:grid;gap:var(--s2);padding:var(--s4);border-radius:12px;background:var(--soft)}
+.quotes h3{font-size:14px;font-weight:600;color:var(--muted)}
+.qrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.6fr);gap:var(--s2);align-items:center}
+.qrow b{font-size:14px;font-weight:600}
+.qrow input[type="text"]{min-height:40px;padding:0 var(--s3);font-size:14px}
+
+/* professional listing */
+.pro{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.pro:first-child{border-top:0}
+#req-matches .pro:first-child{padding-top:var(--s2)}
+.seal{width:40px;height:40px;transform:rotate(-9deg);color:var(--stamp)}
+.seal.none{color:var(--field);transform:none}
+.pro-body{display:grid;gap:var(--s1);min-width:0}
+.pro-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s2)}
+.pro-head h3{font-size:18px;font-weight:600;line-height:1.35}
+.tag{padding:0 var(--s2);border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tag-warn{border-color:var(--warn);color:var(--warn)}
+.tag-ok{border-color:var(--ok);color:var(--ok)}
+.pro .cat{font-weight:500}
+.pro .meta{font-size:14px;color:var(--muted)}
+.pro .intro{margin-top:var(--s1);max-width:60ch}
+.why{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s1);font-size:14px;font-weight:600;color:var(--ok)}
+.why span::before{content:"✓ "}
+.why:empty{display:none}
+.why time{font-weight:400;color:var(--muted)}
+.nums{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.proof{display:grid;gap:var(--s1);margin-top:var(--s2);padding-left:var(--s3);border-left:3px solid var(--gold)}
+.proof-line{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center;font-size:14px}
+.proof-line b{font-weight:600}
+.proof-line span{color:var(--muted)}
+.proof blockquote{margin:0;font-size:14px;max-width:60ch}
+.proof-src{font-size:12px;color:var(--muted)}
+.quotes .actions input[type="text"]{flex:1 1 220px;min-height:40px;padding:0 var(--s3);font-size:14px}
+.pro .act{margin-top:var(--s3)}
+.pick{display:flex;align-items:center;gap:var(--s3);min-height:44px;margin-top:var(--s1);font-size:14px;font-weight:500;cursor:pointer}
+.pick.flat{margin:0}
+.pick input{width:20px;height:20px;accent-color:var(--ink)}
+
+.page-head{display:grid;gap:var(--s2);max-width:46em;padding-top:clamp(24px,5vw,56px)}
+.page-head h1{font-family:var(--font-display);font-weight:900;font-size:clamp(1.875rem,4.4vw,3rem);line-height:1.15;letter-spacing:-.015em}
+.page-head p{color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin-top:var(--s5)}
+.filters select{width:auto;min-width:200px}
+.filters .count{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.listing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7);margin-top:var(--s4);border-top:2px solid var(--ink)}
+.listing .pro:nth-child(2){border-top:0}
+.listing .emptybox{grid-column:1/-1;margin-top:var(--s5)}
+.emptybox{display:grid;gap:var(--s3);justify-items:start;padding:var(--s5);border:1px dashed var(--field);border-radius:12px;color:var(--muted)}
+.emptybox.gap{margin-top:var(--s4)}
+
+.join{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:var(--s5)}
+.join .card{grid-area:auto}
+.langchecks{display:flex;flex-wrap:wrap;gap:0 var(--s5)}
+.langchecks label{display:flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer}
+.langchecks input{width:20px;height:20px;accent-color:var(--ink)}
+table.ver{width:100%;border-collapse:collapse;font-size:14px}
+table.ver caption{padding-bottom:var(--s3);text-align:left;font-family:var(--font-display);font-weight:900;font-size:20px}
+table.ver th,table.ver td{padding:var(--s3) 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.ver th{width:46%;padding-right:var(--s4);font-weight:600}
+table.ver td{color:var(--muted)}
+
+/* desk */
+.desk h2{margin-top:var(--s7);font-family:var(--font-display);font-weight:900;font-size:24px}
+.seg{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.item{display:grid;gap:var(--s3);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.desk-list .item:first-child{border-top:0}
+.item-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3)}
+.item-head b{font-size:18px;font-weight:600}
+.item-head time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.raw{padding-left:var(--s3);border-left:3px solid var(--line);font-size:14px;color:var(--muted);white-space:pre-wrap}
+.kv{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);font-size:14px}
+.kv b{margin-right:var(--s2);font-weight:600;color:var(--muted)}
+.item select{width:auto;max-width:100%;min-height:40px;padding:0 var(--s3)}
+.checks{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-size:14px}
+.checks label{display:flex;align-items:center;gap:var(--s2);min-height:40px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+textarea.copy{min-height:150px;font-size:14px}
+.foot{max-width:1180px;margin:var(--s7) auto 0;padding-top:var(--s4);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+@media (max-width:860px){
+  .split{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "more";grid-template-rows:auto}
+  .join,.listing{grid-template-columns:minmax(0,1fr)}
+  .listing .pro:nth-child(2){border-top:1px solid var(--line)}
+  .promise-head .sub{font-size:16px}
+}
+@media (max-width:720px){
+  .brand{order:1}
+  .langpick{order:2;min-height:44px}
+  .nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{min-height:44px;padding:0 var(--s2)}
+  .nav a:first-child{padding-left:0}
+  .qrow{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .actions .btn{flex:1 1 100%}
+  .steps li:not([data-state="now"]) span{display:none}
+  .filters select{width:100%}
+  .filters .count{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <div class="bar">
+    <a class="brand" href="#request">
+      <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M6 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="9" r="5" fill="currentColor"/><circle cx="24" cy="9" r="5" fill="#F1C232" stroke="currentColor" stroke-width="2"/></svg>
+      hometongue
+    </a>
+    <nav class="nav" aria-label="메뉴">
+      <a href="#request" data-view="request" data-i18n="nav.request">요청하기</a>
+      <a href="#experts" data-view="experts" data-i18n="nav.experts">전문가 둘러보기</a>
+      <a href="#join" data-view="join" data-i18n="nav.join">전문가 등록</a>
+      <a href="#desk" data-view="desk" id="nav-desk" class="nav-op">운영</a>
+    </nav>
+    <label class="langpick">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="sr">Language</span>
+      <select id="lang-select">
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </label>
+  </div>
+</claude-header>
+
+<main>
+  <p class="note-preview" id="note-preview" data-i18n="preview" hidden></p>
+
+  <!-- 요청하기 -->
+  <section class="view" id="view-request">
+    <div class="split">
+      <div class="promise-head">
+        <h1 tabindex="-1"><span data-i18n="hero.a">호주 생활,</span><br><span class="mark" data-i18n="hero.b">모국어로 맡기세요.</span></h1>
+        <p class="sub" data-i18n="hero.sub">필요한 일을 한 번만 적으세요. 말이 통하는 검증된 전문가 최대 3명에게 전달하고, 받은 견적을 한 장으로 정리해 드립니다.</p>
+      </div>
+
+      <div class="card">
+        <ol class="steps" id="req-steps">
+          <li data-step="1" data-state="now"><b>1</b><span data-i18n="step.1">요청 적기</span></li>
+          <li data-step="2"><b>2</b><span data-i18n="step.2">전문가 고르기</span></li>
+          <li data-step="3"><b>3</b><span data-i18n="step.3">연락처 남기기</span></li>
+        </ol>
+        <form id="req-form" novalidate>
+          <section class="step" id="step-1">
+            <div class="titleblock">
+              <h2 id="req-form-title" data-i18n="form.title">어떤 도움이 필요하세요?</h2>
+              <p class="hint" id="req-hint" data-i18n="form.hint">편한 말로 적어 주세요. 분야와 지역은 AI가 정리합니다.</p>
+            </div>
+            <div class="pinned" id="req-pinned" hidden></div>
+            <div class="field">
+              <textarea id="req-text" aria-labelledby="req-form-title" aria-describedby="err-req-text" data-i18n-ph="form.ph" placeholder="예: 다음 달 초에 스트라스필드 2베드 아파트에서 이사 나가요. 본드 클리닝 견적을 받고 싶어요."></textarea>
+              <p class="ferr" id="err-req-text" hidden></p>
+            </div>
+            <div class="field">
+              <span class="lbl" id="req-quick-label"><span id="req-quick-text" data-i18n="quick.label">자주 찾는 분야</span> <span class="opt" data-i18n="optional">(선택)</span></span>
+              <div class="quick" id="req-quick" role="group" aria-labelledby="req-quick-label"></div>
+              <p class="hint" data-i18n="quick.other">다른 분야도 적어 주세요. 운영자가 직접 찾아 드립니다.</p>
+            </div>
+            <div class="details" id="req-details" hidden>
+              <div class="field"><label for="req-cat" data-i18n="f.cat">분야</label><select id="req-cat" aria-describedby="err-req-cat"></select><p class="ferr" id="err-req-cat" hidden></p></div>
+              <div class="field"><label for="req-area" data-i18n="f.area">지역</label><select id="req-area"></select></div>
+              <div class="grid2">
+                <div class="field"><label for="req-when"><span data-i18n="f.when">시기</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="req-when" data-i18n-ph="f.whenPh" placeholder="예: 다음 주, 3월 2일"></div>
+                <div class="field"><label for="req-budget"><span data-i18n="f.budget">예산</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="req-budget" data-i18n-ph="f.budgetPh" placeholder="예: 400달러 안팎"></div>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn" id="btn-find" data-i18n="btn.find">맞는 전문가 찾기</button>
+              <button type="button" class="link" id="btn-details" aria-expanded="false" aria-controls="req-details" data-i18n="btn.details">분야와 지역 직접 고르기</button>
+            </div>
+            <div class="status" id="req-status" role="status"></div>
+          </section>
+
+          <section class="step" id="step-2" hidden>
+            <div class="summary" id="req-summary"></div>
+            <p class="regnote" id="req-regnote" hidden></p>
+            <div class="titleblock"><h3 class="step-title" data-i18n="match.title">맞는 전문가</h3><p class="hint" data-i18n="match.order">지역이 맞고 확인된 항목이 많은 순서입니다.</p></div>
+            <div id="req-matches"></div>
+          </section>
+
+          <section class="step" id="step-3" hidden>
+            <div class="titleblock"><h3 class="step-title" data-i18n="step3.title">연락처를 남겨 주세요</h3><p class="hint" data-i18n="c.hint">가입은 필요 없습니다. 연락처는 운영자만 보고, 견적을 고르신 뒤 그 전문가에게만 전달합니다.</p></div>
+            <div class="grid2">
+              <div class="field"><label for="req-name" data-i18n="c.name">이름</label><input type="text" id="req-name" autocomplete="name" aria-describedby="err-req-name"><p class="ferr" id="err-req-name" hidden></p></div>
+              <div class="field"><label for="req-contact" data-i18n="c.contact">카카오톡 ID 또는 전화번호</label><input type="text" id="req-contact" aria-describedby="err-req-contact"><p class="ferr" id="err-req-contact" hidden></p></div>
+            </div>
+            <div>
+              <label class="check"><input type="checkbox" id="req-consent" aria-describedby="err-req-consent"><span data-i18n="c.consent">요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다.</span></label>
+              <p class="ferr" id="err-req-consent" hidden></p>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn" id="btn-send" data-i18n="btn.send">요청 보내기</button>
+            </div>
+            <div class="status" id="send-status" role="status"></div>
+          </section>
+        </form>
+        <div class="done" id="req-done" hidden>
+          <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3 data-i18n="sent.title">요청이 접수되었습니다</h3>
+          <p data-i18n="sent.body">운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.</p>
+          <button type="button" class="btn ghost" id="btn-again" data-i18n="btn.again">새 요청 쓰기</button>
+        </div>
+      </div>
+
+      <div class="promise-more">
+        <div class="after">
+          <h2 data-i18n="after.title">보낸 뒤에는 저희가 챙깁니다</h2>
+          <ol>
+            <li><strong data-i18n="after1.t">고르신 전문가에게 전달합니다</strong><p data-i18n="after1.d">운영자가 요청을 확인하고 정리된 요청서를 보냅니다. 같은 설명을 반복하지 않아도 됩니다.</p></li>
+            <li><strong data-i18n="after2.t">견적을 모읍니다</strong><p data-i18n="after2.d">맞는 전문가가 없으면 운영자가 직접 찾아봅니다.</p></li>
+            <li><strong data-i18n="after3.t">한 장으로 정리해 알려 드립니다</strong><p data-i18n="after3.d">금액과 가능한 날짜를 나란히 놓고, 남기신 카카오톡이나 전화로 보냅니다.</p></li>
+            <li><strong data-i18n="after4.t">고르신 전문가와 연결합니다</strong><p data-i18n="after4.d">연락처는 고르신 전문가에게만 전달합니다. 일이 끝나면 어떠셨는지 여쭙니다.</p></li>
+          </ol>
+        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust1">ABN, 면허, 보험을 공개 등록부에서 확인합니다</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust2">가입 없이 무료로 요청하고, 견적을 비교한 뒤 결정합니다</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust3">AI는 요청을 정리만 하고, 조언은 면허 있는 전문가가 합니다</span></li>
+        </ul>
+        <div>
+          <div class="stack" id="lang-stack"></div>
+          <p class="soon"><span data-i18n="soon">다음 언어</span>: <span lang="ar">العربية</span> · <span lang="hi">हिन्दी</span> · <span lang="pa">ਪੰਜਾਬੀ</span> · <span lang="el">Ελληνικά</span> · <span lang="it">Italiano</span></p>
+          <p class="soon"><span data-i18n="place.now">지금 여는 곳</span>: <span id="place-now">호주 시드니</span> · <span data-i18n="place.next">다음 나라</span>: <span id="place-next">캐나다 · 미국 · 한국</span></p>
+        </div>
+      </div>
+    </div>
+    <section class="versus" aria-labelledby="vs-title">
+      <h2 id="vs-title" data-i18n="vs.title">좋은 점은 모으고, 불편한 점은 고쳤습니다</h2>
+      <table class="vs">
+        <thead><tr><td></td><th scope="col" data-i18n="vs.them">가져온 장점</th><th scope="col" data-i18n="vs.us">고친 점</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="vs.r1">교민 업소록</th><td data-i18n="vs.r1a">모국어로, 가입 없이 바로 씁니다</td><td data-i18n="vs.r1b">한 곳씩 연락하며 같은 설명을 반복하던 일을 요청서 한 장으로 줄였습니다</td></tr>
+          <tr><th scope="row" data-i18n="vs.r2">견적 비교 앱</th><td data-i18n="vs.r2a">한 번 요청하면 여러 견적을 받아 비교합니다</td><td data-i18n="vs.r2b">영어 화면을 모국어로 바꾸고, 연락처는 고르신 전문가에게만 전달합니다</td></tr>
+          <tr><th scope="row" data-i18n="vs.r3">검증 디렉터리</th><td data-i18n="vs.r3a">ABN, 면허, 보험을 공개 등록부에서 확인합니다</td><td data-i18n="vs.r3b">확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다</td></tr>
+          <tr><th scope="row" data-i18n="vs.r4">후기 서비스</th><td data-i18n="vs.r4a">먼저 맡겨 본 사람의 평가를 봅니다</td><td data-i18n="vs.r4b">이곳을 통해 일을 마친 고객의 후기만 싣습니다</td></tr>
+          <tr><th scope="row" data-i18n="vs.r5">AI 비서</th><td data-i18n="vs.r5a">편한 말로 적으면 AI가 정리합니다</td><td data-i18n="vs.r5b">전달과 견적 정리는 운영자가 확인하고, 조언은 면허 있는 전문가가 합니다</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- 전문가 둘러보기 -->
+  <section class="view" id="view-experts" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1" data-i18n="ex.title">한국어로 상담하는 전문가</h1>
+      <p data-i18n="ex.legend">도장은 운영자가 공개 등록부에서 직접 확인했다는 표시입니다.</p>
+      <p id="ex-note" hidden></p>
+    </div>
+    <div class="filters">
+      <select id="ex-cat" aria-label="분야"></select>
+      <select id="ex-area" aria-label="지역"></select>
+      <label class="pick flat"><input type="checkbox" id="ex-verified" checked><span data-i18n="ex.onlyVerified">검증된 전문가만</span></label>
+      <span class="count" id="ex-count"></span>
+    </div>
+    <div class="listing" id="ex-list"></div>
+  </section>
+
+  <!-- 전문가 등록 -->
+  <section class="view" id="view-join" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1" data-i18n="join.title">전문가로 등록하기</h1>
+      <p data-i18n="join.sub">검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 ABN과 면허를 공개 등록부에서 확인합니다.</p>
+    </div>
+    <div class="join">
+      <div class="card">
+        <form id="join-form" class="step" novalidate>
+          <div class="field"><label for="j-name" data-i18n="j.name">상호 또는 이름</label><input type="text" id="j-name" aria-describedby="err-j-name"><p class="ferr" id="err-j-name" hidden></p></div>
+          <div class="grid2">
+            <div class="field"><label for="j-cat" data-i18n="j.cat">주 분야</label><select id="j-cat" aria-describedby="err-j-cat"></select><p class="ferr" id="err-j-cat" hidden></p></div>
+            <div class="field"><label for="j-area" data-i18n="j.area">활동 지역</label><select id="j-area" aria-describedby="err-j-area"></select><p class="ferr" id="err-j-area" hidden></p></div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="j-langs-label" data-i18n="j.langs">상담 가능한 언어</span>
+            <div class="langchecks" id="j-langs" role="group" aria-labelledby="j-langs-label"></div>
+            <p class="ferr" id="err-j-langs" hidden></p>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="j-abn">ABN <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="j-abn" inputmode="numeric" aria-describedby="hint-j-abn err-j-abn"><p class="hint" id="hint-j-abn" data-i18n="j.abnHint">숫자 11자리. 검증 도장을 받으려면 필요합니다.</p><p class="ferr" id="err-j-abn" hidden></p></div>
+            <div class="field"><label for="j-lic"><span data-i18n="j.lic">면허·등록 번호</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="j-lic"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="j-ins"><span data-i18n="j.ins">배상책임보험에 가입되어 있습니다</span></label>
+          <div class="field"><label for="j-intro"><span data-i18n="j.intro">소개</span> <span class="opt" data-i18n="optional">(선택)</span></label><textarea id="j-intro" data-i18n-ph="j.introPh" placeholder="하는 일, 경력, 강점을 두세 문장으로 적어 주세요."></textarea></div>
+          <div class="field"><label for="j-contact" data-i18n="j.contact">연락처</label><input type="text" id="j-contact" aria-describedby="err-j-contact"><p class="ferr" id="err-j-contact" hidden></p></div>
+          <div class="actions"><button type="submit" class="btn" id="btn-join" data-i18n="btn.join">등록 신청</button></div>
+          <div class="status" id="join-status" role="status"></div>
+        </form>
+        <div class="done" id="join-done" hidden>
+          <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3 data-i18n="join.sentTitle">신청이 접수되었습니다</h3>
+          <p data-i18n="join.sent">확인이 끝나면 목록에 공개됩니다.</p>
+          <button type="button" class="btn ghost" id="btn-join-again" data-i18n="btn.joinAgain">다른 전문가 등록하기</button>
+        </div>
+      </div>
+      <table class="ver">
+        <caption data-i18n="ver.title">분야별로 이렇게 확인합니다</caption>
+        <tbody>
+          <tr><th data-i18n="ver.all">모든 분야</th><td>ABN Lookup</td></tr>
+          <tr><th data-i18n="ver.trades">전기, 배관, 가스, 주택 공사</th><td>NSW Fair Trading licence check</td></tr>
+          <tr><th data-i18n="ver.tax">세무, 회계</th><td>Tax Practitioners Board register</td></tr>
+          <tr><th data-i18n="ver.loan">대출</th><td>ASIC Professional Register</td></tr>
+          <tr><th data-i18n="ver.mig">이민</th><td>OMARA register (MARN)</td></tr>
+          <tr><th data-i18n="ver.legal">법무, 컨베이언싱</th><td>Law Society of NSW, NSW Fair Trading</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 운영 -->
+  <section class="view desk" id="view-desk" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1">운영 데스크</h1>
+      <p id="desk-lead">요청을 전문가에게 전달하고, 등록 신청한 전문가를 검증합니다. 요청과 연락처는 이 페이지에 쓰기 권한이 있는 사람만 볼 수 있습니다.</p>
+      <p class="who" id="desk-who" hidden><span id="desk-who-name"></span><button type="button" class="link" id="btn-logout">로그아웃</button></p>
+    </div>
+    <div class="gate" id="desk-gate" hidden>
+      <div class="card">
+        <form id="login-form" novalidate>
+          <h2 id="login-title">운영자 로그인</h2>
+          <div class="field"><label for="op-email">이메일</label><input type="email" id="op-email" autocomplete="username" aria-describedby="err-op-email"><p class="ferr" id="err-op-email" hidden></p></div>
+          <div class="field"><label for="op-pass">비밀번호</label><input type="password" id="op-pass" autocomplete="current-password" aria-describedby="hint-op-pass err-op-pass"><p class="hint" id="hint-op-pass" hidden>10자 이상으로 정하세요.</p><p class="ferr" id="err-op-pass" hidden></p></div>
+          <div class="field" id="op-code-field" hidden><label for="op-code">설정 코드</label><input type="text" id="op-code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint-op-code err-op-code"><p class="hint" id="hint-op-code">처음 한 번만 씁니다. 쓰고 나면 코드는 사라집니다.</p><p class="ferr" id="err-op-code" hidden></p></div>
+          <div class="actions"><button type="submit" class="btn" id="btn-login">로그인</button><button type="button" class="link" id="btn-setup-toggle" hidden>처음 설정하기</button></div>
+          <div class="status" id="login-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+    <div id="desk-body">
+    <div class="status" id="desk-status" role="status"></div>
+    <h2>요청</h2>
+    <div class="seg" id="seg-requests" role="group" aria-label="요청 상태"></div>
+    <div class="desk-list" id="desk-requests"></div>
+    <h2>전문가</h2>
+    <div class="seg" id="seg-experts" role="group" aria-label="전문가 상태"></div>
+    <div class="desk-list" id="desk-experts"></div>
+    <h2>예시 데이터</h2>
+    <p class="hint" id="desk-sample-note"></p>
+    <div class="actions"><button type="button" class="link" id="btn-clear-samples">예시 데이터 모두 지우기</button><span class="status" id="clear-status" role="status"></span></div>
+    </div>
+  </section>
+
+  <p class="foot" data-i18n="foot">작동을 확인하기 위한 첫 버전입니다. 요청은 운영자에게만 저장되고, 전문가에게 자동으로 발송되지 않습니다.</p>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- reference data ---------- */
+const UI_LANGS = ['ko', 'zh', 'vi'];
+const LANG_NAME = { ko: '한국어', zh: '中文', yue: '粵語', vi: 'Tiếng Việt', en: 'English', ar: 'العربية', hi: 'हिन्दी' };
+const JOIN_LANGS = ['ko', 'zh', 'yue', 'vi', 'en', 'ar', 'hi'];
+const QUICK = ['clean', 'move', 'handy', 'tax', 'loan', 'tutor'];
+/* the service opens country by country, city by city; every record carries its place */
+const COUNTRIES = {
+  au: { live: true, name: { ko: '호주', zh: '澳洲', vi: 'Úc' }, cities: { sydney: { ko: '시드니', zh: '悉尼', vi: 'Sydney' } } },
+  ca: { live: false, name: { ko: '캐나다', zh: '加拿大', vi: 'Canada' }, cities: {} },
+  us: { live: false, name: { ko: '미국', zh: '美国', vi: 'Mỹ' }, cities: {} },
+  kr: { live: false, name: { ko: '한국', zh: '韩国', vi: 'Hàn Quốc' }, cities: {} },
+};
+
+const CATS = [
+  { id: 'clean', ko: '청소·본드 클리닝', zh: '清洁·退租清洁', vi: 'Dọn dẹp, vệ sinh trả nhà' },
+  { id: 'move', ko: '이사·운송', zh: '搬家·运输', vi: 'Chuyển nhà, vận chuyển' },
+  { id: 'handy', ko: '수리·핸디맨', zh: '维修·杂工', vi: 'Sửa chữa nhà' },
+  { id: 'elec', ko: '전기', zh: '电工', vi: 'Điện', reg: true },
+  { id: 'plumb', ko: '배관·가스', zh: '水管·燃气', vi: 'Ống nước, gas', reg: true },
+  { id: 'tax', ko: '세무·회계', zh: '税务·会计', vi: 'Thuế, kế toán', reg: true },
+  { id: 'loan', ko: '대출 브로커', zh: '贷款经纪', vi: 'Môi giới vay mua nhà', reg: true },
+  { id: 'legal', ko: '법무·컨베이언싱', zh: '法律·产权过户', vi: 'Pháp lý, chuyển nhượng nhà đất', reg: true },
+  { id: 'mig', ko: '이민·유학', zh: '移民·留学', vi: 'Di trú, du học', reg: true },
+  { id: 'tutor', ko: '과외·레슨', zh: '家教·课程', vi: 'Gia sư, lớp học' },
+  { id: 'trans', ko: '통번역', zh: '口译·笔译', vi: 'Phiên dịch, biên dịch' },
+  { id: 'car', ko: '자동차 정비', zh: '汽车维修', vi: 'Sửa xe ô tô' },
+];
+const AREAS = [
+  { id: 'cbd', label: 'CBD, Inner Sydney' },
+  { id: 'iw', label: 'Inner West · Strathfield, Burwood' },
+  { id: 'nd', label: 'Northern District · Eastwood, Epping, Ryde' },
+  { id: 'ns', label: 'North Shore · Chatswood, Hornsby' },
+  { id: 'west', label: 'West · Parramatta, Lidcombe' },
+  { id: 'sw', label: 'South West · Bankstown, Cabramatta' },
+  { id: 'south', label: 'South · Hurstville, Campsie' },
+  { id: 'east', label: 'Eastern Suburbs' },
+  { id: 'hills', label: 'Hills District' },
+];
+const STATUSES = [['new', '새 요청'], ['sent', '전문가에게 전달함'], ['connected', '연결됨'], ['done', '완료'], ['closed', '닫음']];
+const RQ_GROUPS = [['new', '새 요청', ['new']], ['open', '진행 중', ['sent', 'connected']], ['closed', '끝남', ['done', 'closed']]];
+const EX_GROUPS = [['pending', '검증 대기'], ['verified', '공개 중'], ['rejected', '반려']];
+
+const I18N = {
+  ko: {
+    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록',
+    'hero.a': '{country} 생활,', 'hero.b': '모국어로 맡기세요.',
+    'hero.sub': '필요한 일을 한 번만 적으세요. 말이 통하는 검증된 전문가 최대 3명에게 전달하고, 받은 견적을 한 장으로 정리해 드립니다.',
+    'soon': '다음 언어',
+    'after.title': '보낸 뒤에는 저희가 챙깁니다',
+    'after1.t': '고르신 전문가에게 전달합니다', 'after1.d': '운영자가 요청을 확인하고 정리된 요청서를 보냅니다. 같은 설명을 반복하지 않아도 됩니다.',
+    'after2.t': '견적을 모읍니다', 'after2.d': '맞는 전문가가 없으면 운영자가 직접 찾아봅니다.',
+    'after3.t': '한 장으로 정리해 알려 드립니다', 'after3.d': '금액과 가능한 날짜를 나란히 놓고, 남기신 카카오톡이나 전화로 보냅니다.',
+    'vs.title': '좋은 점은 모으고, 불편한 점은 고쳤습니다', 'vs.them': '가져온 장점', 'vs.us': '고친 점',
+    'vs.r1': '교민 업소록', 'vs.r1a': '모국어로, 가입 없이 바로 씁니다', 'vs.r1b': '한 곳씩 연락하며 같은 설명을 반복하던 일을 요청서 한 장으로 줄였습니다',
+    'vs.r2': '견적 비교 앱', 'vs.r2a': '한 번 요청하면 여러 견적을 받아 비교합니다', 'vs.r2b': '영어 화면을 모국어로 바꾸고, 연락처는 고르신 전문가에게만 전달합니다',
+    'vs.r3': '검증 디렉터리', 'vs.r3a': 'ABN, 면허, 보험을 공개 등록부에서 확인합니다', 'vs.r3b': '확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다',
+    'vs.r4': '후기 서비스', 'vs.r4a': '먼저 맡겨 본 사람의 평가를 봅니다', 'vs.r4b': '이곳을 통해 일을 마친 고객의 후기만 싣습니다',
+    'vs.r5': 'AI 비서', 'vs.r5a': '편한 말로 적으면 AI가 정리합니다', 'vs.r5b': '전달과 견적 정리는 운영자가 확인하고, 조언은 면허 있는 전문가가 합니다',
+    'quick.live': '지금 바로 연결되는 분야', 'quick.other': '다른 분야도 적어 주세요. 운영자가 직접 찾아 드립니다.',
+    'c.hint': '가입은 필요 없습니다. 연락처는 운영자만 보고, 견적을 고르신 뒤 그 전문가에게만 전달합니다.',
+    'why.date': '{d} 확인', 'f.licence': '면허', 'f.insurance': '보험',
+    'match.order': '지역이 맞고 확인된 항목이 많은 순서입니다.',
+    'after4.t': '고르신 전문가와 연결합니다', 'after4.d': '연락처는 고르신 전문가에게만 전달합니다. 일이 끝나면 어떠셨는지 여쭙니다.',
+    'place.now': '지금 여는 곳', 'place.next': '다음 나라',
+    'proof.done': '이곳에서 완료 {n}건', 'proof.rating': '평점 {r} · 후기 {n}개',
+    'hand.head': '고객이 견적을 선택했습니다', 'hand.customer': '고객', 'hand.quote': '선택한 견적', 'hand.tail': '고객에게 직접 연락해 일정을 확정해 주세요.',
+    'qm.head': '견적이 도착했습니다', 'qm.checked': '확인', 'qm.tail': '마음에 드는 곳을 알려 주시면 바로 연결해 드립니다.',
+    'trust1': 'ABN, 면허, 보험을 공개 등록부에서 확인합니다',
+    'trust2': '가입 없이 무료로 요청하고, 견적을 비교한 뒤 결정합니다',
+    'trust3': 'AI는 요청을 정리만 하고, 조언은 면허 있는 전문가가 합니다',
+    'step.1': '요청 적기', 'step.2': '전문가 고르기', 'step.3': '연락처 남기기',
+    'form.title': '어떤 도움이 필요하세요?',
+    'form.hint': '편한 말로 적어 주세요. 분야와 지역은 AI가 정리합니다.',
+    'form.hintNoAi': '편한 말로 적고, 분야를 골라 주세요.',
+    'form.ph': '예: 다음 달 초에 스트라스필드 2베드 아파트에서 이사 나가요. 본드 클리닝 견적을 받고 싶어요.',
+    'quick.label': '자주 찾는 분야', 'optional': '(선택)',
+    'f.cat': '분야', 'f.area': '지역', 'f.when': '시기', 'f.budget': '예산',
+    'f.whenPh': '예: 다음 주, 3월 2일', 'f.budgetPh': '예: 400달러 안팎', 'opt.choose': '선택',
+    'area.any': '시드니 전 지역',
+    'btn.find': '맞는 전문가 찾기', 'btn.refind': '다시 찾기',
+    'btn.details': '분야와 지역 직접 고르기', 'btn.detailsHide': '직접 고르기 접기',
+    'btn.skip': '건너뛰고 직접 고르기', 'btn.edit': '수정',
+    'sum.title': '정리된 요청', 'sum.ask': '전문가가 물어볼 것',
+    'sum.extra': '추가 정보', 'sum.extraPh': '위 질문의 답을 적어 주시면 함께 전달합니다.',
+    'reg.note': '이 분야는 면허나 등록이 확인된 전문가만 연결합니다.',
+    'match.title': '맞는 전문가',
+    'match.none': '조건에 맞는 전문가가 아직 없습니다. 연락처를 남기시면 운영자가 직접 찾아 연락드립니다.',
+    'match.pick': '이 전문가에게 요청 보내기',
+    'why.area': '지역 일치', 'why.anyarea': '전 지역 출장', 'why.lic': '면허 확인됨', 'why.abn': 'ABN 확인됨', 'why.ins': '보험 확인됨',
+    'seal.on': '검증됨', 'seal.off': '검증 전',
+    'sample.tag': '예시', 'pending.tag': '검증 대기',
+    'pin.label': '선택한 전문가', 'pin.remove': '선택 취소',
+    'step3.title': '연락처를 남겨 주세요',
+    'c.name': '이름', 'c.contact': '카카오톡 ID 또는 전화번호',
+    'c.consent': '요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다.',
+    'btn.send': '요청 보내기', 'sent.title': '요청이 접수되었습니다',
+    'sent.body': '운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.',
+    'btn.again': '새 요청 쓰기',
+    'err.needText': '도움이 필요한 내용을 적어 주세요.', 'err.needCat': '분야를 골라 주세요.',
+    'err.needName': '이름을 적어 주세요.', 'err.needContactOnly': '연락처를 적어 주세요.', 'err.needConsent': '동의에 체크해 주세요.',
+    'err.save': '저장하지 못했습니다. 쓰기 권한이 있는지 확인하고 다시 시도해 주세요.', 'err.send': '보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err.busy': '짧은 시간에 여러 번 보내셨습니다. 한 시간쯤 뒤에 다시 보내 주세요.',
+    'ai.thinking': '요청을 정리하는 중…', 'ai.fail': 'AI 정리에 실패했습니다. 분야를 직접 골라 주세요.',
+    'ex.title': '한국어로 상담하는 전문가', 'ex.legend': '도장은 운영자가 공개 등록부에서 직접 확인했다는 표시입니다.',
+    'ex.onlyVerified': '검증된 전문가만', 'ex.allCats': '모든 분야', 'ex.allAreas': '모든 지역',
+    'ex.count': '{n}명', 'ex.request': '이 전문가에게 요청하기',
+    'ex.empty': '이 조건의 전문가가 아직 없습니다.', 'ex.emptyCta': '요청을 남기면 찾아드립니다',
+    'ex.sampleNote': '지금 보이는 전문가는 화면 확인용 예시입니다. 실제 업체가 아닙니다.',
+    'ex.loading': '불러오는 중…', 'ex.offline': '데이터에 연결하지 못했습니다. 잠시 뒤 다시 열어 주세요.',
+    'join.title': '전문가로 등록하기', 'join.sub': '검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 ABN과 면허를 공개 등록부에서 확인합니다.',
+    'j.name': '상호 또는 이름', 'j.cat': '주 분야', 'j.area': '활동 지역', 'j.langs': '상담 가능한 언어',
+    'j.abnHint': '숫자 11자리. 검증 도장을 받으려면 필요합니다.',
+    'j.lic': '면허·등록 번호', 'j.ins': '배상책임보험에 가입되어 있습니다',
+    'j.intro': '소개', 'j.introPh': '하는 일, 경력, 강점을 두세 문장으로 적어 주세요.', 'j.contact': '연락처',
+    'btn.join': '등록 신청', 'join.sentTitle': '신청이 접수되었습니다', 'join.sent': '확인이 끝나면 목록에 공개됩니다.',
+    'btn.joinAgain': '다른 전문가 등록하기',
+    'err.j.name': '상호나 이름을 적어 주세요.', 'err.j.area': '활동 지역을 골라 주세요.',
+    'err.j.langs': '상담 가능한 언어를 하나 이상 골라 주세요.', 'err.abn': 'ABN은 숫자 11자리입니다.',
+    'ver.title': '분야별로 이렇게 확인합니다', 'ver.all': '모든 분야', 'ver.trades': '전기, 배관, 가스, 주택 공사',
+    'ver.tax': '세무, 회계', 'ver.loan': '대출', 'ver.mig': '이민', 'ver.legal': '법무, 컨베이언싱',
+    'preview': '',
+    'foot': '작동을 확인하기 위한 첫 버전입니다. 요청은 운영자에게만 저장되고, 전문가에게 자동으로 발송되지 않습니다.',
+    'msg.head': '새 요청이 들어왔습니다', 'msg.body': '내용', 'msg.extra': '추가 정보', 'msg.tail': '견적이 가능하시면 답장 부탁드립니다.',
+  },
+  zh: {
+    'nav.request': '提交需求', 'nav.experts': '浏览专业人士', 'nav.join': '专业人士入驻',
+    'hero.a': '{country}生活，', 'hero.b': '用母语交给我们。',
+    'hero.sub': '只需写一次需求。我们转交给最多 3 位会说中文、已核实的专业人士，并把收到的报价整理成一页给您。',
+    'soon': '即将支持',
+    'after.title': '提交之后，由我们跟进',
+    'after1.t': '转交给您选择的专业人士', 'after1.d': '我们确认需求后，发送整理好的需求单，您不必重复说明。',
+    'after2.t': '收集报价', 'after2.d': '如果没有合适的专业人士，我们会亲自寻找。',
+    'after3.t': '整理成一页通知您', 'after3.d': '把价格和可上门时间并排列出，通过您留下的微信或电话发给您。',
+    'vs.title': '集各家之长，补各家之短', 'vs.them': '保留的优点', 'vs.us': '改进的地方',
+    'vs.r1': '社区黄页', 'vs.r1a': '用母语，无需注册即可使用', 'vs.r1b': '不必一家一家联系、反复说明，一份需求单即可',
+    'vs.r2': '报价平台', 'vs.r2a': '提交一次，收到多份报价进行比较', 'vs.r2b': '全程使用母语，联系方式只提供给您选定的专业人士',
+    'vs.r3': '认证名录', 'vs.r3a': '在公开登记册上核实 ABN、执照和保险', 'vs.r3b': '资料页显示核实日期和登记号码，方便您自行查证',
+    'vs.r4': '评价平台', 'vs.r4a': '参考其他客户的评价', 'vs.r4b': '只刊登通过本平台完成服务的客户评价',
+    'vs.r5': 'AI 助手', 'vs.r5a': '用平常的话写下来，AI 帮您整理', 'vs.r5b': '转交和报价整理由运营人员确认，专业建议由持牌人士提供',
+    'quick.live': '现在可以联系的类别', 'quick.other': '其他类别也可以写下来，我们会亲自为您寻找。',
+    'c.hint': '无需注册。联系方式只有运营人员可见，您选定报价后才会提供给那位专业人士。',
+    'why.date': '{d} 核实', 'f.licence': '执照', 'f.insurance': '保险',
+    'match.order': '按地区匹配和已核实项目的多少排序。',
+    'after4.t': '为您联系选定的专业人士', 'after4.d': '联系方式只提供给您选定的专业人士。完成后我们会询问您的评价。',
+    'place.now': '现已开通', 'place.next': '即将开通的国家',
+    'proof.done': '通过本平台完成 {n} 单', 'proof.rating': '评分 {r} · {n} 条评价',
+    'hand.head': '客户已选定报价', 'hand.customer': '客户', 'hand.quote': '选定的报价', 'hand.tail': '请直接联系客户确认时间。',
+    'qm.head': '报价到了', 'qm.checked': '已核实', 'qm.tail': '告诉我们您想选哪一家，我们马上为您联系。',
+    'trust1': '在公开登记册上核实 ABN、执照和保险',
+    'trust2': '无需注册，免费提交需求，比较报价后再决定',
+    'trust3': 'AI 只负责整理需求，专业建议由持牌专业人士提供',
+    'step.1': '描述需求', 'step.2': '选择专业人士', 'step.3': '留下联系方式',
+    'form.title': '您需要什么帮助？',
+    'form.hint': '请用您习惯的语言描述，类别和地区由 AI 整理。',
+    'form.hintNoAi': '请描述需求并选择类别。',
+    'form.ph': '例如：下个月初要从 Burwood 的两居室公寓搬走，想要退租清洁的报价。',
+    'quick.label': '常见类别', 'optional': '（选填）',
+    'f.cat': '类别', 'f.area': '地区', 'f.when': '时间', 'f.budget': '预算',
+    'f.whenPh': '例如：下周、3月2日', 'f.budgetPh': '例如：400澳元左右', 'opt.choose': '请选择',
+    'area.any': '悉尼全区',
+    'btn.find': '查找匹配的专业人士', 'btn.refind': '重新查找',
+    'btn.details': '手动选择类别和地区', 'btn.detailsHide': '收起手动选择',
+    'btn.skip': '跳过，手动选择', 'btn.edit': '修改',
+    'sum.title': '整理后的需求', 'sum.ask': '专业人士可能会问',
+    'sum.extra': '补充信息', 'sum.extraPh': '写下以上问题的答案，我们会一并转交。',
+    'reg.note': '此类别只联系已核实执照或注册的专业人士。',
+    'match.title': '匹配的专业人士',
+    'match.none': '暂时没有符合条件的专业人士。留下联系方式后，我们会为您寻找并联系您。',
+    'match.pick': '向这位专业人士发送需求',
+    'why.area': '地区匹配', 'why.anyarea': '全区上门', 'why.lic': '执照已核实', 'why.abn': 'ABN 已核实', 'why.ins': '保险已核实',
+    'seal.on': '已核实', 'seal.off': '未核实',
+    'sample.tag': '示例', 'pending.tag': '待核实',
+    'pin.label': '已选专业人士', 'pin.remove': '取消选择',
+    'step3.title': '请留下联系方式',
+    'c.name': '姓名', 'c.contact': '微信号或电话',
+    'c.consent': '我同意将需求内容转交给专业人士，并且只把联系方式提供给我选定的专业人士。',
+    'btn.send': '提交需求', 'sent.title': '需求已提交',
+    'sent.body': '我们确认后会转交给您选择的专业人士。收到报价后，会整理成一页，通过您留下的联系方式发给您。',
+    'btn.again': '再提交一个需求',
+    'err.needText': '请描述您的需求。', 'err.needCat': '请选择类别。',
+    'err.needName': '请填写姓名。', 'err.needContactOnly': '请填写联系方式。', 'err.needConsent': '请勾选同意。',
+    'err.save': '保存失败。请确认您有写入权限后重试。', 'err.send': '发送失败，请稍后再试。', 'err.busy': '您在短时间内提交了多次，请约一小时后再试。',
+    'ai.thinking': '正在整理需求…', 'ai.fail': 'AI 整理失败，请手动选择类别。',
+    'ex.title': '用中文服务的专业人士', 'ex.legend': '印章表示运营者已在公开登记册上亲自核实。',
+    'ex.onlyVerified': '只看已核实', 'ex.allCats': '所有类别', 'ex.allAreas': '所有地区',
+    'ex.count': '{n} 位', 'ex.request': '向这位专业人士提交需求',
+    'ex.empty': '暂无符合条件的专业人士。', 'ex.emptyCta': '提交需求，我们帮您找',
+    'ex.sampleNote': '目前显示的是演示用示例，并非真实商家。',
+    'ex.loading': '加载中…', 'ex.offline': '无法连接数据，请稍后再打开。',
+    'join.title': '专业人士入驻', 'join.sub': '不必等客户搜索到您。有类别和地区相符的需求时，我们整理好发给您。公开前会在公开登记册上核实 ABN 和执照。',
+    'j.name': '商号或姓名', 'j.cat': '主要类别', 'j.area': '服务地区', 'j.langs': '可服务的语言',
+    'j.abnHint': '11 位数字。获得核实印章需要提供。',
+    'j.lic': '执照或注册号', 'j.ins': '已购买公众责任保险',
+    'j.intro': '简介', 'j.introPh': '用两三句话介绍您的服务、经验和优势。', 'j.contact': '联系方式',
+    'btn.join': '提交申请', 'join.sentTitle': '申请已提交', 'join.sent': '核实完成后将公开展示。',
+    'btn.joinAgain': '再登记一位',
+    'err.j.name': '请填写商号或姓名。', 'err.j.area': '请选择服务地区。',
+    'err.j.langs': '请至少选择一种服务语言。', 'err.abn': 'ABN 为 11 位数字。',
+    'ver.title': '各类别的核实方式', 'ver.all': '所有类别', 'ver.trades': '电工、水管、燃气、住宅工程',
+    'ver.tax': '税务、会计', 'ver.loan': '贷款', 'ver.mig': '移民', 'ver.legal': '法律、产权过户',
+    'preview': '预览版：译文尚未经母语人士校对。',
+    'foot': '这是用于验证流程的初版。需求只会保存给运营者，不会自动发送给专业人士。',
+    'msg.head': '有新的需求', 'msg.body': '内容', 'msg.extra': '补充信息', 'msg.tail': '如可报价，请回复。',
+  },
+  vi: {
+    'nav.request': 'Gửi yêu cầu', 'nav.experts': 'Xem chuyên gia', 'nav.join': 'Đăng ký chuyên gia',
+    'hero.a': 'Sống ở {country},', 'hero.b': 'giao việc bằng tiếng mẹ đẻ.',
+    'hero.sub': 'Chỉ cần viết yêu cầu một lần. Chúng tôi chuyển cho tối đa 3 chuyên gia nói tiếng Việt đã được xác minh và tổng hợp báo giá thành một trang cho bạn.',
+    'soon': 'Sắp có',
+    'after.title': 'Sau khi gửi, chúng tôi lo phần còn lại',
+    'after1.t': 'Chuyển cho chuyên gia bạn chọn', 'after1.d': 'Chúng tôi kiểm tra và gửi bản yêu cầu đã sắp xếp. Bạn không phải giải thích lại nhiều lần.',
+    'after2.t': 'Thu thập báo giá', 'after2.d': 'Nếu chưa có chuyên gia phù hợp, chúng tôi sẽ tự tìm.',
+    'after3.t': 'Tổng hợp thành một trang và báo cho bạn', 'after3.d': 'Giá và ngày có thể làm được đặt cạnh nhau, gửi qua Zalo hoặc điện thoại bạn để lại.',
+    'vs.title': 'Giữ điểm hay, sửa điểm bất tiện', 'vs.them': 'Điểm hay giữ lại', 'vs.us': 'Điểm đã cải thiện',
+    'vs.r1': 'Danh bạ cộng đồng', 'vs.r1a': 'Dùng tiếng mẹ đẻ, không cần đăng ký', 'vs.r1b': 'Một bản yêu cầu thay cho việc liên hệ từng nơi và giải thích lại',
+    'vs.r2': 'Ứng dụng báo giá', 'vs.r2a': 'Gửi một lần, nhận nhiều báo giá để so sánh', 'vs.r2b': 'Mọi thứ bằng tiếng mẹ đẻ, thông tin liên hệ chỉ đến chuyên gia bạn chọn',
+    'vs.r3': 'Danh bạ xác minh', 'vs.r3a': 'Xác minh ABN, giấy phép và bảo hiểm trên sổ đăng ký công khai', 'vs.r3b': 'Hồ sơ hiển thị ngày xác minh và số đăng ký để bạn tự kiểm tra',
+    'vs.r4': 'Trang đánh giá', 'vs.r4a': 'Xem nhận xét của người đã dùng dịch vụ', 'vs.r4b': 'Chỉ đăng đánh giá của khách đã hoàn thành việc qua chúng tôi',
+    'vs.r5': 'Trợ lý AI', 'vs.r5a': 'Viết tự nhiên, AI sắp xếp giúp bạn', 'vs.r5b': 'Người điều hành kiểm tra việc chuyển và tổng hợp báo giá, lời khuyên do chuyên gia có giấy phép đưa ra',
+    'quick.live': 'Lĩnh vực kết nối được ngay', 'quick.other': 'Lĩnh vực khác cũng cứ viết ra. Chúng tôi sẽ tự tìm giúp bạn.',
+    'c.hint': 'Không cần đăng ký. Chỉ người điều hành thấy thông tin liên hệ, và chỉ chuyển cho chuyên gia bạn chọn sau khi xem báo giá.',
+    'why.date': 'Xác minh {d}', 'f.licence': 'Giấy phép', 'f.insurance': 'Bảo hiểm',
+    'match.order': 'Xếp theo mức độ đúng khu vực và số mục đã được xác minh.',
+    'after4.t': 'Kết nối với chuyên gia bạn chọn', 'after4.d': 'Thông tin liên hệ chỉ được chuyển cho chuyên gia bạn chọn. Khi xong việc, chúng tôi sẽ hỏi cảm nhận của bạn.',
+    'place.now': 'Đang hoạt động', 'place.next': 'Quốc gia tiếp theo',
+    'proof.done': 'Đã hoàn thành {n} việc qua đây', 'proof.rating': 'Điểm {r} · {n} đánh giá',
+    'hand.head': 'Khách hàng đã chọn báo giá', 'hand.customer': 'Khách hàng', 'hand.quote': 'Báo giá đã chọn', 'hand.tail': 'Vui lòng liên hệ trực tiếp với khách để chốt lịch.',
+    'qm.head': 'Đã có báo giá', 'qm.checked': 'Đã xác minh', 'qm.tail': 'Hãy cho chúng tôi biết bạn chọn nơi nào, chúng tôi sẽ kết nối ngay.',
+    'trust1': 'Xác minh ABN, giấy phép và bảo hiểm trên sổ đăng ký công khai',
+    'trust2': 'Không cần đăng ký, gửi yêu cầu miễn phí, so sánh báo giá rồi mới quyết định',
+    'trust3': 'AI chỉ sắp xếp yêu cầu; lời khuyên do chuyên gia có giấy phép đưa ra',
+    'step.1': 'Viết yêu cầu', 'step.2': 'Chọn chuyên gia', 'step.3': 'Để lại liên hệ',
+    'form.title': 'Bạn cần giúp việc gì?',
+    'form.hint': 'Hãy viết bằng lời của bạn. AI sẽ sắp xếp lĩnh vực và khu vực.',
+    'form.hintNoAi': 'Hãy mô tả việc cần làm và chọn lĩnh vực.',
+    'form.ph': 'Ví dụ: Đầu tháng sau tôi chuyển khỏi căn hộ 2 phòng ngủ ở Bankstown. Tôi muốn báo giá dọn dẹp trả nhà.',
+    'quick.label': 'Lĩnh vực phổ biến', 'optional': '(không bắt buộc)',
+    'f.cat': 'Lĩnh vực', 'f.area': 'Khu vực', 'f.when': 'Thời gian', 'f.budget': 'Ngân sách',
+    'f.whenPh': 'Ví dụ: tuần sau, ngày 2/3', 'f.budgetPh': 'Ví dụ: khoảng 400 đô', 'opt.choose': 'Chọn',
+    'area.any': 'Toàn Sydney',
+    'btn.find': 'Tìm chuyên gia phù hợp', 'btn.refind': 'Tìm lại',
+    'btn.details': 'Tự chọn lĩnh vực và khu vực', 'btn.detailsHide': 'Thu gọn phần tự chọn',
+    'btn.skip': 'Bỏ qua, tự chọn', 'btn.edit': 'Sửa',
+    'sum.title': 'Yêu cầu đã sắp xếp', 'sum.ask': 'Chuyên gia có thể hỏi',
+    'sum.extra': 'Thông tin thêm', 'sum.extraPh': 'Hãy trả lời các câu hỏi trên, chúng tôi sẽ chuyển kèm.',
+    'reg.note': 'Lĩnh vực này chỉ kết nối chuyên gia đã được xác minh giấy phép hoặc đăng ký.',
+    'match.title': 'Chuyên gia phù hợp',
+    'match.none': 'Chưa có chuyên gia phù hợp. Hãy để lại liên hệ, chúng tôi sẽ tìm và báo lại cho bạn.',
+    'match.pick': 'Gửi yêu cầu cho chuyên gia này',
+    'why.area': 'Đúng khu vực', 'why.anyarea': 'Phục vụ toàn Sydney', 'why.lic': 'Đã xác minh giấy phép', 'why.abn': 'Đã xác minh ABN', 'why.ins': 'Đã xác minh bảo hiểm',
+    'seal.on': 'Đã xác minh', 'seal.off': 'Chưa xác minh',
+    'sample.tag': 'Mẫu', 'pending.tag': 'Chờ xác minh',
+    'pin.label': 'Chuyên gia đã chọn', 'pin.remove': 'Bỏ chọn',
+    'step3.title': 'Hãy để lại thông tin liên hệ',
+    'c.name': 'Tên', 'c.contact': 'Zalo hoặc số điện thoại',
+    'c.consent': 'Tôi đồng ý chuyển nội dung yêu cầu cho chuyên gia và chỉ chuyển thông tin liên hệ cho chuyên gia tôi chọn.',
+    'btn.send': 'Gửi yêu cầu', 'sent.title': 'Đã nhận yêu cầu',
+    'sent.body': 'Chúng tôi sẽ kiểm tra và chuyển cho chuyên gia bạn đã chọn. Khi có báo giá, chúng tôi tổng hợp thành một trang và gửi qua thông tin liên hệ của bạn.',
+    'btn.again': 'Gửi yêu cầu khác',
+    'err.needText': 'Hãy mô tả việc bạn cần.', 'err.needCat': 'Hãy chọn lĩnh vực.',
+    'err.needName': 'Hãy điền tên.', 'err.needContactOnly': 'Hãy điền thông tin liên hệ.', 'err.needConsent': 'Hãy đánh dấu đồng ý.',
+    'err.save': 'Không lưu được. Hãy kiểm tra quyền ghi và thử lại.', 'err.send': 'Chưa gửi được. Vui lòng thử lại sau ít phút.', 'err.busy': 'Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau khoảng một giờ.',
+    'ai.thinking': 'Đang sắp xếp yêu cầu…', 'ai.fail': 'AI không sắp xếp được. Hãy tự chọn lĩnh vực.',
+    'ex.title': 'Chuyên gia phục vụ bằng tiếng Việt', 'ex.legend': 'Con dấu cho biết người vận hành đã tự kiểm tra trên sổ đăng ký công khai.',
+    'ex.onlyVerified': 'Chỉ chuyên gia đã xác minh', 'ex.allCats': 'Mọi lĩnh vực', 'ex.allAreas': 'Mọi khu vực',
+    'ex.count': '{n} chuyên gia', 'ex.request': 'Gửi yêu cầu cho chuyên gia này',
+    'ex.empty': 'Chưa có chuyên gia phù hợp.', 'ex.emptyCta': 'Gửi yêu cầu, chúng tôi sẽ tìm giúp',
+    'ex.sampleNote': 'Các chuyên gia đang hiển thị là dữ liệu mẫu, không phải doanh nghiệp thật.',
+    'ex.loading': 'Đang tải…', 'ex.offline': 'Không kết nối được dữ liệu. Hãy mở lại sau.',
+    'join.title': 'Đăng ký làm chuyên gia', 'join.sub': 'Bạn không cần chờ khách tìm thấy mình. Khi có yêu cầu đúng lĩnh vực và khu vực, chúng tôi sắp xếp và gửi cho bạn. Trước khi hiển thị, chúng tôi xác minh ABN và giấy phép trên sổ đăng ký công khai.',
+    'j.name': 'Tên doanh nghiệp hoặc họ tên', 'j.cat': 'Lĩnh vực chính', 'j.area': 'Khu vực phục vụ', 'j.langs': 'Ngôn ngữ phục vụ',
+    'j.abnHint': '11 chữ số. Cần có để được đóng dấu xác minh.',
+    'j.lic': 'Số giấy phép hoặc đăng ký', 'j.ins': 'Có bảo hiểm trách nhiệm công cộng',
+    'j.intro': 'Giới thiệu', 'j.introPh': 'Giới thiệu dịch vụ, kinh nghiệm và thế mạnh trong hai ba câu.', 'j.contact': 'Thông tin liên hệ',
+    'btn.join': 'Gửi đăng ký', 'join.sentTitle': 'Đã nhận đăng ký', 'join.sent': 'Hồ sơ sẽ hiển thị sau khi xác minh xong.',
+    'btn.joinAgain': 'Đăng ký hồ sơ khác',
+    'err.j.name': 'Hãy điền tên doanh nghiệp hoặc họ tên.', 'err.j.area': 'Hãy chọn khu vực phục vụ.',
+    'err.j.langs': 'Hãy chọn ít nhất một ngôn ngữ.', 'err.abn': 'ABN gồm 11 chữ số.',
+    'ver.title': 'Cách xác minh theo lĩnh vực', 'ver.all': 'Mọi lĩnh vực', 'ver.trades': 'Điện, ống nước, gas, xây dựng nhà ở',
+    'ver.tax': 'Thuế, kế toán', 'ver.loan': 'Vay mua nhà', 'ver.mig': 'Di trú', 'ver.legal': 'Pháp lý, chuyển nhượng',
+    'preview': 'Bản xem trước: bản dịch chưa được người bản ngữ rà soát.',
+    'foot': 'Đây là phiên bản đầu để kiểm tra quy trình. Yêu cầu chỉ được lưu cho người vận hành, không tự động gửi cho chuyên gia.',
+    'msg.head': 'Có yêu cầu mới', 'msg.body': 'Nội dung', 'msg.extra': 'Thông tin thêm', 'msg.tail': 'Nếu có thể báo giá, xin vui lòng trả lời.',
+  },
+};
+
+/* ---------- state ---------- */
+const S = {
+  lang: 'ko', country: 'au', city: 'sydney', experts: [], requests: [], reviews: [], contacts: {}, dbState: 'loading', canWrite: null,
+  analysis: null, analysedText: '', aiOk: null, aiFilled: {}, extraDraft: '',
+  matched: false, picked: null, pinned: null, inContact: false, sent: false, joined: false, open: false,
+  rqFilter: 'new', exFilter: 'pending',
+};
+let db = null;
+/* ---------- outside Claude the page is the public site and talks to its own backend ---------- */
+const HOSTED = !(window.claude && window.claude.use);
+const SUPA = { url: 'https://nnyiahkmyqjxjhftugvz.supabase.co', key: 'sb_publishable_0Ts5ZfA4BiGNnwJR1Oc_Xw_vZ0Brx3P' };
+const supa = (() => {
+  const SLOT = 'hometongue.operator';
+  let session = null, refreshing = null;
+  try { session = JSON.parse(localStorage.getItem(SLOT) || 'null'); } catch (e) { session = null; }
+  const keep = v => { session = v; try { if (v) localStorage.setItem(SLOT, JSON.stringify(v)); else localStorage.removeItem(SLOT); } catch (e) { /* storage is off */ } };
+  const pack = d => ({ access: d.access_token, refresh: d.refresh_token, until: Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600), email: (d.user && d.user.email) || '' });
+  async function send(path, o) {
+    o = o || {};
+    const headers = { apikey: SUPA.key, 'Content-Type': 'application/json' };
+    if (o.bearer) headers.Authorization = 'Bearer ' + o.bearer;
+    if (o.prefer) headers.Prefer = o.prefer;
+    const r = await fetch(SUPA.url + path, { method: o.method || 'GET', headers, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+    const text = await r.text(); let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (!r.ok) { const err = new Error('request failed'); err.status = r.status; err.code = String((data && (data.error || data.error_code || data.message || data.code)) || ''); throw err; }
+    return data;
+  }
+  async function token() {
+    if (!session) return null;
+    if (session.until - 60 > Date.now() / 1000) return session.access;
+    if (!refreshing) {
+      refreshing = send('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.refresh } })
+        .then(d => { keep(pack(d)); }, e => { if (e.status && e.status < 500) keep(null); })
+        .finally(() => { refreshing = null; });
+    }
+    await refreshing;
+    return session ? session.access : null;
+  }
+  return {
+    signedIn: () => !!session,
+    email: () => (session ? session.email : ''),
+    async signIn(email, password) { keep(pack(await send('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }))); },
+    signOut() { const t = session && session.access; keep(null); if (t) send('/auth/v1/logout', { method: 'POST', bearer: t }).catch(() => {}); },
+    async call(path, o) { return send(path, Object.assign({}, o, { bearer: await token() })); },
+    open: (path, o) => send(path, o),
+  };
+})();
+/* the same small surface the page uses inside Claude, kept on tables whose rules let visitors read only published professionals and reviews */
+function hostedDb() {
+  const TABLE = { experts: 'experts', requests: 'requests', reviews: 'reviews', expertContacts: 'expert_contacts' };
+  const STAFF = ['requests', 'expertContacts'];
+  const subs = {};
+  const shot = rows => ({ docs: rows.map(r => ({ id: r.id, data: () => (r.data && typeof r.data === 'object' ? r.data : {}) })), metadata: { fromCache: false } });
+  async function load(coll) {
+    const list = subs[coll] || []; if (!list.length) return;
+    if (STAFF.includes(coll) && !S.canWrite) { list.forEach(x => x.ok(shot([]))); return; }
+    try { const rows = await supa.call('/rest/v1/' + TABLE[coll] + '?select=id,data'); list.forEach(x => x.ok(shot(Array.isArray(rows) ? rows : []))); }
+    catch (e) { list.forEach(x => { if (x.err) x.err(e); }); }
+  }
+  const ref = (coll, id) => ({
+    id,
+    async set(data) { await supa.call('/rest/v1/' + TABLE[coll] + '?on_conflict=id', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', body: { id, data } }); await load(coll); },
+    async update(patch) { await supa.call('/rest/v1/rpc/patch_doc', { method: 'POST', body: { tbl: TABLE[coll], doc_id: id, patch } }); await load(coll); },
+    async delete() { await supa.call('/rest/v1/' + TABLE[coll] + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); await load(coll); },
+  });
+  return {
+    collection: coll => ({
+      doc: id => ref(coll, id || Date.now().toString(36) + Math.random().toString(36).slice(2, 12)),
+      onSnapshot(ok, err) { (subs[coll] = subs[coll] || []).push({ ok, err }); load(coll); return () => {}; },
+    }),
+    doc: path => { const cut = path.indexOf('/'); return ref(path.slice(0, cut), path.slice(cut + 1)); },
+    reload: () => Promise.all(Object.keys(subs).map(load)),
+    /* visitors never write to a table: one guarded call checks the fields and the rate */
+    async submit(name, payload) { const id = await supa.call('/rest/v1/rpc/' + name, { method: 'POST', body: { payload } }); if (S.canWrite) await this.reload(); return id; },
+  };
+}
+const dirty = new Set();
+const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const inLang = (o, lang) => (o && (o[lang] || o.ko)) || '';
+const fill = (v, lang) => (typeof v === 'string' && v.includes('{country}') ? v.replace('{country}', inLang(COUNTRIES[S.country].name, lang)) : v);
+const t = key => fill((I18N[S.lang] && I18N[S.lang][key] != null ? I18N[S.lang][key] : I18N.ko[key]) ?? key, S.lang);
+const tIn = (lang, key) => fill((I18N[lang] && I18N[lang][key] != null ? I18N[lang][key] : I18N.ko[key]) ?? key, lang);
+const str = (v, max = 400) => (typeof v === 'string' ? v.slice(0, max) : '');
+const arr = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+const catOf = id => CATS.find(c => c.id === id);
+const catLabel = (id, lang = S.lang) => { const c = catOf(id); return c ? (c[lang] || c.ko) : ''; };
+const areaLabel = (id, lang = S.lang) => (id === 'all' ? tIn(lang, 'area.any') : (AREAS.find(a => a.id === id) || {}).label || '');
+
+const ym = ts => { const d = new Date(ts); return isNaN(d) ? '' : d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
+const flash = {}, drafts = {};
+const hasNum = v => /\d/.test(str(v, 60));
+const abnText = v => str(v, 20).replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4');
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'hidden') el[k] = !!v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+function setStatus(id, text, kind) {
+  const el = $(id); if (!el) return;
+  el.replaceChildren(); el.textContent = text || '';
+  el.className = 'status' + (kind ? ' ' + kind : '');
+}
+function fillSelect(sel, options, firstLabel) {
+  const keep = sel.value;
+  sel.replaceChildren(h('option', { value: '', text: firstLabel }), ...options.map(([v, label]) => h('option', { value: v, text: label })));
+  sel.value = options.some(([v]) => v === keep) ? keep : '';
+}
+/* errors sit under the field they belong to, and the first one takes focus */
+let firstBad = null;
+function fieldError(id, msg) {
+  const f = $(id), e = $('err-' + id);
+  if (f) f.setAttribute('aria-invalid', 'true');
+  if (e) { e.textContent = msg; e.hidden = false; }
+  if (!firstBad) firstBad = f || e;
+}
+function clearError(id) {
+  const f = $(id), e = $('err-' + id);
+  if (f) f.removeAttribute('aria-invalid');
+  if (e) { e.hidden = true; e.textContent = ''; }
+}
+function clearErrors(scope) {
+  firstBad = null;
+  scope.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+  scope.querySelectorAll('.ferr').forEach(e => { e.hidden = true; e.textContent = ''; });
+}
+function focusFirstBad() { if (firstBad && firstBad.focus) firstBad.focus(); return !!firstBad; }
+document.addEventListener('input', ev => {
+  const el = ev.target; if (el && el.id && el.hasAttribute('aria-invalid')) clearError(el.id);
+}, true);
+
+const SEAL = '<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="23" r="15.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M15 23.5l5.6 5.6L31.5 17.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SEAL_NONE = '<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/></svg>';
+function sealNode(on) {
+  const label = t(on ? 'seal.on' : 'seal.off');
+  const s = h('span', { class: 'seal' + (on ? '' : ' none'), role: 'img', 'aria-label': label, title: label });
+  s.innerHTML = on ? SEAL : SEAL_NONE;
+  return s;
+}
+/* never rebuild a list while the reader is typing or choosing inside it */
+function safeRender(key, container, fn) {
+  const a = document.activeElement;
+  if ((key === 'desk' && pressing) || (a && container.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) { dirty.add(key); return; }
+  dirty.delete(key); fn();
+}
+function flushDirty() {
+  if (dirty.has('desk')) renderDesk();
+  if (dirty.has('matches')) renderMatches();
+  if (dirty.has('summary')) renderSummary();
+}
+document.addEventListener('focusout', () => setTimeout(flushDirty, 0));
+/* a click on the desk must land on the button that was pressed, so its lists wait for the release */
+let pressing = false;
+document.addEventListener('pointerdown', () => { pressing = true; }, true);
+['pointerup', 'pointercancel'].forEach(type => document.addEventListener(type, () => setTimeout(() => { pressing = false; flushDirty(); }, 0), true));
+
+/* ---------- professionals ---------- */
+/* records made before places existed belong to the first place opened */
+const inPlace = e => !!e && (e.country || 'au') === S.country && (e.city || 'sydney') === S.city;
+const speaksHere = e => inPlace(e) && e.status === 'verified' && arr(e.langs).includes(S.lang);
+const licensed = e => !arr(e.cats).some(id => (catOf(id) || {}).reg) || !!(e.checks && e.checks.licence);
+const pinnedExpert = () => { const e = S.experts.find(x => x.id === S.pinned); return speaksHere(e) && licensed(e) ? e : null; };
+
+function expertNode(e, extra) {
+  extra = extra || {};
+  const c = e.checks || {};
+  const verified = e.status === 'verified';
+  const where = arr(e.areas).map(id => areaLabel(id)).filter(Boolean).join(' / ');
+  const speaks = arr(e.langs).map(l => LANG_NAME[l] || l).join(' · ');
+  /* the numbers a reader can look up themselves, and what customers connected here said afterwards */
+  const nums = verified ? [c.abn && hasNum(e.abn) ? 'ABN ' + abnText(e.abn) : '', c.licence && hasNum(e.licence) ? t('f.licence') + ' ' + str(e.licence, 60) : ''].filter(Boolean).join('  ·  ') : '';
+  const jobs = S.reviews.filter(v => v.expertId === e.id), rated = jobs.filter(v => v.rating > 0);
+  const voice = jobs.filter(v => v.text).sort((a, b) => b.at - a.at)[0];
+  const proof = jobs.length ? h('div', { class: 'proof' },
+    h('p', { class: 'proof-line' },
+      h('b', { text: t('proof.done').replace('{n}', String(jobs.length)) }),
+      rated.length ? h('span', { text: t('proof.rating').replace('{r}', (rated.reduce((a, v) => a + v.rating, 0) / rated.length).toFixed(1)).replace('{n}', String(rated.length)) }) : null,
+      jobs.some(v => v.sample) ? h('span', { class: 'tag', text: t('sample.tag') }) : null),
+    voice ? h('blockquote', { text: voice.text }) : null,
+    voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null) : null;
+  const body = h('div', { class: 'pro-body' },
+    h('div', { class: 'pro-head' },
+      h('h3', { text: str(e.name, 80) || '—' }),
+      e.sample ? h('span', { class: 'tag', text: t('sample.tag') }) : null,
+      !verified ? h('span', { class: 'tag tag-warn', text: t('pending.tag') }) : null),
+    h('p', { class: 'cat', text: arr(e.cats).map(id => catLabel(id)).filter(Boolean).join(', ') }),
+    h('p', { class: 'meta', text: [where, speaks].filter(Boolean).join('  ·  ') }),
+    str(e.intro) ? h('p', { class: 'intro', text: str(e.intro) }) : null,
+    h('div', { class: 'why' },
+      extra.areaHit ? h('span', { text: t('why.area') }) : null,
+      !extra.areaHit && extra.anyArea ? h('span', { text: t('why.anyarea') }) : null,
+      verified && c.licence ? h('span', { text: t('why.lic') }) : null,
+      verified && c.abn ? h('span', { text: t('why.abn') }) : null,
+      verified && c.insurance ? h('span', { text: t('why.ins') }) : null,
+      verified && e.checkedAt && (c.abn || c.licence || c.insurance) ? h('time', { text: t('why.date').replace('{d}', ym(e.checkedAt)) }) : null),
+    nums ? h('p', { class: 'nums', text: nums }) : null,
+    proof,
+    extra.pick || null,
+    extra.action ? h('div', { class: 'act' }, extra.action) : null);
+  return h('article', { class: 'pro' }, sealNode(verified && (c.abn || c.licence)), body);
+}
+
+function findMatches(cat, area) {
+  const def = catOf(cat);
+  const judge = e => {
+    const areas = arr(e.areas), c = e.checks || {};
+    const areaHit = !!area && areas.includes(area), anyArea = areas.includes('all');
+    return { e, areaHit, anyArea, score: (areaHit ? 3 : 0) + (anyArea ? 1 : 0) + (c.licence ? 2 : 0) + (c.abn ? 1 : 0) + (c.insurance ? 1 : 0) };
+  };
+  let found = !def ? [] : S.experts
+    .filter(e => speaksHere(e) && arr(e.cats).includes(cat))
+    .filter(e => !def.reg || (e.checks && e.checks.licence))
+    .map(judge)
+    .filter(m => !area || m.areaHit || m.anyArea)
+    .sort((a, b) => b.score - a.score || String(a.e.name).localeCompare(String(b.e.name)));
+  const pin = pinnedExpert();
+  if (pin) found = [judge(pin), ...found.filter(m => m.e.id !== pin.id)];
+  return found.slice(0, 3);
+}
+
+function renderMatches() {
+  const box = $('req-matches');
+  if (!S.matched) return;
+  safeRender('matches', box, () => {
+    const found = findMatches($('req-cat').value, $('req-area').value);
+    if (S.picked === null && found.length) S.picked = pinnedExpert() ? [S.pinned] : found.map(m => m.e.id);
+    if (!found.length) {
+      box.replaceChildren(h('div', { class: 'emptybox' }, h('p', { text: S.dbState === 'loading' ? t('ex.loading') : t('match.none') })));
+      return;
+    }
+    box.replaceChildren(...found.map(m => {
+      const cb = h('input', { type: 'checkbox', id: 'pick-' + m.e.id, checked: (S.picked || []).includes(m.e.id) });
+      cb.addEventListener('change', () => {
+        S.picked = (S.picked || []).filter(x => x !== m.e.id);
+        if (cb.checked) S.picked.push(m.e.id);
+        snap();
+      });
+      return expertNode(m.e, { areaHit: m.areaHit, anyArea: m.anyArea, pick: h('label', { class: 'pick' }, cb, h('span', { text: t('match.pick') })) });
+    }));
+  });
+}
+
+function pinExpert(e) {
+  S.pinned = e.id; S.sent = false; S.picked = null;
+  if (!$('req-cat').value && arr(e.cats)[0]) { $('req-cat').value = arr(e.cats)[0]; delete S.aiFilled.cat; }
+  renderRequestCard(); snap();
+  location.hash = '#request';
+  setTimeout(() => $('req-text').focus(), 80);
+}
+
+function renderExperts() {
+  const list = $('ex-list'), note = $('ex-note');
+  const cat = $('ex-cat').value, area = $('ex-area').value, only = $('ex-verified').checked;
+  const shown = S.experts
+    .filter(e => inPlace(e) && arr(e.langs).includes(S.lang) && e.status !== 'rejected')
+    .filter(e => (only ? e.status === 'verified' : true))
+    .filter(e => !cat || arr(e.cats).includes(cat))
+    .filter(e => !area || arr(e.areas).includes(area) || arr(e.areas).includes('all'))
+    .sort((a, b) => (a.status === 'verified' ? 0 : 1) - (b.status === 'verified' ? 0 : 1) || String(a.name).localeCompare(String(b.name)));
+  const anySample = shown.some(e => e.sample);
+  note.hidden = !anySample; note.textContent = anySample ? t('ex.sampleNote') : '';
+  $('ex-count').textContent = shown.length ? t('ex.count').replace('{n}', String(shown.length)) : '';
+  if (!shown.length) {
+    const offline = (S.dbState === 'none' || S.dbState === 'error' || S.dbState === 'slow') && !S.experts.length;
+    const waiting = S.dbState === 'loading';
+    list.replaceChildren(h('div', { class: 'emptybox' },
+      h('p', { text: waiting ? t('ex.loading') : offline ? t('ex.offline') : t('ex.empty') }),
+      waiting || offline ? null : h('a', { class: 'btn small', href: '#request', text: t('ex.emptyCta') })));
+    return;
+  }
+  list.replaceChildren(...shown.map(e => {
+    const go = speaksHere(e) && licensed(e) ? h('button', { type: 'button', class: 'btn ghost small', text: t('ex.request') }) : null;
+    if (go) go.addEventListener('click', () => pinExpert(e));
+    return expertNode(e, { action: go });
+  }));
+}
+
+/* ---------- request flow ---------- */
+function renderSteps() {
+  const cur = S.sent ? 4 : !S.matched ? 1 : S.inContact ? 3 : 2;
+  $('req-steps').querySelectorAll('li').forEach(li => {
+    const n = Number(li.dataset.step), state = n < cur ? 'done' : n === cur ? 'now' : '';
+    if (state) li.dataset.state = state; else delete li.dataset.state;
+    if (state === 'now') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    li.querySelector('b').textContent = state === 'done' ? '✓' : String(n);
+  });
+}
+/* the chips show what can be matched right now in this language, most covered first */
+function liveCats() {
+  const n = {};
+  S.experts.filter(e => speaksHere(e) && licensed(e)).forEach(e => arr(e.cats).forEach(id => { if (catOf(id)) n[id] = (n[id] || 0) + 1; }));
+  const order = id => CATS.findIndex(c => c.id === id);
+  return Object.keys(n).sort((a, b) => n[b] - n[a] || order(a) - order(b)).slice(0, 8);
+}
+function renderQuick() {
+  const cur = $('req-cat').value, live = liveCats();
+  $('req-quick-text').textContent = t(live.length ? 'quick.live' : 'quick.label');
+  $('req-quick').replaceChildren(...(live.length ? live : QUICK).map(id => {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(cur === id), text: catLabel(id) });
+    b.addEventListener('click', () => {
+      $('req-cat').value = $('req-cat').value === id ? '' : id;
+      delete S.aiFilled.cat; S.picked = null; clearError('req-cat');
+      renderQuick(); renderSummary(); renderMatches(); snap();
+    });
+    return b;
+  }));
+}
+function openDetails(open) {
+  S.open = !!open;
+  $('req-details').hidden = !S.open;
+  const b = $('btn-details');
+  b.setAttribute('aria-expanded', String(S.open));
+  b.textContent = t(S.open ? 'btn.detailsHide' : 'btn.details');
+}
+function renderPinned() {
+  const box = $('req-pinned'), e = pinnedExpert();
+  box.hidden = !e;
+  if (!e) return;
+  const rm = h('button', { type: 'button', class: 'link', text: t('pin.remove') });
+  rm.addEventListener('click', () => { S.pinned = null; S.picked = null; renderPinned(); renderMatches(); snap(); });
+  box.replaceChildren(h('span', { text: t('pin.label') }), h('b', { text: str(e.name, 80) }), rm);
+}
+function renderSummary() {
+  const box = $('req-summary');
+  if (!S.matched) return;
+  const fresh = S.analysis && S.analysedText === $('req-text').value.trim() ? S.analysis : {};
+  safeRender('summary', box, () => {
+    const keep = $('req-extra') ? $('req-extra').value : S.extraDraft;
+    const edit = h('button', { type: 'button', class: 'link', text: t('btn.edit') });
+    edit.addEventListener('click', () => { openDetails(true); $('req-cat').focus(); snap(); });
+    const fact = (key, value) => (value ? h('span', null, h('b', { text: t(key) }), value) : null);
+    const qs = arr(fresh.questions);
+    const extra = h('textarea', { id: 'req-extra', class: 'short', 'data-i18n-ph': 'sum.extraPh', placeholder: t('sum.extraPh') });
+    extra.value = keep || '';
+    box.replaceChildren(
+      h('div', { class: 'summary-head' }, h('h3', { text: t('sum.title') }), edit),
+      fresh.summary ? h('p', { text: fresh.summary }) : null,
+      h('div', { class: 'facts' },
+        fact('f.cat', catLabel($('req-cat').value)),
+        fact('f.area', areaLabel($('req-area').value) || t('area.any')),
+        fact('f.when', $('req-when').value.trim()),
+        fact('f.budget', $('req-budget').value.trim())),
+      qs.length ? h('h4', { text: t('sum.ask') }) : null,
+      qs.length ? h('ul', null, qs.map(q => h('li', { text: q }))) : null,
+      h('div', { class: 'field' },
+        h('label', { for: 'req-extra' }, t('sum.extra') + ' ', h('span', { class: 'opt', text: t('optional') })), extra));
+  });
+  const def = catOf($('req-cat').value), note = $('req-regnote');
+  note.hidden = !(def && def.reg);
+  note.textContent = def && def.reg ? t('reg.note') : '';
+}
+function renderRequestCard() {
+  $('req-form').hidden = S.sent; $('req-done').hidden = !S.sent;
+  $('step-2').hidden = !S.matched; $('step-3').hidden = !S.matched;
+  $('req-hint').textContent = t(S.aiOk === false ? 'form.hintNoAi' : 'form.hint');
+  const find = $('btn-find');
+  find.textContent = t(S.matched ? 'btn.refind' : 'btn.find');
+  find.classList.toggle('ghost', S.matched);
+  renderSteps(); renderQuick(); renderPinned(); renderSummary(); renderMatches();
+}
+
+function buildPrompt(raw) {
+  return [
+    'You organise one service request for a marketplace that connects immigrants in Sydney, Australia with professionals who speak their own language.',
+    'Customer language: ' + LANG_NAME[S.lang] + '. Operator language: Korean.',
+    'Categories (id = meaning): ' + CATS.map(c => c.id + ' = ' + c.ko + ' / ' + c.zh).join('; '),
+    'Regions (id = meaning): ' + AREAS.map(a => a.id + ' = ' + a.label).join('; '),
+    'Only organise what the customer wrote. Do not invent details. Do not give legal, migration, tax or financial advice.',
+    'Reply with only one JSON object with these keys:',
+    '"cat": one category id, or "" if unclear; "area": one region id, or "" if unclear;',
+    '"when": short text in the customer language, or ""; "budget": short text in the customer language, or "";',
+    '"summary": a neutral 1-2 sentence summary in the customer language; "summaryOp": the same summary in Korean;',
+    '"questions": up to 3 short questions in the customer language that a professional needs answered and the text does not say.',
+    'Example: {"cat":"clean","area":"iw","when":"...","budget":"","summary":"...","summaryOp":"...","questions":["..."]}',
+    'Request text:', '"""', raw.slice(0, 3000), '"""',
+  ].join('\n');
+}
+function normaliseAnalysis(o) {
+  o = o && typeof o === 'object' ? o : {};
+  return {
+    cat: catOf(o.cat) ? o.cat : '', area: AREAS.some(a => a.id === o.area) ? o.area : '',
+    when: str(o.when, 80), budget: str(o.budget, 80), summary: str(o.summary, 500), summaryOp: str(o.summaryOp, 500),
+    questions: arr(o.questions).slice(0, 3).map(q => q.slice(0, 160)),
+  };
+}
+const samplePromise = HOSTED
+  ? supa.open('/functions/v1/intake').then(d => (d && d.ai ? {} : null), () => null)
+  : window.claude.use('sample').catch(() => null);
+async function intake(raw) {
+  try { const d = await supa.open('/functions/v1/intake', { method: 'POST', body: { raw: raw.slice(0, 3000), lang: S.lang } }); return d && d.result; }
+  catch (e) { if (e.status === 503 || e.status === 429) e.code = 'capability_disabled'; throw e; }
+}
+function aiGone() { S.aiOk = false; $('req-hint').textContent = t('form.hintNoAi'); }
+samplePromise.then(s => { if (!s) aiGone(); else S.aiOk = true; });
+
+/* one button: AI organises the text, and fills only what the reader has not chosen themselves */
+async function analyze(raw) {
+  let skip; const skipped = new Promise(r => { skip = r; });
+  const box = $('req-status'), stop = h('button', { type: 'button', class: 'link', text: t('btn.skip') });
+  stop.addEventListener('click', () => skip('skip'));
+  box.className = 'status thinking';
+  box.replaceChildren(h('span', { class: 'spin', 'aria-hidden': 'true' }), h('span', { text: t('ai.thinking') }), stop);
+  let failed = false;
+  try {
+    const sample = await Promise.race([samplePromise, skipped]);
+    if (sample === 'skip') return;
+    if (!sample) { aiGone(); return; }
+    const answer = await Promise.race([HOSTED ? intake(raw) : sample.json(buildPrompt(raw)), skipped]);
+    if (answer === 'skip') return;
+    const a = normaliseAnalysis(answer);
+    for (const [key, id] of [['cat', 'req-cat'], ['area', 'req-area'], ['when', 'req-when'], ['budget', 'req-budget']]) {
+      const el = $(id);
+      if (!el.value || S.aiFilled[key]) { el.value = a[key]; S.aiFilled[key] = true; }
+    }
+    S.analysis = a; S.analysedText = raw;
+  } catch (e) {
+    const gone = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+    if (e && gone.includes(e.code)) aiGone(); else failed = true;
+  } finally { setStatus('req-status', failed ? t('ai.fail') : '', failed ? 'err' : ''); }
+}
+
+async function find() {
+  clearErrors($('step-1'));
+  const raw = $('req-text').value.trim();
+  if (!raw) { fieldError('req-text', t('err.needText')); focusFirstBad(); return; }
+  const btn = $('btn-find'); btn.disabled = true;
+  try { if (S.aiOk !== false && S.analysedText !== raw) await analyze(raw); }
+  finally { btn.disabled = false; }
+  if (!$('req-cat').value) { openDetails(true); renderQuick(); fieldError('req-cat', t('err.needCat')); focusFirstBad(); snap(); return; }
+  S.matched = true; S.picked = null; S.inContact = false;
+  renderRequestCard(); snap();
+  $('step-2').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}
+
+async function sendRequest() {
+  const form = $('req-form'); clearErrors(form);
+  const raw = $('req-text').value.trim(), cat = $('req-cat').value;
+  const name = $('req-name').value.trim(), contact = $('req-contact').value.trim();
+  if (!raw) fieldError('req-text', t('err.needText'));
+  if (!cat) { openDetails(true); fieldError('req-cat', t('err.needCat')); }
+  if (!name) fieldError('req-name', t('err.needName'));
+  if (!contact) fieldError('req-contact', t('err.needContactOnly'));
+  if (!$('req-consent').checked) fieldError('req-consent', t('err.needConsent'));
+  if (focusFirstBad()) return;
+  if (!db) { setStatus('send-status', t('err.save'), 'err'); return; }
+  const a = S.analysis && S.analysedText === raw ? S.analysis : {};
+  const extra = $('req-extra') ? $('req-extra').value.trim() : '';
+  const btn = $('btn-send'); btn.disabled = true;
+  try {
+    const record = {
+      lang: S.lang, country: S.country, city: S.city, raw: raw.slice(0, 3000), cat, area: $('req-area').value,
+      when: $('req-when').value.trim().slice(0, 80), budget: $('req-budget').value.trim().slice(0, 80),
+      summary: a.summary || '', summaryOp: a.summaryOp || '', questions: a.questions || [], extra: extra.slice(0, 1000),
+      matches: (S.picked || []).slice(0, 3), name: name.slice(0, 80), contact: contact.slice(0, 120),
+      status: 'new', createdAt: Date.now(),
+    };
+    if (HOSTED) await db.submit('submit_request', record); else await db.collection('requests').doc().set(record);
+    form.reset();
+    Object.assign(S, { analysis: null, analysedText: '', aiFilled: {}, extraDraft: '', matched: false, picked: null, pinned: null, inContact: false, sent: true });
+    $('req-summary').replaceChildren(); openDetails(false); setStatus('send-status', '');
+    renderRequestCard(); snap();
+    $('req-done').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  } catch (e) { setStatus('send-status', sendError(e), 'err'); }
+  finally { btn.disabled = false; }
+}
+const sendError = e => (!HOSTED ? t('err.save') : e && e.status === 429 ? t('err.busy') : t('err.send'));
+
+/* ---------- join ---------- */
+let autoLang = null;
+function checkOwnLang() {
+  const prev = autoLang && autoLang !== S.lang ? $('j-lang-' + autoLang) : null;
+  if (prev) prev.checked = false;
+  const own = $('j-lang-' + S.lang); if (own) own.checked = true;
+  autoLang = S.lang;
+}
+async function sendJoin(ev) {
+  ev.preventDefault();
+  const form = $('join-form'); clearErrors(form);
+  const name = $('j-name').value.trim(), cat = $('j-cat').value, area = $('j-area').value, contact = $('j-contact').value.trim();
+  const abn = $('j-abn').value.replace(/\s+/g, '');
+  const langs = JOIN_LANGS.filter(l => $('j-lang-' + l).checked);
+  if (!name) fieldError('j-name', t('err.j.name'));
+  if (!cat) fieldError('j-cat', t('err.needCat'));
+  if (!area) fieldError('j-area', t('err.j.area'));
+  if (!langs.length) fieldError('j-langs', t('err.j.langs'));
+  if (abn && !/^\d{11}$/.test(abn)) fieldError('j-abn', t('err.abn'));
+  if (!contact) fieldError('j-contact', t('err.needContactOnly'));
+  if (firstBad && firstBad.id === 'j-langs') firstBad = $('j-lang-' + JOIN_LANGS[0]);
+  if (focusFirstBad()) return;
+  if (!db) { setStatus('join-status', t('err.save'), 'err'); return; }
+  const btn = $('btn-join'); btn.disabled = true;
+  try {
+    const record = {
+      name: name.slice(0, 80), country: S.country, city: S.city, cats: [cat], areas: [area], langs, abn, licence: $('j-lic').value.trim().slice(0, 60),
+      insured: $('j-ins').checked, intro: $('j-intro').value.trim().slice(0, 400),
+      status: 'pending', checks: { abn: false, licence: false, insurance: false }, createdAt: Date.now(),
+    };
+    if (HOSTED) await db.submit('submit_expert', Object.assign({ contact: contact.slice(0, 120) }, record));
+    else {
+      const ref = db.collection('experts').doc();
+      await ref.set(record);
+      await db.doc('expertContacts/' + ref.id).set({ contact: contact.slice(0, 120), createdAt: Date.now() });
+    }
+    form.reset(); checkOwnLang(); setStatus('join-status', '');
+    S.joined = true; renderJoin(); snap();
+  } catch (e) { setStatus('join-status', sendError(e), 'err'); }
+  finally { btn.disabled = false; }
+}
+function renderJoin() { $('join-form').hidden = S.joined; $('join-done').hidden = !S.joined; }
+
+/* ---------- desk (operator, Korean) ---------- */
+function messageFor(r) {
+  const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
+  return [
+    '[hometongue] ' + tIn(L, 'msg.head'),
+    tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L),
+    tIn(L, 'f.area') + ': ' + (areaLabel(r.area, L) || tIn(L, 'area.any')),
+    str(r.when) ? tIn(L, 'f.when') + ': ' + str(r.when) : null,
+    str(r.budget) ? tIn(L, 'f.budget') + ': ' + str(r.budget) : null,
+    tIn(L, 'msg.body') + ': ' + (str(r.summary, 500) || str(r.raw, 500)),
+    str(r.extra, 1000) ? tIn(L, 'msg.extra') + ': ' + str(r.extra, 1000) : null,
+    '', tIn(L, 'msg.tail'),
+  ].filter(x => x !== null).join('\n');
+}
+function quotesMessage(r, matched, quotes) {
+  const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
+  const lines = matched.filter(e => quotes[e.id]).map((e, i) => {
+    const q = quotes[e.id], c = e.checks || {};
+    const checked = [c.abn ? 'ABN' : '', c.licence ? tIn(L, 'f.licence') : '', c.insurance ? tIn(L, 'f.insurance') : ''].filter(Boolean).join(', ');
+    return (i + 1) + '. ' + str(e.name, 80) + '\n   ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') + (checked ? '\n   ' + tIn(L, 'qm.checked') + ': ' + checked : '');
+  });
+  return ['[hometongue] ' + tIn(L, 'qm.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), '', ...lines, '', tIn(L, 'qm.tail')].join('\n');
+}
+function handoverMessage(r, e, q) {
+  const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
+  return [
+    '[hometongue] ' + tIn(L, 'hand.head'),
+    tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L),
+    tIn(L, 'hand.customer') + ': ' + [str(r.name, 80), str(r.contact, 120)].filter(Boolean).join(' · '),
+    q ? tIn(L, 'hand.quote') + ': ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') : null,
+    tIn(L, 'msg.body') + ': ' + (str(r.summary, 500) || str(r.raw, 500)),
+    '', tIn(L, 'hand.tail'),
+  ].filter(x => x !== null).join('\n');
+}
+function armed(btn, label, run) {
+  if (btn.dataset.armed) { run(); return; }
+  const was = btn.textContent; btn.dataset.armed = '1'; btn.textContent = label;
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = was; }, 4000);
+}
+async function write(fn) {
+  try { await fn(); setStatus('desk-status', ''); }
+  catch (e) {
+    setStatus('desk-status', HOSTED ? '저장하지 못했습니다. 다시 시도해도 안 되면 로그아웃한 뒤 다시 로그인해 주세요.' : '저장하지 못했습니다. 쓰기 권한을 확인해 주세요.', 'err');
+    if (HOSTED && e && (e.status === 401 || e.status === 403)) checkOperator();
+  }
+}
+const kv = (label, value) => (value ? h('span', null, h('b', { text: label }), value) : null);
+function quietDelete(run) {
+  const b = h('button', { type: 'button', class: 'link', text: '삭제' });
+  b.addEventListener('click', () => armed(b, '한 번 더 누르면 삭제', () => write(run)));
+  return b;
+}
+function requestItem(r) {
+  const names = arr(r.matches).map(id => (S.experts.find(e => e.id === id) || {}).name).filter(Boolean);
+  const sel = h('select', { id: 'rq-status-' + r.id, 'aria-label': '상태' }, STATUSES.map(([v, label]) => h('option', { value: v, text: label })));
+  sel.value = STATUSES.some(([v]) => v === r.status) ? r.status : 'new';
+  sel.addEventListener('change', () => { const v = sel.value; sel.blur(); write(() => db.doc('requests/' + r.id).update({ status: v })); });
+  const copyBox = h('textarea', { class: 'copy', id: 'rq-msg-' + r.id, readonly: true, hidden: true, 'aria-label': '복사할 메시지' });
+  const copier = (kind, label, primary, getText) => {
+    const key = kind + r.id;
+    const b = h('button', { type: 'button', class: 'btn small' + (primary ? '' : ' ghost'), text: flash[key] ? '복사했습니다' : label });
+    b.addEventListener('click', async () => {
+      const msg = getText();
+      try {
+        await navigator.clipboard.writeText(msg);
+        flash[key] = true; b.textContent = '복사했습니다';
+        setTimeout(() => { delete flash[key]; if (b.isConnected) b.textContent = label; else renderDesk(); }, 2000);
+      } catch (e) { const box = $('rq-msg-' + r.id) || copyBox; box.hidden = false; box.value = msg; box.focus(); box.select(); }
+    });
+    return b;
+  };
+  const copyBtn = copier('msg', '전문가에게 보낼 메시지 복사', sel.value === 'new', () => messageFor(r));
+  /* quotes that come back are recorded per professional, then sent to the customer as one comparison */
+  const matched = arr(r.matches).map(id => S.experts.find(e => e.id === id)).filter(Boolean);
+  const saved = r.quotes && typeof r.quotes === 'object' ? r.quotes : {};
+  const readQuotes = () => {
+    const q = {};
+    matched.forEach(e => {
+      const v = k => (($('q-' + k + '-' + r.id + '-' + e.id) || {}).value || '').trim().slice(0, 200);
+      if (v('price') || v('when') || v('note')) q[e.id] = { price: v('price'), when: v('when'), note: v('note') };
+    });
+    return q;
+  };
+  const qInput = (e, k, label) => {
+    const el = h('input', { type: 'text', id: 'q-' + k + '-' + r.id + '-' + e.id, 'aria-label': str(e.name, 80) + ' ' + label, placeholder: label });
+    el.value = str((saved[e.id] || {})[k], 200);
+    el.addEventListener('change', () => write(() => db.doc('requests/' + r.id).update({ quotes: readQuotes() })));
+    return el;
+  };
+  const adder = h('select', { id: 'rq-add-' + r.id, 'aria-label': '전문가 추가' }, h('option', { value: '', text: '전문가 추가…' }),
+    S.experts.filter(e => e.status === 'verified' && (e.country || 'au') === (r.country || 'au') && arr(e.langs).includes(r.lang) && !arr(r.matches).includes(e.id))
+      .sort((a, b) => String(a.name).localeCompare(String(b.name)))
+      .map(e => h('option', { value: e.id, text: str(e.name, 80) + ' · ' + arr(e.cats).map(id => catLabel(id, 'ko')).join(', ') })));
+  adder.addEventListener('change', () => {
+    const id = adder.value; if (!id) return;
+    adder.blur(); write(() => db.doc('requests/' + r.id).update({ matches: [...arr(r.matches), id].slice(0, 5) }));
+  });
+  const quoteBtn = copier('quote', '고객에게 보낼 견적 비교 복사', sel.value !== 'new', () => quotesMessage(r, matched, readQuotes()));
+  const quotes = h('div', { class: 'quotes' },
+    h('h3', { text: '받은 견적' }),
+    matched.length
+      ? matched.map(e => h('div', { class: 'qrow' }, h('b', { text: str(e.name, 80) }), qInput(e, 'price', '금액'), qInput(e, 'when', '가능한 날짜'), qInput(e, 'note', '메모')))
+      : h('p', { class: 'hint', text: '전달한 전문가가 없습니다. 아래에서 직접 찾아 추가하세요.' }),
+    h('div', { class: 'actions' }, adder, quoteBtn));
+  /* the customer's choice, the hand-over of their contact to that one professional, and the review that closes the job */
+  const hired = matched.find(e => e.id === r.hired) || null;
+  const hireSel = h('select', { id: 'rq-hired-' + r.id, 'aria-label': '고객이 고른 전문가' }, h('option', { value: '', text: '고객이 고른 전문가…' }), matched.map(e => h('option', { value: e.id, text: str(e.name, 80) })));
+  hireSel.value = hired ? hired.id : '';
+  hireSel.addEventListener('change', () => { const v = hireSel.value; hireSel.blur(); write(() => db.doc('requests/' + r.id).update({ hired: v })); });
+  const handBtn = copier('hand', '고른 전문가에게 고객 연락처 전달 메시지 복사', false, () => handoverMessage(r, hired, readQuotes()[hired.id]));
+  handBtn.disabled = !hired;
+  const was = r.review && typeof r.review === 'object' ? r.review : null;
+  const d = drafts[r.id] || (drafts[r.id] = { rating: was && was.rating ? String(was.rating) : '', text: was ? str(was.text, 300) : '' });
+  const rate = h('select', { id: 'rq-rate-' + r.id, 'aria-label': '평점' }, h('option', { value: '', text: '평점 없음' }), [5, 4, 3, 2, 1].map(n => h('option', { value: String(n), text: n + '점' })));
+  rate.value = d.rating; rate.addEventListener('change', () => { d.rating = rate.value; });
+  const words = h('input', { type: 'text', id: 'rq-review-' + r.id, maxlength: '300', 'aria-label': '고객이 남긴 후기', placeholder: '고객이 남긴 한 줄 후기 (선택)' });
+  words.value = d.text; words.addEventListener('input', () => { d.text = words.value; });
+  const doneBtn = h('button', { type: 'button', class: 'btn small ghost', text: was ? '후기 고쳐 저장' : '완료 처리' });
+  doneBtn.addEventListener('click', () => write(async () => {
+    const rating = Number(d.rating) || 0, text = d.text.trim().slice(0, 300);
+    await db.doc('reviews/' + r.id).set({ expertId: hired.id, rating, text, cat: str(r.cat, 20), lang: str(r.lang, 12), at: Date.now(), sample: !!r.sample });
+    await db.doc('requests/' + r.id).update({ status: 'done', review: { rating, text } });
+  }));
+  const closing = h('div', { class: 'quotes' },
+    h('h3', { text: '연결과 마무리' }),
+    h('div', { class: 'actions' }, hireSel, handBtn),
+    hired
+      ? h('div', { class: 'actions' }, rate, words, doneBtn)
+      : h('p', { class: 'hint', text: '고객이 견적을 고르면 여기서 그 전문가를 선택하세요. 고객 연락처는 그 전문가에게만 전달합니다.' }),
+    hired ? h('p', { class: 'hint', text: '완료 처리한 요청만 그 전문가의 완료 건수와 후기로 공개됩니다. 후기는 고객이 한 말만 적어 주세요.' }) : null,
+    was ? h('p', { class: 'hint' }, '저장된 후기: ' + (was.rating ? was.rating + '점 ' : '평점 없음 ') + (str(was.text, 300) ? '“' + str(was.text, 300) + '” ' : ''),
+      quietDelete(async () => { await db.doc('reviews/' + r.id).delete(); await db.doc('requests/' + r.id).update({ review: null }); delete drafts[r.id]; })) : null);
+  const korean = str(r.summaryOp || r.summary, 500);
+  return h('div', { class: 'item' },
+    h('div', { class: 'item-head' },
+      h('b', { text: catLabel(r.cat, 'ko') || '분야 미정' }),
+      h('span', { class: 'tag', text: LANG_NAME[r.lang] || str(r.lang, 12) }),
+      r.sample ? h('span', { class: 'tag', text: '예시' }) : null,
+      r.createdAt ? h('time', { text: new Date(r.createdAt).toLocaleDateString('ko-KR') }) : null),
+    korean ? h('p', { text: korean }) : null,
+    h('p', { class: 'raw', text: str(r.raw, 3000) }),
+    h('div', { class: 'kv' },
+      kv('지역', areaLabel(r.area, 'ko') || '시드니 전 지역'), kv('시기', str(r.when)), kv('예산', str(r.budget)),
+      kv('추가 정보', str(r.extra, 1000)),
+      kv('고객', [str(r.name, 80), str(r.contact, 120)].filter(Boolean).join(' · ')),
+      kv('전달할 전문가', names.length ? names.join(', ') : '없음. 직접 찾아야 합니다')),
+    h('div', { class: 'actions' }, copyBtn, sel, quietDelete(() => db.doc('requests/' + r.id).delete())),
+    quotes,
+    closing,
+    copyBox);
+}
+function expertItem(e) {
+  const c = e.checks || {};
+  const box = (key, label) => {
+    const cb = h('input', { type: 'checkbox', id: 'ex-' + key + '-' + e.id, checked: !!c[key] });
+    cb.addEventListener('change', () => write(() => db.doc('experts/' + e.id).update({
+      checks: { abn: $('ex-abn-' + e.id).checked, licence: $('ex-licence-' + e.id).checked, insurance: $('ex-insurance-' + e.id).checked },
+      checkedAt: Date.now(),
+    })));
+    return h('label', null, cb, label);
+  };
+  const setState = (status, label, primary) => {
+    const b = h('button', { type: 'button', class: 'btn small' + (primary ? '' : ' ghost'), text: label });
+    b.addEventListener('click', () => write(() => db.doc('experts/' + e.id).update({ status })));
+    return b;
+  };
+  const state = e.status === 'verified' ? ['공개 중', 'tag tag-ok'] : e.status === 'rejected' ? ['반려', 'tag'] : ['검증 대기', 'tag tag-warn'];
+  return h('div', { class: 'item' },
+    h('div', { class: 'item-head' },
+      h('b', { text: str(e.name, 80) || '—' }), h('span', { class: state[1], text: state[0] }),
+      e.sample ? h('span', { class: 'tag', text: '예시' }) : null),
+    h('div', { class: 'kv' },
+      kv('분야', arr(e.cats).map(id => catLabel(id, 'ko')).join(', ')),
+      kv('지역', arr(e.areas).map(id => areaLabel(id, 'ko')).join(' / ')),
+      kv('언어', arr(e.langs).map(l => LANG_NAME[l] || l).join(' · ')),
+      kv('ABN', str(e.abn, 20)), kv('면허', str(e.licence, 60)), kv('보험', e.insured ? '가입했다고 함' : ''),
+      kv('연락처', str((S.contacts[e.id] || {}).contact, 120))),
+    h('div', { class: 'checks' }, box('abn', 'ABN 확인함'), box('licence', '면허·등록 확인함'), box('insurance', '보험 확인함')),
+    h('div', { class: 'actions' },
+      e.status !== 'verified' ? setState('verified', '검증 완료, 공개', true) : setState('pending', '공개 중지'),
+      e.status === 'pending' ? setState('rejected', '반려') : null,
+      quietDelete(async () => { await db.doc('experts/' + e.id).delete(); await db.doc('expertContacts/' + e.id).delete(); })));
+}
+function segNode(groups, current, counts, pick) {
+  return groups.map(([id, label]) => {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(current === id) }, label, h('i', { text: String(counts[id] || 0) }));
+    b.addEventListener('click', () => pick(id));
+    return b;
+  });
+}
+/* the desk repaints a moment after the data changes, once focus has settled on the next field */
+let deskTimer = 0;
+function renderDesk() { clearTimeout(deskTimer); deskTimer = setTimeout(paintDesk, 40); }
+function paintDesk() {
+  const rq = $('desk-requests'), ex = $('desk-experts');
+  const rqGroup = r => (RQ_GROUPS.find(g => g[2].includes(r.status)) || RQ_GROUPS[0])[0];
+  const exGroup = e => (EX_GROUPS.some(g => g[0] === e.status) ? e.status : 'pending');
+  const rqCounts = {}, exCounts = {};
+  S.requests.forEach(r => { rqCounts[rqGroup(r)] = (rqCounts[rqGroup(r)] || 0) + 1; });
+  S.experts.forEach(e => { exCounts[exGroup(e)] = (exCounts[exGroup(e)] || 0) + 1; });
+  $('seg-requests').replaceChildren(...segNode(RQ_GROUPS, S.rqFilter, rqCounts, id => { S.rqFilter = id; renderDesk(); }));
+  $('seg-experts').replaceChildren(...segNode(EX_GROUPS, S.exFilter, exCounts, id => { S.exFilter = id; renderDesk(); }));
+  const samples = S.experts.filter(e => e.sample).length + S.requests.filter(r => r.sample).length;
+  $('desk-sample-note').textContent = samples ? '화면을 확인하기 위한 예시가 ' + samples + '건 들어 있습니다. 실제 운영을 시작할 때 지우세요.' : '예시 데이터가 없습니다.';
+  $('btn-clear-samples').hidden = !samples;
+  safeRender('desk', $('view-desk'), () => {
+    const reqs = S.requests.filter(r => rqGroup(r) === S.rqFilter).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const exps = S.experts.filter(e => exGroup(e) === S.exFilter).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    const waiting = S.dbState === 'loading' ? '불러오는 중…' : null;
+    const rqEmpty = { new: '새 요청이 없습니다.', open: '진행 중인 요청이 없습니다.', closed: '끝난 요청이 없습니다.' }[S.rqFilter];
+    const exEmpty = { pending: '검증을 기다리는 전문가가 없습니다.', verified: '공개 중인 전문가가 없습니다.', rejected: '반려한 전문가가 없습니다.' }[S.exFilter];
+    rq.replaceChildren(...(reqs.length ? reqs.map(requestItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || rqEmpty }))]));
+    ex.replaceChildren(...(exps.length ? exps.map(expertItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || exEmpty }))]));
+  });
+}
+async function clearSamples() {
+  setStatus('clear-status', '지우는 중…');
+  try {
+    for (const e of S.experts.filter(x => x.sample)) { await db.doc('experts/' + e.id).delete(); await db.doc('expertContacts/' + e.id).delete(); }
+    for (const r of S.requests.filter(x => x.sample)) await db.doc('requests/' + r.id).delete();
+    for (const v of S.reviews.filter(x => x.sample)) await db.doc('reviews/' + v.id).delete();
+    setStatus('clear-status', '지웠습니다.', 'ok');
+  } catch (e) { setStatus('clear-status', '지우지 못했습니다. 쓰기 권한을 확인해 주세요.', 'err'); }
+}
+
+/* ---------- language, routing ---------- */
+function applyLang() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $('lang-select').value = S.lang;
+  $('place-now').textContent = inLang(COUNTRIES[S.country].name, S.lang) + ' ' + inLang(COUNTRIES[S.country].cities[S.city], S.lang);
+  $('place-next').textContent = Object.values(COUNTRIES).filter(c => !c.live).map(c => inLang(c.name, S.lang)).join(' · ');
+  $('note-preview').hidden = !t('preview');
+  const cats = CATS.map(c => [c.id, c[S.lang] || c.ko]), areas = AREAS.map(a => [a.id, a.label]);
+  fillSelect($('req-cat'), cats, t('opt.choose')); fillSelect($('req-area'), areas, t('area.any'));
+  fillSelect($('ex-cat'), cats, t('ex.allCats')); fillSelect($('ex-area'), areas, t('ex.allAreas'));
+  fillSelect($('j-cat'), cats, t('opt.choose')); fillSelect($('j-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
+  $('ex-cat').setAttribute('aria-label', t('f.cat')); $('ex-area').setAttribute('aria-label', t('f.area'));
+  $('lang-stack').replaceChildren(...UI_LANGS.filter(l => l !== S.lang).map(l => {
+    const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, 'hero.b') }));
+    b.addEventListener('click', () => setLang(l));
+    return b;
+  }));
+  clearErrors(document); checkOwnLang(); openDetails(S.open);
+  renderRequestCard(); renderExperts(); renderJoin(); renderDesk();
+}
+function setLang(l) {
+  if (!UI_LANGS.includes(l) || l === S.lang) { $('lang-select').value = S.lang; return; }
+  S.lang = l; S.picked = null; S.analysis = null; S.analysedText = '';
+  ['req-status', 'send-status', 'join-status'].forEach(id => setStatus(id, ''));
+  applyLang(); snap();
+}
+const VIEWS = ['request', 'experts', 'join', 'desk'];
+function route(moved) {
+  let v = location.hash.replace('#', '');
+  if (!VIEWS.includes(v) || (v === 'desk' && S.canWrite === false && !HOSTED)) v = 'request';
+  VIEWS.forEach(name => { $('view-' + name).hidden = name !== v; });
+  document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (moved) { window.scrollTo(0, 0); const h1 = $('view-' + v).querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
+}
+
+/* ---------- survive a republish: keep what the reader typed ---------- */
+const hot = window.claude && window.claude.hot;
+const KEEP = '#view-request input[id], #view-request textarea[id], #view-request select[id], #view-join input[id], #view-join textarea[id], #view-join select[id], #view-experts select[id], #view-experts input[id]';
+function snapshot() {
+  const fields = {};
+  document.querySelectorAll(KEEP).forEach(e => { if (!e.id.startsWith('pick-')) fields[e.id] = e.type === 'checkbox' ? e.checked : e.value; });
+  return { lang: S.lang, fields, analysis: S.analysis, analysedText: S.analysedText, aiFilled: S.aiFilled, matched: S.matched, picked: S.picked, pinned: S.pinned, open: S.open };
+}
+function snap() { try { if (hot && hot.snapshot) hot.snapshot(snapshot); } catch (e) { /* not offered here */ } }
+function restore(d) {
+  if (!d || typeof d !== 'object') return;
+  if (UI_LANGS.includes(d.lang) && d.lang !== S.lang) { S.lang = d.lang; applyLang(); }
+  const fields = d.fields && typeof d.fields === 'object' ? d.fields : {};
+  for (const [id, v] of Object.entries(fields)) {
+    const e = $(id); if (!e) continue;
+    if (e.type === 'checkbox') e.checked = !!v; else e.value = String(v ?? '');
+  }
+  S.analysis = d.analysis ? normaliseAnalysis(d.analysis) : null;
+  S.analysedText = str(d.analysedText, 3000);
+  S.aiFilled = d.aiFilled && typeof d.aiFilled === 'object' ? Object.assign({}, d.aiFilled) : {};
+  S.matched = !!d.matched; S.picked = Array.isArray(d.picked) ? arr(d.picked) : null;
+  S.pinned = typeof d.pinned === 'string' ? d.pinned : null;
+  S.extraDraft = str(fields['req-extra'], 1000);
+  openDetails(!!d.open); renderRequestCard(); renderExperts();
+}
+
+/* ---------- data ---------- */
+/* the operator gate of the public site: who is signed in, and whether that account is an operator */
+let setupMode = false;
+function paintGate() {
+  if (!HOSTED) return;
+  const op = S.canWrite === true;
+  $('desk-gate').hidden = op; $('desk-body').hidden = !op; $('nav-desk').hidden = !op;
+  $('desk-who').hidden = !op; $('desk-who-name').textContent = op ? supa.email() : '';
+  $('desk-lead').textContent = '요청을 전문가에게 전달하고, 등록 신청한 전문가를 검증합니다. 요청과 연락처는 운영자로 로그인한 사람만 볼 수 있습니다.';
+  $('op-code-field').hidden = !setupMode; $('hint-op-pass').hidden = !setupMode;
+  $('op-pass').autocomplete = setupMode ? 'new-password' : 'current-password';
+  $('login-title').textContent = setupMode ? '운영자 계정 만들기' : '운영자 로그인';
+  $('btn-login').textContent = setupMode ? '계정 만들기' : '로그인';
+  $('btn-setup-toggle').textContent = setupMode ? '이미 계정이 있습니다' : '처음 설정하기';
+}
+async function checkOperator() {
+  let op = false;
+  if (supa.signedIn()) {
+    try { const rows = await supa.call('/rest/v1/operators?select=user_id'); op = Array.isArray(rows) && rows.length > 0; }
+    catch (e) { op = false; }
+  }
+  const changed = S.canWrite !== op; S.canWrite = op; paintGate();
+  if (changed && db && db.reload) await db.reload();
+  return op;
+}
+async function submitLogin(ev) {
+  ev.preventDefault();
+  const form = $('login-form'); clearErrors(form);
+  const email = $('op-email').value.trim(), pass = $('op-pass').value, code = $('op-code').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldError('op-email', '이메일 주소를 적어 주세요.');
+  if (!pass) fieldError('op-pass', '비밀번호를 적어 주세요.');
+  else if (setupMode && pass.length < 10) fieldError('op-pass', '비밀번호는 10자 이상이어야 합니다.');
+  if (setupMode && !code) fieldError('op-code', '설정 코드를 적어 주세요.');
+  if (focusFirstBad()) return;
+  const btn = $('btn-login'); btn.disabled = true; setStatus('login-status', setupMode ? '계정을 만드는 중…' : '로그인하는 중…');
+  try {
+    if (setupMode) {
+      try { await supa.open('/functions/v1/setup-operator', { method: 'POST', body: { code, email, password: pass } }); }
+      catch (e) {
+        const why = { bad_code: '설정 코드가 맞지 않거나 이미 사용되었습니다.', weak_password: '비밀번호는 10자 이상이어야 합니다.', email_rejected: '이 이메일로는 계정을 만들 수 없습니다. 이미 만든 계정이면 로그인해 주세요.', rate_limited: '시도가 너무 많았습니다. 한 시간쯤 뒤에 다시 해 주세요.' }[e.code];
+        setStatus('login-status', why || '계정을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err'); return;
+      }
+      setupMode = false;
+    }
+    try { await supa.signIn(email, pass); }
+    catch (e) { setStatus('login-status', e.status === 400 ? '이메일이나 비밀번호가 맞지 않습니다.' : '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err'); paintGate(); return; }
+    if (!(await checkOperator())) { supa.signOut(); setStatus('login-status', '이 계정에는 운영자 권한이 없습니다.', 'err'); return; }
+    form.reset(); setStatus('login-status', ''); $('btn-setup-toggle').hidden = true; route(true);
+  } finally { btn.disabled = false; }
+}
+async function initHosted() {
+  S.canWrite = false; paintGate(); route(false);
+  db = hostedDb();
+  $('login-form').addEventListener('submit', submitLogin);
+  $('btn-setup-toggle').addEventListener('click', () => { setupMode = !setupMode; clearErrors($('login-form')); setStatus('login-status', ''); paintGate(); $(setupMode ? 'op-code' : 'op-email').focus(); });
+  $('btn-logout').addEventListener('click', async () => { supa.signOut(); await checkOperator(); route(true); });
+  supa.open('/rest/v1/rpc/setup_open', { method: 'POST', body: {} }).then(open => { $('btn-setup-toggle').hidden = open !== true; }, () => {});
+  await checkOperator();
+  /* no live channel here: operators see new requests on a short timer and whenever they come back to the tab */
+  const refresh = () => { if (S.canWrite && document.visibilityState === 'visible') db.reload(); };
+  setInterval(refresh, 30000);
+  document.addEventListener('visibilitychange', refresh);
+}
+async function initData() {
+  const c = window.claude;
+  if (HOSTED) await initHosted();
+  else c.use('user').then(async u => {
+    if (!u) return;
+    try { S.canWrite = await u.can('data.write'); } catch (e) { S.canWrite = null; }
+    $('nav-desk').hidden = S.canWrite === false; route(false);
+  }).catch(() => {});
+  const timer = setTimeout(() => { if (S.dbState === 'loading') { S.dbState = 'slow'; renderExperts(); renderDesk(); } }, 10000);
+  if (!HOSTED) { try { db = await c.use('db'); } catch (e) { db = null; } }
+  if (!db) { clearTimeout(timer); S.dbState = 'none'; renderExperts(); renderDesk(); return; }
+  const fail = () => { clearTimeout(timer); S.dbState = 'error'; renderExperts(); renderDesk(); };
+  const rows = snapDocs => snapDocs.docs.map(d => Object.assign({}, d.data(), { id: d.id }));
+  db.collection('experts').onSnapshot(s => {
+    S.experts = rows(s);
+    if (!s.metadata || !s.metadata.fromCache) { clearTimeout(timer); S.dbState = 'ready'; }
+    renderExperts(); renderQuick(); renderPinned(); renderMatches(); renderDesk();
+  }, fail);
+  db.collection('requests').onSnapshot(s => { S.requests = rows(s); renderDesk(); }, () => {});
+  /* one record per job finished through the desk: the only source of the counts and reviews on a profile */
+  db.collection('reviews').onSnapshot(s => {
+    S.reviews = rows(s).map(v => ({ id: v.id, expertId: str(v.expertId, 80), rating: Math.max(0, Math.min(5, Number(v.rating) || 0)), text: str(v.text, 300).trim(), cat: str(v.cat, 20), at: Number(v.at) || 0, sample: !!v.sample }));
+    renderExperts(); renderMatches(); renderDesk();
+  }, () => {});
+  db.collection('expertContacts').onSnapshot(s => {
+    S.contacts = {}; rows(s).forEach(r => { S.contacts[r.id] = r; }); renderDesk();
+  }, () => {});
+}
+
+/* ---------- start ---------- */
+$('j-langs').replaceChildren(...JOIN_LANGS.map(l => h('label', null, h('input', { type: 'checkbox', id: 'j-lang-' + l }), h('span', { lang: l, text: LANG_NAME[l] }))));
+$('j-langs').addEventListener('change', () => clearError('j-langs'));
+$('lang-select').addEventListener('change', ev => setLang(ev.target.value));
+$('req-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  /* Enter in a contact field, or the send button itself (some browsers do not focus a clicked button) */
+  const inContact = $('step-3').contains(document.activeElement) || (ev.submitter && ev.submitter.id === 'btn-send');
+  if (S.matched && inContact) sendRequest(); else find();
+});
+$('btn-details').addEventListener('click', () => { openDetails(!S.open); snap(); });
+$('btn-again').addEventListener('click', () => { S.sent = false; renderRequestCard(); snap(); $('req-text').focus(); });
+$('join-form').addEventListener('submit', sendJoin);
+$('btn-join-again').addEventListener('click', () => { S.joined = false; renderJoin(); $('j-name').focus(); });
+[['req-cat', 'cat'], ['req-area', 'area'], ['req-when', 'when'], ['req-budget', 'budget']].forEach(([id, key]) => $(id).addEventListener('change', () => {
+  delete S.aiFilled[key]; S.picked = null; renderQuick(); renderSummary(); renderMatches();
+}));
+$('step-3').addEventListener('focusin', () => { if (!S.inContact) { S.inContact = true; renderSteps(); } });
+['step-1', 'step-2'].forEach(id => $(id).addEventListener('focusin', () => { if (S.inContact) { S.inContact = false; renderSteps(); } }));
+['ex-cat', 'ex-area', 'ex-verified'].forEach(id => $(id).addEventListener('change', renderExperts));
+$('btn-clear-samples').addEventListener('click', ev => armed(ev.currentTarget, '한 번 더 누르면 모두 삭제', clearSamples));
+document.addEventListener('input', snap, true);
+window.addEventListener('hashchange', () => route(true));
+applyLang(); route(false); snap();
+if (hot && hot.ready) { try { hot.ready(d => restore(d)); } catch (e) { /* not offered here */ } }
+initData();
+})();
+</script>
+</body>
+</html>
