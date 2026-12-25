@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모국어 전문가 매칭</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="이민자가 사는 나라에서 모국어로 일을 맡기는 전문가 매칭 플랫폼의 첫 버전. 호주 시드니에서 시작하고 캐나다, 미국, 한국이 다음 나라다. 요청을 한 번 적으면 AI가 정리하고 운영자가 검증된 전문가 최대 3명에게 전달한 뒤 견적을 한 장으로 비교해 알려 준다. 연락처는 고객이 고른 전문가에게만 전달하고, 이곳을 통해 일을 마친 고객의 후기와 완료 건수만 프로필에 싣는다. 한국어, 중국어, 베트남어 화면, 전문가 목록과 등록 양식, 견적·연결·후기를 기록하는 운영 데스크가 있다. Claude 밖에서 열면 자체 서버에 연결되는 공개판으로 동작하고, 운영 데스크는 운영자 로그인 뒤에 열린다.">
+<meta name="claude:search" content="이민자가 사는 나라에서 필요한 서비스를 모국어로 찾게 돕는 플랫폼의 베타 버전. 호주 시드니에서 시작한다. 먼저 어떤 서비스를 찾기 어려웠는지 이름과 연락처 없이 기록하고, 수요와 검증된 전문가가 확인된 분야만 운영자가 연다. 열린 분야는 요청을 최대 3명에게 전달하고 견적을 한 장으로 비교한다. 연락처는 고객이 고른 전문가에게만 전달한다. 한국어, 중국어, 베트남어 화면, 전문가 목록과 등록 양식, 운영 데스크가 있다.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Serif:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -127,6 +127,12 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .link{min-height:44px;padding:0;border:0;background:none;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .link:hover{color:var(--ink)}
 .link[data-armed]{color:var(--err);font-weight:600}
+.help{display:grid;gap:var(--s2);padding:var(--s4);border-radius:12px;background:var(--soft);font-size:14px;text-align:left}
+.help[hidden]{display:none}
+.catrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.catrow b{flex:1 1 11rem;font-weight:600}
+.catrow span{flex:2 1 16rem;font-size:14px;color:var(--muted)}
+.catrow select{width:auto;min-height:44px;padding:0 var(--s3)}
 .gate{max-width:30rem;margin-top:var(--s6)}
 .gate form{display:grid;gap:var(--s4)}
 .desk .gate h2{margin-top:0}
@@ -312,6 +318,36 @@ textarea.copy{min-height:150px;font-size:14px}
       </div>
 
       <div class="card">
+        <form id="need-form" class="step" novalidate>
+          <div class="titleblock">
+            <h2 data-i18n="n.title">어떤 서비스를 찾기 어려우셨나요?</h2>
+            <p class="hint" data-i18n="n.hint">최근 1년 동안 가장 고생한 일 하나를 알려 주세요. 이름과 연락처는 받지 않습니다.</p>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="n-cat" data-i18n="f.cat">분야</label><select id="n-cat" aria-describedby="err-n-cat"></select><p class="ferr" id="err-n-cat" hidden></p></div>
+            <div class="field"><label for="n-area"><span data-i18n="f.area">지역</span> <span class="opt" data-i18n="optional">(선택)</span></label><select id="n-area"></select></div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="n-pains-label" data-i18n="n.pains">무엇이 문제였나요? (여러 개 선택)</span>
+            <div class="langchecks" id="n-pains" role="group" aria-labelledby="n-pains-label" aria-describedby="err-n-pains"></div>
+            <p class="ferr" id="err-n-pains" hidden></p>
+          </div>
+          <div class="field"><label for="n-outcome"><span data-i18n="n.outcome">결국 어떻게 되었나요?</span> <span class="opt" data-i18n="optional">(선택)</span></label><select id="n-outcome"></select></div>
+          <div class="field" id="n-raw-field"><label for="n-raw"><span data-i18n="n.raw">어떤 일이었나요?</span> <span class="opt" data-i18n="optional">(선택)</span></label><textarea id="n-raw" class="short" maxlength="1000" aria-describedby="hint-n-raw" data-i18n-ph="n.rawPh"></textarea><p class="hint" id="hint-n-raw" data-i18n="n.rawHint">이름, 전화번호, 주소는 적지 마세요.</p></div>
+          <div class="help" id="n-help" hidden></div>
+          <div class="actions">
+            <button type="submit" class="btn" id="btn-need" data-i18n="btn.need">알려 주기</button>
+            <button type="button" class="link" id="btn-to-request" data-i18n="n.toRequest" hidden>지금 열린 분야에 요청하기</button>
+          </div>
+          <div class="status" id="need-status" role="status"></div>
+        </form>
+        <div class="done" id="need-done" hidden>
+          <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3 id="need-done-title" tabindex="-1" data-i18n="n.doneTitle">알려 주셔서 고맙습니다</h3>
+          <p data-i18n="n.done">어느 분야를 먼저 열지 정하는 데 씁니다. 연락처를 받지 않았으므로 따로 연락드리지는 않습니다.</p>
+          <div class="help" id="n-done-help" hidden></div>
+          <button type="button" class="btn ghost" id="btn-need-again" data-i18n="n.again">하나 더 알려 주기</button>
+        </div>
         <ol class="steps" id="req-steps">
           <li data-step="1" data-state="now"><b>1</b><span data-i18n="step.1">요청 적기</span></li>
           <li data-step="2"><b>2</b><span data-i18n="step.2">전문가 고르기</span></li>
@@ -331,7 +367,7 @@ textarea.copy{min-height:150px;font-size:14px}
             <div class="field">
               <span class="lbl" id="req-quick-label"><span id="req-quick-text" data-i18n="quick.label">자주 찾는 분야</span> <span class="opt" data-i18n="optional">(선택)</span></span>
               <div class="quick" id="req-quick" role="group" aria-labelledby="req-quick-label"></div>
-              <p class="hint" data-i18n="quick.other">다른 분야도 적어 주세요. 운영자가 직접 찾아 드립니다.</p>
+              <button type="button" class="link" id="btn-to-need" data-i18n="quick.other">찾는 분야가 없나요? 알려 주세요</button>
             </div>
             <div class="details" id="req-details" hidden>
               <div class="field"><label for="req-cat" data-i18n="f.cat">분야</label><select id="req-cat" aria-describedby="err-req-cat"></select><p class="ferr" id="err-req-cat" hidden></p></div>
@@ -362,7 +398,7 @@ textarea.copy{min-height:150px;font-size:14px}
               <div class="field"><label for="req-contact" data-i18n="c.contact">카카오톡 ID 또는 전화번호</label><input type="text" id="req-contact" aria-describedby="err-req-contact"><p class="ferr" id="err-req-contact" hidden></p></div>
             </div>
             <div>
-              <label class="check"><input type="checkbox" id="req-consent" aria-describedby="err-req-consent"><span data-i18n="c.consent">요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다.</span></label>
+              <label class="check"><input type="checkbox" id="req-consent" aria-describedby="err-req-consent"><span data-i18n="c.consent">요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다. 일이 성사되면 업체가 소개료를 낼 수 있다는 점을 확인했습니다.</span></label>
               <p class="ferr" id="err-req-consent" hidden></p>
             </div>
             <div class="actions">
@@ -381,18 +417,18 @@ textarea.copy{min-height:150px;font-size:14px}
 
       <div class="promise-more">
         <div class="after">
-          <h2 data-i18n="after.title">보낸 뒤에는 저희가 챙깁니다</h2>
+          <h2 id="after-title" data-i18n="after.title">보낸 뒤에는 저희가 챙깁니다</h2>
           <ol>
             <li><strong data-i18n="after1.t">고르신 전문가에게 전달합니다</strong><p data-i18n="after1.d">운영자가 요청을 확인하고 정리된 요청서를 보냅니다. 같은 설명을 반복하지 않아도 됩니다.</p></li>
-            <li><strong data-i18n="after2.t">견적을 모읍니다</strong><p data-i18n="after2.d">맞는 전문가가 없으면 운영자가 직접 찾아봅니다.</p></li>
+            <li><strong data-i18n="after2.t">견적을 모읍니다</strong><p data-i18n="after2.d">맞는 전문가가 없으면 없다고 알려 드립니다.</p></li>
             <li><strong data-i18n="after3.t">한 장으로 정리해 알려 드립니다</strong><p data-i18n="after3.d">금액과 가능한 날짜를 나란히 놓고, 남기신 카카오톡이나 전화로 보냅니다.</p></li>
             <li><strong data-i18n="after4.t">고르신 전문가와 연결합니다</strong><p data-i18n="after4.d">연락처는 고르신 전문가에게만 전달합니다. 일이 끝나면 어떠셨는지 여쭙니다.</p></li>
           </ol>
         </div>
         <ul class="trust">
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust1">ABN, 면허, 보험을 공개 등록부에서 확인합니다</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust2">가입 없이 무료로 요청하고, 견적을 비교한 뒤 결정합니다</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust3">AI는 요청을 정리만 하고, 조언은 면허 있는 전문가가 합니다</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust1">ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust2">고객은 무료입니다. 일이 성사되면 업체가 저희에게 소개료를 낼 수 있습니다</span></li>
+          <li id="trust-ai"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="trust3">AI는 요청을 정리만 하고, 조언은 면허 있는 전문가가 합니다</span></li>
         </ul>
         <div>
           <div class="stack" id="lang-stack"></div>
@@ -401,16 +437,16 @@ textarea.copy{min-height:150px;font-size:14px}
         </div>
       </div>
     </div>
-    <section class="versus" aria-labelledby="vs-title">
+    <section class="versus" id="versus" aria-labelledby="vs-title">
       <h2 id="vs-title" data-i18n="vs.title">좋은 점은 모으고, 불편한 점은 고쳤습니다</h2>
       <table class="vs">
         <thead><tr><td></td><th scope="col" data-i18n="vs.them">가져온 장점</th><th scope="col" data-i18n="vs.us">고친 점</th></tr></thead>
         <tbody>
           <tr><th scope="row" data-i18n="vs.r1">교민 업소록</th><td data-i18n="vs.r1a">모국어로, 가입 없이 바로 씁니다</td><td data-i18n="vs.r1b">한 곳씩 연락하며 같은 설명을 반복하던 일을 요청서 한 장으로 줄였습니다</td></tr>
           <tr><th scope="row" data-i18n="vs.r2">견적 비교 앱</th><td data-i18n="vs.r2a">한 번 요청하면 여러 견적을 받아 비교합니다</td><td data-i18n="vs.r2b">영어 화면을 모국어로 바꾸고, 연락처는 고르신 전문가에게만 전달합니다</td></tr>
-          <tr><th scope="row" data-i18n="vs.r3">검증 디렉터리</th><td data-i18n="vs.r3a">ABN, 면허, 보험을 공개 등록부에서 확인합니다</td><td data-i18n="vs.r3b">확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다</td></tr>
+          <tr><th scope="row" data-i18n="vs.r3">검증 디렉터리</th><td data-i18n="vs.r3a">ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다</td><td data-i18n="vs.r3b">확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다</td></tr>
           <tr><th scope="row" data-i18n="vs.r4">후기 서비스</th><td data-i18n="vs.r4a">먼저 맡겨 본 사람의 평가를 봅니다</td><td data-i18n="vs.r4b">이곳을 통해 일을 마친 고객의 후기만 싣습니다</td></tr>
-          <tr><th scope="row" data-i18n="vs.r5">AI 비서</th><td data-i18n="vs.r5a">편한 말로 적으면 AI가 정리합니다</td><td data-i18n="vs.r5b">전달과 견적 정리는 운영자가 확인하고, 조언은 면허 있는 전문가가 합니다</td></tr>
+          <tr id="vs-ai"><th scope="row" data-i18n="vs.r5">AI 비서</th><td data-i18n="vs.r5a">편한 말로 적으면 AI가 정리합니다</td><td data-i18n="vs.r5b">전달과 견적 정리는 운영자가 확인하고, 조언은 면허 있는 전문가가 합니다</td></tr>
         </tbody>
       </table>
     </section>
@@ -420,7 +456,7 @@ textarea.copy{min-height:150px;font-size:14px}
   <section class="view" id="view-experts" hidden>
     <div class="page-head">
       <h1 tabindex="-1" data-i18n="ex.title">한국어로 상담하는 전문가</h1>
-      <p data-i18n="ex.legend">도장은 운영자가 공개 등록부에서 직접 확인했다는 표시입니다.</p>
+      <p data-i18n="ex.legend">체크 표시는 운영자가 ABN이나 면허를 공개 등록부에서 확인했다는 뜻입니다. 확인한 날짜 기준이며 작업 품질을 보증하지 않습니다.</p>
       <p id="ex-note" hidden></p>
     </div>
     <div class="filters">
@@ -452,7 +488,7 @@ textarea.copy{min-height:150px;font-size:14px}
             <p class="ferr" id="err-j-langs" hidden></p>
           </div>
           <div class="grid2">
-            <div class="field"><label for="j-abn">ABN <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="j-abn" inputmode="numeric" aria-describedby="hint-j-abn err-j-abn"><p class="hint" id="hint-j-abn" data-i18n="j.abnHint">숫자 11자리. 검증 도장을 받으려면 필요합니다.</p><p class="ferr" id="err-j-abn" hidden></p></div>
+            <div class="field"><label for="j-abn">ABN <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="j-abn" inputmode="numeric" aria-describedby="hint-j-abn err-j-abn"><p class="hint" id="hint-j-abn" data-i18n="j.abnHint">숫자 11자리. 검증 표시를 받으려면 필요합니다.</p><p class="ferr" id="err-j-abn" hidden></p></div>
             <div class="field"><label for="j-lic"><span data-i18n="j.lic">면허·등록 번호</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="j-lic"></div>
           </div>
           <label class="check"><input type="checkbox" id="j-ins"><span data-i18n="j.ins">배상책임보험에 가입되어 있습니다</span></label>
@@ -472,7 +508,8 @@ textarea.copy{min-height:150px;font-size:14px}
         <caption data-i18n="ver.title">분야별로 이렇게 확인합니다</caption>
         <tbody>
           <tr><th data-i18n="ver.all">모든 분야</th><td>ABN Lookup</td></tr>
-          <tr><th data-i18n="ver.trades">전기, 배관, 가스, 주택 공사</th><td>NSW Fair Trading licence check</td></tr>
+          <tr><th data-i18n="ver.ins">보험</th><td>Certificate of Currency</td></tr>
+          <tr><th data-i18n="ver.trades">전기, 배관, 가스, 페인트, 주택 공사, 자동차 정비</th><td>NSW Fair Trading licence check</td></tr>
           <tr><th data-i18n="ver.tax">세무, 회계</th><td>Tax Practitioners Board register</td></tr>
           <tr><th data-i18n="ver.loan">대출</th><td>ASIC Professional Register</td></tr>
           <tr><th data-i18n="ver.mig">이민</th><td>OMARA register (MARN)</td></tr>
@@ -503,6 +540,11 @@ textarea.copy{min-height:150px;font-size:14px}
     </div>
     <div id="desk-body">
     <div class="status" id="desk-status" role="status"></div>
+    <h2>분야</h2>
+    <p class="hint">접수 가능으로 바꾼 분야만 이름과 연락처를 받습니다. 여는 기준(제안)은 불편 사례 10건과 검증된 업체 3곳입니다. 실제로 열기 전에 개인정보 안내문, 상담 담당자, 업종별 소개료 규정을 먼저 확인하세요. 노인 돌봄, 의료, 기타는 조사와 공식 안내만 합니다.</p>
+    <div class="desk-list" id="desk-cats"></div>
+    <h2>불편 기록</h2>
+    <div class="desk-list" id="desk-needs"></div>
     <h2>요청</h2>
     <div class="seg" id="seg-requests" role="group" aria-label="요청 상태"></div>
     <div class="desk-list" id="desk-requests"></div>
@@ -526,7 +568,6 @@ textarea.copy{min-height:150px;font-size:14px}
 const UI_LANGS = ['ko', 'zh', 'vi'];
 const LANG_NAME = { ko: '한국어', zh: '中文', yue: '粵語', vi: 'Tiếng Việt', en: 'English', ar: 'العربية', hi: 'हिन्दी' };
 const JOIN_LANGS = ['ko', 'zh', 'yue', 'vi', 'en', 'ar', 'hi'];
-const QUICK = ['clean', 'move', 'handy', 'tax', 'loan', 'tutor'];
 /* the service opens country by country, city by city; every record carries its place */
 const COUNTRIES = {
   au: { live: true, name: { ko: '호주', zh: '澳洲', vi: 'Úc' }, cities: { sydney: { ko: '시드니', zh: '悉尼', vi: 'Sydney' } } },
@@ -539,6 +580,7 @@ const CATS = [
   { id: 'clean', ko: '청소·본드 클리닝', zh: '清洁·退租清洁', vi: 'Dọn dẹp, vệ sinh trả nhà' },
   { id: 'move', ko: '이사·운송', zh: '搬家·运输', vi: 'Chuyển nhà, vận chuyển' },
   { id: 'handy', ko: '수리·핸디맨', zh: '维修·杂工', vi: 'Sửa chữa nhà' },
+  { id: 'paint', ko: '페인트', zh: '油漆', vi: 'Sơn nhà', reg: true },
   { id: 'elec', ko: '전기', zh: '电工', vi: 'Điện', reg: true },
   { id: 'plumb', ko: '배관·가스', zh: '水管·燃气', vi: 'Ống nước, gas', reg: true },
   { id: 'tax', ko: '세무·회계', zh: '税务·会计', vi: 'Thuế, kế toán', reg: true },
@@ -547,8 +589,25 @@ const CATS = [
   { id: 'mig', ko: '이민·유학', zh: '移民·留学', vi: 'Di trú, du học', reg: true },
   { id: 'tutor', ko: '과외·레슨', zh: '家教·课程', vi: 'Gia sư, lớp học' },
   { id: 'trans', ko: '통번역', zh: '口译·笔译', vi: 'Phiên dịch, biên dịch' },
-  { id: 'car', ko: '자동차 정비', zh: '汽车维修', vi: 'Sửa xe ô tô' },
+  { id: 'car', ko: '자동차 정비', zh: '汽车维修', vi: 'Sửa xe ô tô', reg: true },
+  { id: 'tech', ko: '가전·IT 수리', zh: '家电·电脑维修', vi: 'Sửa đồ điện, máy tính' },
+  { id: 'aged', ko: '노인 돌봄', zh: '老人护理', vi: 'Chăm sóc người cao tuổi', never: true, quiet: true },
+  { id: 'health', ko: '의료·심리 상담', zh: '医疗·心理咨询', vi: 'Y tế, tâm lý', never: true, quiet: true },
+  { id: 'other', ko: '기타', zh: '其他', vi: 'Khác', never: true },
 ];
+/* a category takes names and contacts only after an operator opens it; "never" ones are research and official links only,
+   and "quiet" ones keep no free text. The server enforces the same rules. */
+const STATES = [['survey', '조사 중'], ['open', '접수 가능'], ['hold', '보류']];
+const PAINS = ['know', 'where', 'lang', 'trust', 'price', 'book'];
+const OUTCOMES = ['solved', 'looking', 'gaveup'];
+const GOAL = { needs: 10, experts: 3 };
+/* official or non-profit places to turn to while a category is not open */
+const TIS = ['TIS National 131 450', 'https://www.tisnational.gov.au/'];
+const HELP = {
+  aged: [['My Aged Care 1800 200 422', 'https://www.myagedcare.gov.au/'], TIS],
+  health: [['healthdirect 1800 022 222', 'https://www.healthdirect.gov.au/'], ['한인 정신건강 허브', 'https://kmhealthhub.com.au/', 'ko'], TIS],
+  legal: [['LawAccess NSW 1300 888 529', 'https://www.legalaid.nsw.gov.au/'], ['Korean Community Legal Service', 'https://kcls.net.au/', 'ko'], TIS],
+};
 const AREAS = [
   { id: 'cbd', label: 'CBD, Inner Sydney' },
   { id: 'iw', label: 'Inner West · Strathfield, Burwood' },
@@ -566,21 +625,54 @@ const EX_GROUPS = [['pending', '검증 대기'], ['verified', '공개 중'], ['r
 
 const I18N = {
   ko: {
+    'n.title': '어떤 서비스를 찾기 어려우셨나요?',
+    'n.hint': '최근 1년 동안 가장 고생한 일 하나를 알려 주세요. 이름과 연락처는 받지 않습니다.',
+    'n.pains': '무엇이 문제였나요? (여러 개 선택)',
+    'n.p.know': '어떤 서비스가 있는지 몰랐어요',
+    'n.p.where': '어디서 찾는지 몰랐어요',
+    'n.p.lang': '언어가 어려웠어요',
+    'n.p.trust': '믿을 수 있는지 몰랐어요',
+    'n.p.price': '가격이 적당한지 몰랐어요',
+    'n.p.book': '예약이나 답을 받기 어려웠어요',
+    'n.outcome': '결국 어떻게 되었나요?',
+    'n.o.solved': '해결했어요',
+    'n.o.looking': '아직 찾고 있어요',
+    'n.o.gaveup': '포기했어요',
+    'n.raw': '어떤 일이었나요?',
+    'n.rawPh': '예: 에어컨이 고장 났는데 출장비가 적당한지 알 수 없었어요.',
+    'n.rawHint': '이름, 전화번호, 주소는 적지 마세요.',
+    'n.help': '지금 도움이 필요하시면',
+    'n.quiet': '이 분야는 건강과 관련된 내용을 받지 않습니다.',
+    'n.emergency': '위급할 때는 000에 전화하세요.',
+    'btn.need': '알려 주기',
+    'n.toRequest': '지금 열린 분야에 요청하기',
+    'n.doneTitle': '알려 주셔서 고맙습니다',
+    'n.done': '어느 분야를 먼저 열지 정하는 데 씁니다. 연락처를 받지 않았으므로 따로 연락드리지는 않습니다.',
+    'n.again': '하나 더 알려 주기',
+    'n.nav': '불편 알리기',
+    'n.heroA': '필요한 서비스를,',
+    'n.heroB': '가장 편한 언어로.',
+    'n.sub': '호주에서 어떤 서비스를 찾기 어려웠는지 알려 주세요. 많은 분이 어려워하는 분야부터 전문가를 확인해 엽니다.',
+    'n.after': '분야가 열리면 이렇게 진행합니다',
+    'err.n.cat': '분야를 골라 주세요.',
+    'err.n.pains': '하나 이상 골라 주세요.',
+    'err.closed': '이 분야는 지금 접수하지 않습니다. 화면을 새로 고친 뒤 다시 확인해 주세요.',
+    'ver.ins': '보험',
     'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록',
     'hero.a': '{country} 생활,', 'hero.b': '모국어로 맡기세요.',
     'hero.sub': '필요한 일을 한 번만 적으세요. 말이 통하는 검증된 전문가 최대 3명에게 전달하고, 받은 견적을 한 장으로 정리해 드립니다.',
     'soon': '다음 언어',
     'after.title': '보낸 뒤에는 저희가 챙깁니다',
     'after1.t': '고르신 전문가에게 전달합니다', 'after1.d': '운영자가 요청을 확인하고 정리된 요청서를 보냅니다. 같은 설명을 반복하지 않아도 됩니다.',
-    'after2.t': '견적을 모읍니다', 'after2.d': '맞는 전문가가 없으면 운영자가 직접 찾아봅니다.',
+    'after2.t': '견적을 모읍니다', 'after2.d': '맞는 전문가가 없으면 없다고 알려 드립니다.',
     'after3.t': '한 장으로 정리해 알려 드립니다', 'after3.d': '금액과 가능한 날짜를 나란히 놓고, 남기신 카카오톡이나 전화로 보냅니다.',
     'vs.title': '좋은 점은 모으고, 불편한 점은 고쳤습니다', 'vs.them': '가져온 장점', 'vs.us': '고친 점',
     'vs.r1': '교민 업소록', 'vs.r1a': '모국어로, 가입 없이 바로 씁니다', 'vs.r1b': '한 곳씩 연락하며 같은 설명을 반복하던 일을 요청서 한 장으로 줄였습니다',
     'vs.r2': '견적 비교 앱', 'vs.r2a': '한 번 요청하면 여러 견적을 받아 비교합니다', 'vs.r2b': '영어 화면을 모국어로 바꾸고, 연락처는 고르신 전문가에게만 전달합니다',
-    'vs.r3': '검증 디렉터리', 'vs.r3a': 'ABN, 면허, 보험을 공개 등록부에서 확인합니다', 'vs.r3b': '확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다',
+    'vs.r3': '검증 디렉터리', 'vs.r3a': 'ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다', 'vs.r3b': '확인한 날짜와 등록 번호를 프로필에 보여 드려 직접 확인할 수 있습니다',
     'vs.r4': '후기 서비스', 'vs.r4a': '먼저 맡겨 본 사람의 평가를 봅니다', 'vs.r4b': '이곳을 통해 일을 마친 고객의 후기만 싣습니다',
     'vs.r5': 'AI 비서', 'vs.r5a': '편한 말로 적으면 AI가 정리합니다', 'vs.r5b': '전달과 견적 정리는 운영자가 확인하고, 조언은 면허 있는 전문가가 합니다',
-    'quick.live': '지금 바로 연결되는 분야', 'quick.other': '다른 분야도 적어 주세요. 운영자가 직접 찾아 드립니다.',
+    'quick.live': '지금 바로 연결되는 분야', 'quick.other': '찾는 분야가 없나요? 알려 주세요',
     'c.hint': '가입은 필요 없습니다. 연락처는 운영자만 보고, 견적을 고르신 뒤 그 전문가에게만 전달합니다.',
     'why.date': '{d} 확인', 'f.licence': '면허', 'f.insurance': '보험',
     'match.order': '지역이 맞고 확인된 항목이 많은 순서입니다.',
@@ -589,8 +681,8 @@ const I18N = {
     'proof.done': '이곳에서 완료 {n}건', 'proof.rating': '평점 {r} · 후기 {n}개',
     'hand.head': '고객이 견적을 선택했습니다', 'hand.customer': '고객', 'hand.quote': '선택한 견적', 'hand.tail': '고객에게 직접 연락해 일정을 확정해 주세요.',
     'qm.head': '견적이 도착했습니다', 'qm.checked': '확인', 'qm.tail': '마음에 드는 곳을 알려 주시면 바로 연결해 드립니다.',
-    'trust1': 'ABN, 면허, 보험을 공개 등록부에서 확인합니다',
-    'trust2': '가입 없이 무료로 요청하고, 견적을 비교한 뒤 결정합니다',
+    'trust1': 'ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다',
+    'trust2': '고객은 무료입니다. 일이 성사되면 업체가 저희에게 소개료를 낼 수 있습니다',
     'trust3': 'AI는 요청을 정리만 하고, 조언은 면허 있는 전문가가 합니다',
     'step.1': '요청 적기', 'step.2': '전문가 고르기', 'step.3': '연락처 남기기',
     'form.title': '어떤 도움이 필요하세요?',
@@ -608,7 +700,7 @@ const I18N = {
     'sum.extra': '추가 정보', 'sum.extraPh': '위 질문의 답을 적어 주시면 함께 전달합니다.',
     'reg.note': '이 분야는 면허나 등록이 확인된 전문가만 연결합니다.',
     'match.title': '맞는 전문가',
-    'match.none': '조건에 맞는 전문가가 아직 없습니다. 연락처를 남기시면 운영자가 직접 찾아 연락드립니다.',
+    'match.none': '조건에 맞는 전문가가 아직 없습니다. 연락처를 남기시면 찾았을 때 연락드립니다.',
     'match.pick': '이 전문가에게 요청 보내기',
     'why.area': '지역 일치', 'why.anyarea': '전 지역 출장', 'why.lic': '면허 확인됨', 'why.abn': 'ABN 확인됨', 'why.ins': '보험 확인됨',
     'seal.on': '검증됨', 'seal.off': '검증 전',
@@ -616,7 +708,7 @@ const I18N = {
     'pin.label': '선택한 전문가', 'pin.remove': '선택 취소',
     'step3.title': '연락처를 남겨 주세요',
     'c.name': '이름', 'c.contact': '카카오톡 ID 또는 전화번호',
-    'c.consent': '요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다.',
+    'c.consent': '요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다. 일이 성사되면 업체가 소개료를 낼 수 있다는 점을 확인했습니다.',
     'btn.send': '요청 보내기', 'sent.title': '요청이 접수되었습니다',
     'sent.body': '운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.',
     'btn.again': '새 요청 쓰기',
@@ -624,43 +716,76 @@ const I18N = {
     'err.needName': '이름을 적어 주세요.', 'err.needContactOnly': '연락처를 적어 주세요.', 'err.needConsent': '동의에 체크해 주세요.',
     'err.save': '저장하지 못했습니다. 쓰기 권한이 있는지 확인하고 다시 시도해 주세요.', 'err.send': '보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err.busy': '짧은 시간에 여러 번 보내셨습니다. 한 시간쯤 뒤에 다시 보내 주세요.',
     'ai.thinking': '요청을 정리하는 중…', 'ai.fail': 'AI 정리에 실패했습니다. 분야를 직접 골라 주세요.',
-    'ex.title': '한국어로 상담하는 전문가', 'ex.legend': '도장은 운영자가 공개 등록부에서 직접 확인했다는 표시입니다.',
+    'ex.title': '한국어로 상담하는 전문가', 'ex.legend': '체크 표시는 운영자가 ABN이나 면허를 공개 등록부에서 확인했다는 뜻입니다. 확인한 날짜 기준이며 작업 품질을 보증하지 않습니다.',
     'ex.onlyVerified': '검증된 전문가만', 'ex.allCats': '모든 분야', 'ex.allAreas': '모든 지역',
     'ex.count': '{n}명', 'ex.request': '이 전문가에게 요청하기',
-    'ex.empty': '이 조건의 전문가가 아직 없습니다.', 'ex.emptyCta': '요청을 남기면 찾아드립니다',
+    'ex.empty': '이 조건의 전문가가 아직 없습니다.', 'ex.emptyCta': '어떤 서비스가 필요한지 알려 주세요',
     'ex.sampleNote': '지금 보이는 전문가는 화면 확인용 예시입니다. 실제 업체가 아닙니다.',
     'ex.loading': '불러오는 중…', 'ex.offline': '데이터에 연결하지 못했습니다. 잠시 뒤 다시 열어 주세요.',
     'join.title': '전문가로 등록하기', 'join.sub': '검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 ABN과 면허를 공개 등록부에서 확인합니다.',
     'j.name': '상호 또는 이름', 'j.cat': '주 분야', 'j.area': '활동 지역', 'j.langs': '상담 가능한 언어',
-    'j.abnHint': '숫자 11자리. 검증 도장을 받으려면 필요합니다.',
+    'j.abnHint': '숫자 11자리. 검증 표시를 받으려면 필요합니다.',
     'j.lic': '면허·등록 번호', 'j.ins': '배상책임보험에 가입되어 있습니다',
     'j.intro': '소개', 'j.introPh': '하는 일, 경력, 강점을 두세 문장으로 적어 주세요.', 'j.contact': '연락처',
     'btn.join': '등록 신청', 'join.sentTitle': '신청이 접수되었습니다', 'join.sent': '확인이 끝나면 목록에 공개됩니다.',
     'btn.joinAgain': '다른 전문가 등록하기',
     'err.j.name': '상호나 이름을 적어 주세요.', 'err.j.area': '활동 지역을 골라 주세요.',
     'err.j.langs': '상담 가능한 언어를 하나 이상 골라 주세요.', 'err.abn': 'ABN은 숫자 11자리입니다.',
-    'ver.title': '분야별로 이렇게 확인합니다', 'ver.all': '모든 분야', 'ver.trades': '전기, 배관, 가스, 주택 공사',
+    'ver.title': '분야별로 이렇게 확인합니다', 'ver.all': '모든 분야', 'ver.trades': '전기, 배관, 가스, 페인트, 주택 공사, 자동차 정비',
     'ver.tax': '세무, 회계', 'ver.loan': '대출', 'ver.mig': '이민', 'ver.legal': '법무, 컨베이언싱',
     'preview': '',
     'foot': '작동을 확인하기 위한 첫 버전입니다. 요청은 운영자에게만 저장되고, 전문가에게 자동으로 발송되지 않습니다.',
     'msg.head': '새 요청이 들어왔습니다', 'msg.body': '내용', 'msg.extra': '추가 정보', 'msg.tail': '견적이 가능하시면 답장 부탁드립니다.',
   },
   zh: {
+    'n.title': '您觉得哪种服务最难找？',
+    'n.hint': '请告诉我们最近一年最费劲的一件事。我们不收集姓名和联系方式。',
+    'n.pains': '遇到了什么问题？（可多选）',
+    'n.p.know': '不知道有哪些服务',
+    'n.p.where': '不知道去哪里找',
+    'n.p.lang': '语言不通',
+    'n.p.trust': '不知道是否可信',
+    'n.p.price': '不知道价格是否合理',
+    'n.p.book': '很难预约或得到回复',
+    'n.outcome': '最后怎么样了？',
+    'n.o.solved': '解决了',
+    'n.o.looking': '还在找',
+    'n.o.gaveup': '放弃了',
+    'n.raw': '具体是什么事？',
+    'n.rawPh': '例如：空调坏了，不知道上门费是否合理。',
+    'n.rawHint': '请不要填写姓名、电话或地址。',
+    'n.help': '如果您现在需要帮助',
+    'n.quiet': '此类别不收集与健康有关的内容。',
+    'n.emergency': '紧急情况请拨打 000。',
+    'btn.need': '告诉我们',
+    'n.toRequest': '向已开通的类别提交需求',
+    'n.doneTitle': '谢谢您告诉我们',
+    'n.done': '我们会据此决定先开通哪个类别。由于没有收集联系方式，我们不会另行联系您。',
+    'n.again': '再告诉我们一件',
+    'n.nav': '反映困难',
+    'n.heroA': '需要的服务，',
+    'n.heroB': '用最习惯的语言。',
+    'n.sub': '请告诉我们您在澳洲觉得哪种服务难找。我们会从大家最困难的类别开始，核实专业人士后开通。',
+    'n.after': '类别开通后的流程',
+    'err.n.cat': '请选择类别。',
+    'err.n.pains': '请至少选择一项。',
+    'err.closed': '此类别目前不接受需求。请刷新页面后再查看。',
+    'ver.ins': '保险',
     'nav.request': '提交需求', 'nav.experts': '浏览专业人士', 'nav.join': '专业人士入驻',
     'hero.a': '{country}生活，', 'hero.b': '用母语交给我们。',
     'hero.sub': '只需写一次需求。我们转交给最多 3 位会说中文、已核实的专业人士，并把收到的报价整理成一页给您。',
     'soon': '即将支持',
     'after.title': '提交之后，由我们跟进',
     'after1.t': '转交给您选择的专业人士', 'after1.d': '我们确认需求后，发送整理好的需求单，您不必重复说明。',
-    'after2.t': '收集报价', 'after2.d': '如果没有合适的专业人士，我们会亲自寻找。',
+    'after2.t': '收集报价', 'after2.d': '如果没有合适的专业人士，我们会如实告知。',
     'after3.t': '整理成一页通知您', 'after3.d': '把价格和可上门时间并排列出，通过您留下的微信或电话发给您。',
     'vs.title': '集各家之长，补各家之短', 'vs.them': '保留的优点', 'vs.us': '改进的地方',
     'vs.r1': '社区黄页', 'vs.r1a': '用母语，无需注册即可使用', 'vs.r1b': '不必一家一家联系、反复说明，一份需求单即可',
     'vs.r2': '报价平台', 'vs.r2a': '提交一次，收到多份报价进行比较', 'vs.r2b': '全程使用母语，联系方式只提供给您选定的专业人士',
-    'vs.r3': '认证名录', 'vs.r3a': '在公开登记册上核实 ABN、执照和保险', 'vs.r3b': '资料页显示核实日期和登记号码，方便您自行查证',
+    'vs.r3': '认证名录', 'vs.r3a': '在公开登记册上核实 ABN 和执照，保险凭证书核实', 'vs.r3b': '资料页显示核实日期和登记号码，方便您自行查证',
     'vs.r4': '评价平台', 'vs.r4a': '参考其他客户的评价', 'vs.r4b': '只刊登通过本平台完成服务的客户评价',
     'vs.r5': 'AI 助手', 'vs.r5a': '用平常的话写下来，AI 帮您整理', 'vs.r5b': '转交和报价整理由运营人员确认，专业建议由持牌人士提供',
-    'quick.live': '现在可以联系的类别', 'quick.other': '其他类别也可以写下来，我们会亲自为您寻找。',
+    'quick.live': '现在可以联系的类别', 'quick.other': '没有您要的类别？请告诉我们',
     'c.hint': '无需注册。联系方式只有运营人员可见，您选定报价后才会提供给那位专业人士。',
     'why.date': '{d} 核实', 'f.licence': '执照', 'f.insurance': '保险',
     'match.order': '按地区匹配和已核实项目的多少排序。',
@@ -669,8 +794,8 @@ const I18N = {
     'proof.done': '通过本平台完成 {n} 单', 'proof.rating': '评分 {r} · {n} 条评价',
     'hand.head': '客户已选定报价', 'hand.customer': '客户', 'hand.quote': '选定的报价', 'hand.tail': '请直接联系客户确认时间。',
     'qm.head': '报价到了', 'qm.checked': '已核实', 'qm.tail': '告诉我们您想选哪一家，我们马上为您联系。',
-    'trust1': '在公开登记册上核实 ABN、执照和保险',
-    'trust2': '无需注册，免费提交需求，比较报价后再决定',
+    'trust1': '在公开登记册上核实 ABN 和执照，保险凭证书核实',
+    'trust2': '对客户免费。成交后，商家可能向我们支付介绍费',
     'trust3': 'AI 只负责整理需求，专业建议由持牌专业人士提供',
     'step.1': '描述需求', 'step.2': '选择专业人士', 'step.3': '留下联系方式',
     'form.title': '您需要什么帮助？',
@@ -688,7 +813,7 @@ const I18N = {
     'sum.extra': '补充信息', 'sum.extraPh': '写下以上问题的答案，我们会一并转交。',
     'reg.note': '此类别只联系已核实执照或注册的专业人士。',
     'match.title': '匹配的专业人士',
-    'match.none': '暂时没有符合条件的专业人士。留下联系方式后，我们会为您寻找并联系您。',
+    'match.none': '暂时没有符合条件的专业人士。留下联系方式后，找到时我们会联系您。',
     'match.pick': '向这位专业人士发送需求',
     'why.area': '地区匹配', 'why.anyarea': '全区上门', 'why.lic': '执照已核实', 'why.abn': 'ABN 已核实', 'why.ins': '保险已核实',
     'seal.on': '已核实', 'seal.off': '未核实',
@@ -696,7 +821,7 @@ const I18N = {
     'pin.label': '已选专业人士', 'pin.remove': '取消选择',
     'step3.title': '请留下联系方式',
     'c.name': '姓名', 'c.contact': '微信号或电话',
-    'c.consent': '我同意将需求内容转交给专业人士，并且只把联系方式提供给我选定的专业人士。',
+    'c.consent': '我同意将需求内容转交给专业人士，并且只把联系方式提供给我选定的专业人士。我知道成交后商家可能支付介绍费。',
     'btn.send': '提交需求', 'sent.title': '需求已提交',
     'sent.body': '我们确认后会转交给您选择的专业人士。收到报价后，会整理成一页，通过您留下的联系方式发给您。',
     'btn.again': '再提交一个需求',
@@ -704,10 +829,10 @@ const I18N = {
     'err.needName': '请填写姓名。', 'err.needContactOnly': '请填写联系方式。', 'err.needConsent': '请勾选同意。',
     'err.save': '保存失败。请确认您有写入权限后重试。', 'err.send': '发送失败，请稍后再试。', 'err.busy': '您在短时间内提交了多次，请约一小时后再试。',
     'ai.thinking': '正在整理需求…', 'ai.fail': 'AI 整理失败，请手动选择类别。',
-    'ex.title': '用中文服务的专业人士', 'ex.legend': '印章表示运营者已在公开登记册上亲自核实。',
+    'ex.title': '用中文服务的专业人士', 'ex.legend': '印章表示运营者已在公开登记册上核实 ABN 或执照。以核实日期为准，不保证工作质量。',
     'ex.onlyVerified': '只看已核实', 'ex.allCats': '所有类别', 'ex.allAreas': '所有地区',
     'ex.count': '{n} 位', 'ex.request': '向这位专业人士提交需求',
-    'ex.empty': '暂无符合条件的专业人士。', 'ex.emptyCta': '提交需求，我们帮您找',
+    'ex.empty': '暂无符合条件的专业人士。', 'ex.emptyCta': '告诉我们您需要什么服务',
     'ex.sampleNote': '目前显示的是演示用示例，并非真实商家。',
     'ex.loading': '加载中…', 'ex.offline': '无法连接数据，请稍后再打开。',
     'join.title': '专业人士入驻', 'join.sub': '不必等客户搜索到您。有类别和地区相符的需求时，我们整理好发给您。公开前会在公开登记册上核实 ABN 和执照。',
@@ -719,28 +844,61 @@ const I18N = {
     'btn.joinAgain': '再登记一位',
     'err.j.name': '请填写商号或姓名。', 'err.j.area': '请选择服务地区。',
     'err.j.langs': '请至少选择一种服务语言。', 'err.abn': 'ABN 为 11 位数字。',
-    'ver.title': '各类别的核实方式', 'ver.all': '所有类别', 'ver.trades': '电工、水管、燃气、住宅工程',
+    'ver.title': '各类别的核实方式', 'ver.all': '所有类别', 'ver.trades': '电工、水管、燃气、油漆、住宅工程、汽车维修',
     'ver.tax': '税务、会计', 'ver.loan': '贷款', 'ver.mig': '移民', 'ver.legal': '法律、产权过户',
     'preview': '预览版：译文尚未经母语人士校对。',
     'foot': '这是用于验证流程的初版。需求只会保存给运营者，不会自动发送给专业人士。',
     'msg.head': '有新的需求', 'msg.body': '内容', 'msg.extra': '补充信息', 'msg.tail': '如可报价，请回复。',
   },
   vi: {
+    'n.title': 'Bạn thấy dịch vụ nào khó tìm nhất?',
+    'n.hint': 'Hãy kể một việc vất vả nhất trong một năm qua. Chúng tôi không thu thập tên và thông tin liên hệ.',
+    'n.pains': 'Khó khăn là gì? (chọn nhiều mục)',
+    'n.p.know': 'Không biết có dịch vụ nào',
+    'n.p.where': 'Không biết tìm ở đâu',
+    'n.p.lang': 'Khó khăn về ngôn ngữ',
+    'n.p.trust': 'Không biết có đáng tin không',
+    'n.p.price': 'Không biết giá có hợp lý không',
+    'n.p.book': 'Khó đặt lịch hoặc nhận trả lời',
+    'n.outcome': 'Cuối cùng thế nào?',
+    'n.o.solved': 'Đã giải quyết',
+    'n.o.looking': 'Vẫn đang tìm',
+    'n.o.gaveup': 'Đã bỏ cuộc',
+    'n.raw': 'Đó là việc gì?',
+    'n.rawPh': 'Ví dụ: Máy lạnh hỏng nhưng tôi không biết phí đến nhà có hợp lý không.',
+    'n.rawHint': 'Xin đừng ghi tên, số điện thoại hoặc địa chỉ.',
+    'n.help': 'Nếu bạn cần giúp ngay',
+    'n.quiet': 'Lĩnh vực này không nhận nội dung liên quan đến sức khỏe.',
+    'n.emergency': 'Trường hợp khẩn cấp, hãy gọi 000.',
+    'btn.need': 'Gửi ý kiến',
+    'n.toRequest': 'Gửi yêu cầu cho lĩnh vực đang mở',
+    'n.doneTitle': 'Cảm ơn bạn đã cho biết',
+    'n.done': 'Chúng tôi dùng ý kiến này để quyết định mở lĩnh vực nào trước. Vì không thu thập thông tin liên hệ, chúng tôi sẽ không liên lạc riêng.',
+    'n.again': 'Kể thêm một việc',
+    'n.nav': 'Kể khó khăn',
+    'n.heroA': 'Dịch vụ bạn cần,',
+    'n.heroB': 'bằng ngôn ngữ của bạn.',
+    'n.sub': 'Hãy cho biết dịch vụ nào khó tìm ở Úc. Chúng tôi xác minh chuyên gia và mở trước những lĩnh vực nhiều người gặp khó khăn.',
+    'n.after': 'Khi lĩnh vực được mở, quy trình như sau',
+    'err.n.cat': 'Hãy chọn lĩnh vực.',
+    'err.n.pains': 'Hãy chọn ít nhất một mục.',
+    'err.closed': 'Lĩnh vực này hiện không nhận yêu cầu. Hãy tải lại trang và kiểm tra lại.',
+    'ver.ins': 'Bảo hiểm',
     'nav.request': 'Gửi yêu cầu', 'nav.experts': 'Xem chuyên gia', 'nav.join': 'Đăng ký chuyên gia',
     'hero.a': 'Sống ở {country},', 'hero.b': 'giao việc bằng tiếng mẹ đẻ.',
     'hero.sub': 'Chỉ cần viết yêu cầu một lần. Chúng tôi chuyển cho tối đa 3 chuyên gia nói tiếng Việt đã được xác minh và tổng hợp báo giá thành một trang cho bạn.',
     'soon': 'Sắp có',
     'after.title': 'Sau khi gửi, chúng tôi lo phần còn lại',
     'after1.t': 'Chuyển cho chuyên gia bạn chọn', 'after1.d': 'Chúng tôi kiểm tra và gửi bản yêu cầu đã sắp xếp. Bạn không phải giải thích lại nhiều lần.',
-    'after2.t': 'Thu thập báo giá', 'after2.d': 'Nếu chưa có chuyên gia phù hợp, chúng tôi sẽ tự tìm.',
+    'after2.t': 'Thu thập báo giá', 'after2.d': 'Nếu chưa có chuyên gia phù hợp, chúng tôi sẽ báo cho bạn biết.',
     'after3.t': 'Tổng hợp thành một trang và báo cho bạn', 'after3.d': 'Giá và ngày có thể làm được đặt cạnh nhau, gửi qua Zalo hoặc điện thoại bạn để lại.',
     'vs.title': 'Giữ điểm hay, sửa điểm bất tiện', 'vs.them': 'Điểm hay giữ lại', 'vs.us': 'Điểm đã cải thiện',
     'vs.r1': 'Danh bạ cộng đồng', 'vs.r1a': 'Dùng tiếng mẹ đẻ, không cần đăng ký', 'vs.r1b': 'Một bản yêu cầu thay cho việc liên hệ từng nơi và giải thích lại',
     'vs.r2': 'Ứng dụng báo giá', 'vs.r2a': 'Gửi một lần, nhận nhiều báo giá để so sánh', 'vs.r2b': 'Mọi thứ bằng tiếng mẹ đẻ, thông tin liên hệ chỉ đến chuyên gia bạn chọn',
-    'vs.r3': 'Danh bạ xác minh', 'vs.r3a': 'Xác minh ABN, giấy phép và bảo hiểm trên sổ đăng ký công khai', 'vs.r3b': 'Hồ sơ hiển thị ngày xác minh và số đăng ký để bạn tự kiểm tra',
+    'vs.r3': 'Danh bạ xác minh', 'vs.r3a': 'Xác minh ABN và giấy phép trên sổ đăng ký công khai, bảo hiểm qua giấy chứng nhận', 'vs.r3b': 'Hồ sơ hiển thị ngày xác minh và số đăng ký để bạn tự kiểm tra',
     'vs.r4': 'Trang đánh giá', 'vs.r4a': 'Xem nhận xét của người đã dùng dịch vụ', 'vs.r4b': 'Chỉ đăng đánh giá của khách đã hoàn thành việc qua chúng tôi',
     'vs.r5': 'Trợ lý AI', 'vs.r5a': 'Viết tự nhiên, AI sắp xếp giúp bạn', 'vs.r5b': 'Người điều hành kiểm tra việc chuyển và tổng hợp báo giá, lời khuyên do chuyên gia có giấy phép đưa ra',
-    'quick.live': 'Lĩnh vực kết nối được ngay', 'quick.other': 'Lĩnh vực khác cũng cứ viết ra. Chúng tôi sẽ tự tìm giúp bạn.',
+    'quick.live': 'Lĩnh vực kết nối được ngay', 'quick.other': 'Không có lĩnh vực bạn cần? Hãy cho chúng tôi biết',
     'c.hint': 'Không cần đăng ký. Chỉ người điều hành thấy thông tin liên hệ, và chỉ chuyển cho chuyên gia bạn chọn sau khi xem báo giá.',
     'why.date': 'Xác minh {d}', 'f.licence': 'Giấy phép', 'f.insurance': 'Bảo hiểm',
     'match.order': 'Xếp theo mức độ đúng khu vực và số mục đã được xác minh.',
@@ -749,8 +907,8 @@ const I18N = {
     'proof.done': 'Đã hoàn thành {n} việc qua đây', 'proof.rating': 'Điểm {r} · {n} đánh giá',
     'hand.head': 'Khách hàng đã chọn báo giá', 'hand.customer': 'Khách hàng', 'hand.quote': 'Báo giá đã chọn', 'hand.tail': 'Vui lòng liên hệ trực tiếp với khách để chốt lịch.',
     'qm.head': 'Đã có báo giá', 'qm.checked': 'Đã xác minh', 'qm.tail': 'Hãy cho chúng tôi biết bạn chọn nơi nào, chúng tôi sẽ kết nối ngay.',
-    'trust1': 'Xác minh ABN, giấy phép và bảo hiểm trên sổ đăng ký công khai',
-    'trust2': 'Không cần đăng ký, gửi yêu cầu miễn phí, so sánh báo giá rồi mới quyết định',
+    'trust1': 'Xác minh ABN và giấy phép trên sổ đăng ký công khai, bảo hiểm qua giấy chứng nhận',
+    'trust2': 'Miễn phí cho khách hàng. Khi việc được chốt, doanh nghiệp có thể trả phí giới thiệu cho chúng tôi',
     'trust3': 'AI chỉ sắp xếp yêu cầu; lời khuyên do chuyên gia có giấy phép đưa ra',
     'step.1': 'Viết yêu cầu', 'step.2': 'Chọn chuyên gia', 'step.3': 'Để lại liên hệ',
     'form.title': 'Bạn cần giúp việc gì?',
@@ -768,7 +926,7 @@ const I18N = {
     'sum.extra': 'Thông tin thêm', 'sum.extraPh': 'Hãy trả lời các câu hỏi trên, chúng tôi sẽ chuyển kèm.',
     'reg.note': 'Lĩnh vực này chỉ kết nối chuyên gia đã được xác minh giấy phép hoặc đăng ký.',
     'match.title': 'Chuyên gia phù hợp',
-    'match.none': 'Chưa có chuyên gia phù hợp. Hãy để lại liên hệ, chúng tôi sẽ tìm và báo lại cho bạn.',
+    'match.none': 'Chưa có chuyên gia phù hợp. Hãy để lại liên hệ, chúng tôi sẽ báo khi tìm được.',
     'match.pick': 'Gửi yêu cầu cho chuyên gia này',
     'why.area': 'Đúng khu vực', 'why.anyarea': 'Phục vụ toàn Sydney', 'why.lic': 'Đã xác minh giấy phép', 'why.abn': 'Đã xác minh ABN', 'why.ins': 'Đã xác minh bảo hiểm',
     'seal.on': 'Đã xác minh', 'seal.off': 'Chưa xác minh',
@@ -776,7 +934,7 @@ const I18N = {
     'pin.label': 'Chuyên gia đã chọn', 'pin.remove': 'Bỏ chọn',
     'step3.title': 'Hãy để lại thông tin liên hệ',
     'c.name': 'Tên', 'c.contact': 'Zalo hoặc số điện thoại',
-    'c.consent': 'Tôi đồng ý chuyển nội dung yêu cầu cho chuyên gia và chỉ chuyển thông tin liên hệ cho chuyên gia tôi chọn.',
+    'c.consent': 'Tôi đồng ý chuyển nội dung yêu cầu cho chuyên gia và chỉ chuyển thông tin liên hệ cho chuyên gia tôi chọn. Tôi hiểu rằng doanh nghiệp có thể trả phí giới thiệu khi việc được chốt.',
     'btn.send': 'Gửi yêu cầu', 'sent.title': 'Đã nhận yêu cầu',
     'sent.body': 'Chúng tôi sẽ kiểm tra và chuyển cho chuyên gia bạn đã chọn. Khi có báo giá, chúng tôi tổng hợp thành một trang và gửi qua thông tin liên hệ của bạn.',
     'btn.again': 'Gửi yêu cầu khác',
@@ -784,10 +942,10 @@ const I18N = {
     'err.needName': 'Hãy điền tên.', 'err.needContactOnly': 'Hãy điền thông tin liên hệ.', 'err.needConsent': 'Hãy đánh dấu đồng ý.',
     'err.save': 'Không lưu được. Hãy kiểm tra quyền ghi và thử lại.', 'err.send': 'Chưa gửi được. Vui lòng thử lại sau ít phút.', 'err.busy': 'Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau khoảng một giờ.',
     'ai.thinking': 'Đang sắp xếp yêu cầu…', 'ai.fail': 'AI không sắp xếp được. Hãy tự chọn lĩnh vực.',
-    'ex.title': 'Chuyên gia phục vụ bằng tiếng Việt', 'ex.legend': 'Con dấu cho biết người vận hành đã tự kiểm tra trên sổ đăng ký công khai.',
+    'ex.title': 'Chuyên gia phục vụ bằng tiếng Việt', 'ex.legend': 'Con dấu cho biết người vận hành đã kiểm tra ABN hoặc giấy phép trên sổ đăng ký công khai, tính đến ngày xác minh. Đây không phải là bảo đảm chất lượng.',
     'ex.onlyVerified': 'Chỉ chuyên gia đã xác minh', 'ex.allCats': 'Mọi lĩnh vực', 'ex.allAreas': 'Mọi khu vực',
     'ex.count': '{n} chuyên gia', 'ex.request': 'Gửi yêu cầu cho chuyên gia này',
-    'ex.empty': 'Chưa có chuyên gia phù hợp.', 'ex.emptyCta': 'Gửi yêu cầu, chúng tôi sẽ tìm giúp',
+    'ex.empty': 'Chưa có chuyên gia phù hợp.', 'ex.emptyCta': 'Cho chúng tôi biết bạn cần dịch vụ gì',
     'ex.sampleNote': 'Các chuyên gia đang hiển thị là dữ liệu mẫu, không phải doanh nghiệp thật.',
     'ex.loading': 'Đang tải…', 'ex.offline': 'Không kết nối được dữ liệu. Hãy mở lại sau.',
     'join.title': 'Đăng ký làm chuyên gia', 'join.sub': 'Bạn không cần chờ khách tìm thấy mình. Khi có yêu cầu đúng lĩnh vực và khu vực, chúng tôi sắp xếp và gửi cho bạn. Trước khi hiển thị, chúng tôi xác minh ABN và giấy phép trên sổ đăng ký công khai.',
@@ -799,7 +957,7 @@ const I18N = {
     'btn.joinAgain': 'Đăng ký hồ sơ khác',
     'err.j.name': 'Hãy điền tên doanh nghiệp hoặc họ tên.', 'err.j.area': 'Hãy chọn khu vực phục vụ.',
     'err.j.langs': 'Hãy chọn ít nhất một ngôn ngữ.', 'err.abn': 'ABN gồm 11 chữ số.',
-    'ver.title': 'Cách xác minh theo lĩnh vực', 'ver.all': 'Mọi lĩnh vực', 'ver.trades': 'Điện, ống nước, gas, xây dựng nhà ở',
+    'ver.title': 'Cách xác minh theo lĩnh vực', 'ver.all': 'Mọi lĩnh vực', 'ver.trades': 'Điện, ống nước, gas, sơn, xây dựng nhà ở, sửa xe',
     'ver.tax': 'Thuế, kế toán', 'ver.loan': 'Vay mua nhà', 'ver.mig': 'Di trú', 'ver.legal': 'Pháp lý, chuyển nhượng',
     'preview': 'Bản xem trước: bản dịch chưa được người bản ngữ rà soát.',
     'foot': 'Đây là phiên bản đầu để kiểm tra quy trình. Yêu cầu chỉ được lưu cho người vận hành, không tự động gửi cho chuyên gia.',
@@ -809,7 +967,7 @@ const I18N = {
 
 /* ---------- state ---------- */
 const S = {
-  lang: 'ko', country: 'au', city: 'sydney', experts: [], requests: [], reviews: [], contacts: {}, dbState: 'loading', canWrite: null,
+  lang: 'ko', country: 'au', city: 'sydney', states: {}, needs: [], mode: 'need', modeChosen: false, needSent: false, needCat: '', experts: [], requests: [], reviews: [], contacts: {}, dbState: 'loading', canWrite: null,
   analysis: null, analysedText: '', aiOk: null, aiFilled: {}, extraDraft: '',
   matched: false, picked: null, pinned: null, inContact: false, sent: false, joined: false, open: false,
   rqFilter: 'new', exFilter: 'pending',
@@ -857,8 +1015,8 @@ const supa = (() => {
 })();
 /* the same small surface the page uses inside Claude, kept on tables whose rules let visitors read only published professionals and reviews */
 function hostedDb() {
-  const TABLE = { experts: 'experts', requests: 'requests', reviews: 'reviews', expertContacts: 'expert_contacts' };
-  const STAFF = ['requests', 'expertContacts'];
+  const TABLE = { experts: 'experts', requests: 'requests', reviews: 'reviews', expertContacts: 'expert_contacts', needs: 'needs', catStates: 'cat_states' };
+  const STAFF = ['requests', 'expertContacts', 'needs'];
   const subs = {};
   const shot = rows => ({ docs: rows.map(r => ({ id: r.id, data: () => (r.data && typeof r.data === 'object' ? r.data : {}) })), metadata: { fromCache: false } });
   async function load(coll) {
@@ -896,6 +1054,9 @@ const tIn = (lang, key) => fill((I18N[lang] && I18N[lang][key] != null ? I18N[la
 const str = (v, max = 400) => (typeof v === 'string' ? v.slice(0, max) : '');
 const arr = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
 const catOf = id => CATS.find(c => c.id === id);
+const stateOf = id => { const v = (S.states[id] || {}).state, c = catOf(id); return !STATES.some(x => x[0] === v) || (v === 'open' && (!c || c.never)) ? 'survey' : v; };
+const isOpen = id => !!catOf(id) && stateOf(id) === 'open';
+const openCats = () => CATS.filter(c => isOpen(c.id));
 const catLabel = (id, lang = S.lang) => { const c = catOf(id); return c ? (c[lang] || c.ko) : ''; };
 const areaLabel = (id, lang = S.lang) => (id === 'all' ? tIn(lang, 'area.any') : (AREAS.find(a => a.id === id) || {}).label || '');
 
@@ -983,7 +1144,8 @@ document.addEventListener('pointerdown', () => { pressing = true; }, true);
 const inPlace = e => !!e && (e.country || 'au') === S.country && (e.city || 'sydney') === S.city;
 const speaksHere = e => inPlace(e) && e.status === 'verified' && arr(e.langs).includes(S.lang);
 const licensed = e => !arr(e.cats).some(id => (catOf(id) || {}).reg) || !!(e.checks && e.checks.licence);
-const pinnedExpert = () => { const e = S.experts.find(x => x.id === S.pinned); return speaksHere(e) && licensed(e) ? e : null; };
+const bookable = e => speaksHere(e) && licensed(e) && arr(e.cats).some(isOpen);
+const pinnedExpert = () => { const e = S.experts.find(x => x.id === S.pinned); return bookable(e) ? e : null; };
 
 function expertNode(e, extra) {
   extra = extra || {};
@@ -1065,8 +1227,8 @@ function renderMatches() {
 }
 
 function pinExpert(e) {
-  S.pinned = e.id; S.sent = false; S.picked = null;
-  if (!$('req-cat').value && arr(e.cats)[0]) { $('req-cat').value = arr(e.cats)[0]; delete S.aiFilled.cat; }
+  S.pinned = e.id; S.sent = false; S.picked = null; S.mode = 'request'; S.modeChosen = true;
+  if (!arr(e.cats).includes($('req-cat').value)) { $('req-cat').value = arr(e.cats).find(isOpen) || ''; delete S.aiFilled.cat; }
   renderRequestCard(); snap();
   location.hash = '#request';
   setTimeout(() => $('req-text').focus(), 80);
@@ -1093,7 +1255,7 @@ function renderExperts() {
     return;
   }
   list.replaceChildren(...shown.map(e => {
-    const go = speaksHere(e) && licensed(e) ? h('button', { type: 'button', class: 'btn ghost small', text: t('ex.request') }) : null;
+    const go = bookable(e) ? h('button', { type: 'button', class: 'btn ghost small', text: t('ex.request') }) : null;
     if (go) go.addEventListener('click', () => pinExpert(e));
     return expertNode(e, { action: go });
   }));
@@ -1112,14 +1274,14 @@ function renderSteps() {
 /* the chips show what can be matched right now in this language, most covered first */
 function liveCats() {
   const n = {};
-  S.experts.filter(e => speaksHere(e) && licensed(e)).forEach(e => arr(e.cats).forEach(id => { if (catOf(id)) n[id] = (n[id] || 0) + 1; }));
+  S.experts.filter(bookable).forEach(e => arr(e.cats).forEach(id => { if (isOpen(id)) n[id] = (n[id] || 0) + 1; }));
   const order = id => CATS.findIndex(c => c.id === id);
   return Object.keys(n).sort((a, b) => n[b] - n[a] || order(a) - order(b)).slice(0, 8);
 }
 function renderQuick() {
   const cur = $('req-cat').value, live = liveCats();
   $('req-quick-text').textContent = t(live.length ? 'quick.live' : 'quick.label');
-  $('req-quick').replaceChildren(...(live.length ? live : QUICK).map(id => {
+  $('req-quick').replaceChildren(...(live.length ? live : openCats().map(c => c.id).slice(0, 8)).map(id => {
     const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(cur === id), text: catLabel(id) });
     b.addEventListener('click', () => {
       $('req-cat').value = $('req-cat').value === id ? '' : id;
@@ -1173,8 +1335,66 @@ function renderSummary() {
   note.hidden = !(def && def.reg);
   note.textContent = def && def.reg ? t('reg.note') : '';
 }
+/* one card, two jobs: record what was hard to find, or take a request for a category that is open */
+function renderMode() {
+  const need = S.mode !== 'request';
+  $('need-form').hidden = !need || S.needSent; $('need-done').hidden = !need || !S.needSent;
+  $('btn-to-request').hidden = !openCats().length;
+  $('versus').hidden = need; $('trust-ai').hidden = need || S.aiOk === false; $('vs-ai').hidden = S.aiOk === false;
+  const put = (sel, key) => { document.querySelector(sel).textContent = t(key); };
+  put('[data-i18n="hero.a"]', need ? 'n.heroA' : 'hero.a'); put('[data-i18n="hero.b"]', need ? 'n.heroB' : 'hero.b');
+  put('[data-i18n="hero.sub"]', need ? 'n.sub' : 'hero.sub'); put('#after-title', need ? 'n.after' : 'after.title');
+  put('[data-i18n="nav.request"]', need ? 'n.nav' : 'nav.request');
+  const c = catOf($('n-cat').value);
+  $('n-raw-field').hidden = !!(c && c.quiet);
+  helpBox($('n-help'), $('n-cat').value); helpBox($('n-done-help'), S.needCat);
+}
+function helpBox(box, cat) {
+  const list = (HELP[cat] || []).filter(x => !x[2] || x[2] === S.lang), c = catOf(cat);
+  box.hidden = !list.length;
+  box.replaceChildren(...(list.length ? [
+    c.quiet ? h('p', { text: t('n.quiet') }) : null, h('b', { text: t('n.help') }),
+    ...list.map(([label, url]) => h('a', { href: url, target: '_blank', rel: 'noopener', text: label })),
+    c.quiet ? h('p', { text: t('n.emergency') }) : null].filter(Boolean) : []));
+}
+function setMode(mode) {
+  S.mode = mode; S.modeChosen = true; S.needSent = false; setStatus('need-status', '');
+  renderRequestCard(); snap(); $(mode === 'need' ? 'n-cat' : 'req-text').focus();
+}
+const needTouched = () => !!($('n-cat').value || $('n-raw').value || PAINS.some(p => $('n-p-' + p).checked));
+/* opening or closing a category changes what the page offers, without pulling a form away from someone using it */
+function applyStates(list) {
+  const next = {}; list.forEach(x => { next[x.id] = { state: x.state }; });
+  if (JSON.stringify(next) === JSON.stringify(S.states)) return;
+  S.states = next;
+  const any = openCats().length > 0;
+  if (!any && !S.sent) { S.mode = 'need'; S.matched = false; } else if (any && !S.modeChosen && !S.needSent && !needTouched()) S.mode = 'request';
+  fillSelect($('req-cat'), openCats().map(c => [c.id, catLabel(c.id)]), t('opt.choose'));
+  if (!$('req-cat').value && S.matched) S.matched = false;
+  renderRequestCard(); renderExperts(); renderDesk();
+}
+async function sendNeed(ev) {
+  ev.preventDefault();
+  const form = $('need-form'); clearErrors(form);
+  const cat = $('n-cat').value, pains = PAINS.filter(p => $('n-p-' + p).checked);
+  if (!cat) fieldError('n-cat', t('err.n.cat'));
+  if (!pains.length) fieldError('n-pains', t('err.n.pains'));
+  if (firstBad && firstBad.id === 'n-pains') firstBad = $('n-p-' + PAINS[0]);
+  if (focusFirstBad()) return;
+  if (!db) { setStatus('need-status', t('err.send'), 'err'); return; }
+  const btn = $('btn-need'); btn.disabled = true;
+  try {
+    const record = { lang: S.lang, cat, pains, outcome: $('n-outcome').value, area: $('n-area').value, raw: catOf(cat).quiet ? '' : $('n-raw').value.trim().slice(0, 1000), createdAt: Date.now() };
+    if (HOSTED) await db.submit('submit_need', record); else await db.collection('needs').doc().set(record);
+    form.reset(); setStatus('need-status', ''); S.needCat = cat; S.needSent = true;
+    renderRequestCard(); snap(); $('need-done-title').focus();
+  } catch (e) { setStatus('need-status', sendError(e), 'err'); }
+  finally { btn.disabled = false; }
+}
 function renderRequestCard() {
-  $('req-form').hidden = S.sent; $('req-done').hidden = !S.sent;
+  const need = S.mode !== 'request';
+  renderMode(); $('req-steps').hidden = need;
+  $('req-form').hidden = need || S.sent; $('req-done').hidden = need || !S.sent;
   $('step-2').hidden = !S.matched; $('step-3').hidden = !S.matched;
   $('req-hint').textContent = t(S.aiOk === false ? 'form.hintNoAi' : 'form.hint');
   const find = $('btn-find');
@@ -1187,7 +1407,7 @@ function buildPrompt(raw) {
   return [
     'You organise one service request for a marketplace that connects immigrants in Sydney, Australia with professionals who speak their own language.',
     'Customer language: ' + LANG_NAME[S.lang] + '. Operator language: Korean.',
-    'Categories (id = meaning): ' + CATS.map(c => c.id + ' = ' + c.ko + ' / ' + c.zh).join('; '),
+    'Categories (id = meaning): ' + openCats().map(c => c.id + ' = ' + c.ko + ' / ' + c.zh).join('; '),
     'Regions (id = meaning): ' + AREAS.map(a => a.id + ' = ' + a.label).join('; '),
     'Only organise what the customer wrote. Do not invent details. Do not give legal, migration, tax or financial advice.',
     'Reply with only one JSON object with these keys:',
@@ -1202,7 +1422,7 @@ function buildPrompt(raw) {
 function normaliseAnalysis(o) {
   o = o && typeof o === 'object' ? o : {};
   return {
-    cat: catOf(o.cat) ? o.cat : '', area: AREAS.some(a => a.id === o.area) ? o.area : '',
+    cat: isOpen(o.cat) ? o.cat : '', area: AREAS.some(a => a.id === o.area) ? o.area : '',
     when: str(o.when, 80), budget: str(o.budget, 80), summary: str(o.summary, 500), summaryOp: str(o.summaryOp, 500),
     questions: arr(o.questions).slice(0, 3).map(q => q.slice(0, 160)),
   };
@@ -1214,7 +1434,7 @@ async function intake(raw) {
   try { const d = await supa.open('/functions/v1/intake', { method: 'POST', body: { raw: raw.slice(0, 3000), lang: S.lang } }); return d && d.result; }
   catch (e) { if (e.status === 503 || e.status === 429) e.code = 'capability_disabled'; throw e; }
 }
-function aiGone() { S.aiOk = false; $('req-hint').textContent = t('form.hintNoAi'); }
+function aiGone() { S.aiOk = false; $('req-hint').textContent = t('form.hintNoAi'); renderMode(); }
 samplePromise.then(s => { if (!s) aiGone(); else S.aiOk = true; });
 
 /* one button: AI organises the text, and fills only what the reader has not chosen themselves */
@@ -1287,7 +1507,7 @@ async function sendRequest() {
   } catch (e) { setStatus('send-status', sendError(e), 'err'); }
   finally { btn.disabled = false; }
 }
-const sendError = e => (!HOSTED ? t('err.save') : e && e.status === 429 ? t('err.busy') : t('err.send'));
+const sendError = e => (!HOSTED ? t('err.save') : e && e.status === 429 ? t('err.busy') : e && e.code === 'category_closed' ? t('err.closed') : t('err.send'));
 
 /* ---------- join ---------- */
 let autoLang = null;
@@ -1522,6 +1742,26 @@ function segNode(groups, current, counts, pick) {
     return b;
   });
 }
+function catRow(c) {
+  const mine = S.needs.filter(n => n.cat === c.id), count = {};
+  mine.forEach(n => arr(n.pains).forEach(p => { count[p] = (count[p] || 0) + 1; }));
+  const top = PAINS.filter(p => count[p]).sort((a, b) => count[b] - count[a]).slice(0, 2).map(p => tIn('ko', 'n.p.' + p) + ' ' + count[p]).join(', ');
+  const pros = S.experts.filter(e => inPlace(e) && e.status === 'verified' && !e.sample && licensed(e) && arr(e.cats).includes(c.id)).length;
+  const ready = mine.length >= GOAL.needs && pros >= GOAL.experts;
+  const sel = h('select', { id: 'cat-state-' + c.id, 'aria-label': catLabel(c.id, 'ko') + ' 상태' }, STATES.filter(x => !(c.never && x[0] === 'open')).map(([v, label]) => h('option', { value: v, text: label })));
+  sel.value = stateOf(c.id);
+  sel.addEventListener('change', () => { const v = sel.value; sel.blur(); write(() => db.doc('catStates/' + c.id).set({ state: v, at: Date.now() })); });
+  return h('div', { class: 'catrow' }, h('b', { text: catLabel(c.id, 'ko') }),
+    h('span', { text: ['사례 ' + mine.length + '/' + GOAL.needs, c.never ? '안내만' : '검증 업체 ' + pros + '/' + GOAL.experts + (ready ? ' · 기준 충족' : ''), top].filter(Boolean).join(' · ') }), sel);
+}
+function needItem(n) {
+  return h('div', { class: 'item' },
+    h('div', { class: 'item-head' }, h('b', { text: catLabel(n.cat, 'ko') || '분야 미정' }), h('span', { class: 'tag', text: LANG_NAME[n.lang] || str(n.lang, 12) }),
+      n.createdAt ? h('time', { text: new Date(n.createdAt).toLocaleDateString('ko-KR') }) : null),
+    str(n.raw) ? h('p', { class: 'raw', text: str(n.raw, 1000) }) : null,
+    h('div', { class: 'kv' }, kv('문제', arr(n.pains).map(p => tIn('ko', 'n.p.' + p)).join(', ')), kv('결과', OUTCOMES.includes(n.outcome) ? tIn('ko', 'n.o.' + n.outcome) : ''), kv('지역', areaLabel(n.area, 'ko'))),
+    h('div', { class: 'actions' }, quietDelete(() => db.doc('needs/' + n.id).delete())));
+}
 /* the desk repaints a moment after the data changes, once focus has settled on the next field */
 let deskTimer = 0;
 function renderDesk() { clearTimeout(deskTimer); deskTimer = setTimeout(paintDesk, 40); }
@@ -1543,6 +1783,10 @@ function paintDesk() {
     const waiting = S.dbState === 'loading' ? '불러오는 중…' : null;
     const rqEmpty = { new: '새 요청이 없습니다.', open: '진행 중인 요청이 없습니다.', closed: '끝난 요청이 없습니다.' }[S.rqFilter];
     const exEmpty = { pending: '검증을 기다리는 전문가가 없습니다.', verified: '공개 중인 전문가가 없습니다.', rejected: '반려한 전문가가 없습니다.' }[S.exFilter];
+    const tally = id => S.needs.filter(n => n.cat === id).length;
+    $('desk-cats').replaceChildren(...CATS.slice().sort((a, b) => tally(b.id) - tally(a.id)).map(catRow));
+    const latest = S.needs.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 30);
+    $('desk-needs').replaceChildren(...(latest.length ? latest.map(needItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || '아직 기록이 없습니다.' }))]));
     rq.replaceChildren(...(reqs.length ? reqs.map(requestItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || rqEmpty }))]));
     ex.replaceChildren(...(exps.length ? exps.map(expertItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || exEmpty }))]));
   });
@@ -1567,12 +1811,16 @@ function applyLang() {
   $('place-next').textContent = Object.values(COUNTRIES).filter(c => !c.live).map(c => inLang(c.name, S.lang)).join(' · ');
   $('note-preview').hidden = !t('preview');
   const cats = CATS.map(c => [c.id, c[S.lang] || c.ko]), areas = AREAS.map(a => [a.id, a.label]);
-  fillSelect($('req-cat'), cats, t('opt.choose')); fillSelect($('req-area'), areas, t('area.any'));
-  fillSelect($('ex-cat'), cats, t('ex.allCats')); fillSelect($('ex-area'), areas, t('ex.allAreas'));
-  fillSelect($('j-cat'), cats, t('opt.choose')); fillSelect($('j-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
+  const pros = CATS.filter(c => !c.never).map(c => [c.id, c[S.lang] || c.ko]);
+  fillSelect($('n-cat'), cats, t('opt.choose')); fillSelect($('n-area'), areas, t('area.any'));
+  fillSelect($('n-outcome'), OUTCOMES.map(o => [o, t('n.o.' + o)]), t('opt.choose'));
+  PAINS.forEach(p => { $('n-pt-' + p).textContent = t('n.p.' + p); });
+  fillSelect($('req-cat'), openCats().map(c => [c.id, c[S.lang] || c.ko]), t('opt.choose')); fillSelect($('req-area'), areas, t('area.any'));
+  fillSelect($('ex-cat'), pros, t('ex.allCats')); fillSelect($('ex-area'), areas, t('ex.allAreas'));
+  fillSelect($('j-cat'), pros, t('opt.choose')); fillSelect($('j-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
   $('ex-cat').setAttribute('aria-label', t('f.cat')); $('ex-area').setAttribute('aria-label', t('f.area'));
   $('lang-stack').replaceChildren(...UI_LANGS.filter(l => l !== S.lang).map(l => {
-    const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, 'hero.b') }));
+    const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, S.mode === 'request' ? 'hero.b' : 'n.heroB') }));
     b.addEventListener('click', () => setLang(l));
     return b;
   }));
@@ -1582,7 +1830,7 @@ function applyLang() {
 function setLang(l) {
   if (!UI_LANGS.includes(l) || l === S.lang) { $('lang-select').value = S.lang; return; }
   S.lang = l; S.picked = null; S.analysis = null; S.analysedText = '';
-  ['req-status', 'send-status', 'join-status'].forEach(id => setStatus(id, ''));
+  ['req-status', 'send-status', 'join-status', 'need-status'].forEach(id => setStatus(id, ''));
   applyLang(); snap();
 }
 const VIEWS = ['request', 'experts', 'join', 'desk'];
@@ -1600,7 +1848,7 @@ const KEEP = '#view-request input[id], #view-request textarea[id], #view-request
 function snapshot() {
   const fields = {};
   document.querySelectorAll(KEEP).forEach(e => { if (!e.id.startsWith('pick-')) fields[e.id] = e.type === 'checkbox' ? e.checked : e.value; });
-  return { lang: S.lang, fields, analysis: S.analysis, analysedText: S.analysedText, aiFilled: S.aiFilled, matched: S.matched, picked: S.picked, pinned: S.pinned, open: S.open };
+  return { lang: S.lang, fields, analysis: S.analysis, analysedText: S.analysedText, aiFilled: S.aiFilled, matched: S.matched, picked: S.picked, pinned: S.pinned, open: S.open, mode: S.mode, modeChosen: S.modeChosen };
 }
 function snap() { try { if (hot && hot.snapshot) hot.snapshot(snapshot); } catch (e) { /* not offered here */ } }
 function restore(d) {
@@ -1617,6 +1865,7 @@ function restore(d) {
   S.matched = !!d.matched; S.picked = Array.isArray(d.picked) ? arr(d.picked) : null;
   S.pinned = typeof d.pinned === 'string' ? d.pinned : null;
   S.extraDraft = str(fields['req-extra'], 1000);
+  S.modeChosen = d.modeChosen === true; if (S.modeChosen && (d.mode === 'need' || openCats().length)) S.mode = d.mode === 'request' ? 'request' : 'need';
   openDetails(!!d.open); renderRequestCard(); renderExperts();
 }
 
@@ -1701,6 +1950,8 @@ async function initData() {
     if (!s.metadata || !s.metadata.fromCache) { clearTimeout(timer); S.dbState = 'ready'; }
     renderExperts(); renderQuick(); renderPinned(); renderMatches(); renderDesk();
   }, fail);
+  db.collection('catStates').onSnapshot(s => applyStates(rows(s)), () => {});
+  db.collection('needs').onSnapshot(s => { S.needs = rows(s); renderDesk(); }, () => {});
   db.collection('requests').onSnapshot(s => { S.requests = rows(s); renderDesk(); }, () => {});
   /* one record per job finished through the desk: the only source of the counts and reviews on a profile */
   db.collection('reviews').onSnapshot(s => {
@@ -1715,6 +1966,13 @@ async function initData() {
 /* ---------- start ---------- */
 $('j-langs').replaceChildren(...JOIN_LANGS.map(l => h('label', null, h('input', { type: 'checkbox', id: 'j-lang-' + l }), h('span', { lang: l, text: LANG_NAME[l] }))));
 $('j-langs').addEventListener('change', () => clearError('j-langs'));
+$('n-pains').replaceChildren(...PAINS.map(p => h('label', null, h('input', { type: 'checkbox', id: 'n-p-' + p }), h('span', { id: 'n-pt-' + p }))));
+$('n-pains').addEventListener('change', () => clearError('n-pains'));
+$('n-cat').addEventListener('change', renderMode);
+$('need-form').addEventListener('submit', sendNeed);
+$('btn-need-again').addEventListener('click', () => setMode('need'));
+$('btn-to-need').addEventListener('click', () => setMode('need'));
+$('btn-to-request').addEventListener('click', () => setMode('request'));
 $('lang-select').addEventListener('change', ev => setLang(ev.target.value));
 $('req-form').addEventListener('submit', ev => {
   ev.preventDefault();
