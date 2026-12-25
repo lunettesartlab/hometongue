@@ -551,7 +551,7 @@ textarea.copy{min-height:150px;font-size:14px}
     <div id="desk-body">
     <div class="status" id="desk-status" role="status"></div>
     <h2>분야</h2>
-    <p class="hint">접수 가능으로 바꾼 분야만 이름과 연락처를 받습니다. 여는 기준(제안)은 불편 사례 10건과 검증된 업체 3곳입니다. 실제로 열기 전에 개인정보 안내문, 상담 담당자, 업종별 소개료 규정을 먼저 확인하세요. 노인 돌봄, 의료, 기타는 조사와 공식 안내만 합니다.</p>
+    <p class="hint">접수 가능으로 바꾼 분야만 이름과 연락처를 받습니다. 여는 기준(제안)은 불편 사례 10건과 검증된 업체 3곳입니다. 실제로 열기 전에 개인정보 안내문, 상담 담당자, 업종별 소개료 규정을 먼저 확인하세요. 집 구하기, 중고 거래, 노인 돌봄, 의료, 기타는 조사와 공식 안내만 합니다.</p>
     <div class="desk-list" id="desk-cats"></div>
     <h2>불편 기록</h2>
     <div class="desk-list" id="desk-needs"></div>
@@ -602,6 +602,8 @@ const CATS = [
   { id: 'trans', ko: '통번역', zh: '口译·笔译', vi: 'Phiên dịch, biên dịch' },
   { id: 'car', ko: '자동차 정비', zh: '汽车维修', vi: 'Sửa xe ô tô', reg: true },
   { id: 'tech', ko: '가전·IT 수리', zh: '家电·电脑维修', vi: 'Sửa đồ điện, máy tính' },
+  { id: 'home', ko: '집 구하기·셰어', zh: '租房·合租', vi: 'Tìm nhà, ở ghép', never: true },
+  { id: 'goods', ko: '중고 거래', zh: '二手买卖', vi: 'Mua bán đồ cũ', never: true },
   { id: 'aged', ko: '노인 돌봄', zh: '老人护理', vi: 'Chăm sóc người cao tuổi', never: true, quiet: true },
   { id: 'health', ko: '의료·심리 상담', zh: '医疗·心理咨询', vi: 'Y tế, tâm lý', never: true, quiet: true },
   { id: 'other', ko: '기타', zh: '其他', vi: 'Khác', never: true },
@@ -614,7 +616,10 @@ const OUTCOMES = ['solved', 'looking', 'gaveup'];
 const GOAL = { needs: 10, experts: 3 };
 /* official or non-profit places to turn to while a category is not open */
 const TIS = ['TIS National 131 450', 'https://www.tisnational.gov.au/'];
+const SCAM = ['Scamwatch', 'https://www.scamwatch.gov.au/'];
 const HELP = {
+  home: [["Tenants' Union of NSW", 'https://www.tenants.org.au/'], SCAM, TIS],
+  goods: [SCAM],
   aged: [['My Aged Care 1800 200 422', 'https://www.myagedcare.gov.au/'], TIS],
   health: [['healthdirect 1800 022 222', 'https://www.healthdirect.gov.au/'], ['한인 정신건강 허브', 'https://kmhealthhub.com.au/', 'ko'], TIS],
   legal: [['LawAccess NSW 1300 888 529', 'https://www.legalaid.nsw.gov.au/'], ['Korean Community Legal Service', 'https://kcls.net.au/', 'ko'], TIS],
