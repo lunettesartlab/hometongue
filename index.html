@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>모국어 전문가 매칭</title>
+<title>Findlango · 모국어 전문가 매칭</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="이민자가 사는 나라에서 필요한 서비스를 모국어로 찾게 돕는 플랫폼의 베타 버전. 호주 시드니에서 시작한다. 먼저 어떤 서비스를 찾기 어려웠는지 이름과 연락처 없이 기록하고, 수요와 검증된 전문가가 확인된 분야만 운영자가 연다. 열린 분야는 요청을 최대 3명에게 전달하고 견적을 한 장으로 비교한다. 연락처는 고객이 고른 전문가에게만 전달한다. 한국어, 중국어, 베트남어 화면, 전문가 목록과 등록 양식, 운영 데스크가 있다.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&family=Noto+Serif+SC:wght@600;900&family=Noto+Serif:wght@600;900&display=swap" rel="stylesheet">
@@ -295,7 +295,7 @@ textarea.copy{min-height:150px;font-size:14px}
   <div class="bar">
     <a class="brand" href="#request">
       <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M6 9h18" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="9" r="5" fill="currentColor"/><circle cx="24" cy="9" r="5" fill="#F1C232" stroke="currentColor" stroke-width="2"/></svg>
-      hometongue
+      Findlango
     </a>
     <nav class="nav" aria-label="메뉴">
       <a href="#request" data-view="request" data-i18n="nav.request">요청하기</a>
@@ -1590,7 +1590,7 @@ function renderJoin() { $('join-form').hidden = S.joined; $('join-done').hidden 
 function messageFor(r) {
   const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
   return [
-    '[hometongue] ' + tIn(L, 'msg.head'),
+    '[Findlango] ' + tIn(L, 'msg.head'),
     tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L),
     tIn(L, 'f.area') + ': ' + (areaLabel(r.area, L) || tIn(L, 'area.any')),
     str(r.when) ? tIn(L, 'f.when') + ': ' + str(r.when) : null,
@@ -1607,12 +1607,12 @@ function quotesMessage(r, matched, quotes) {
     const checked = [c.abn ? 'ABN' : '', c.licence ? tIn(L, 'f.licence') : '', c.insurance ? tIn(L, 'f.insurance') : ''].filter(Boolean).join(', ');
     return (i + 1) + '. ' + str(e.name, 80) + '\n   ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') + (checked ? '\n   ' + tIn(L, 'qm.checked') + ': ' + checked : '');
   });
-  return ['[hometongue] ' + tIn(L, 'qm.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), '', ...lines, '', tIn(L, 'qm.tail')].join('\n');
+  return ['[Findlango] ' + tIn(L, 'qm.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), '', ...lines, '', tIn(L, 'qm.tail')].join('\n');
 }
 function handoverMessage(r, e, q) {
   const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
   return [
-    '[hometongue] ' + tIn(L, 'hand.head'),
+    '[Findlango] ' + tIn(L, 'hand.head'),
     tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L),
     tIn(L, 'hand.customer') + ': ' + [str(r.name, 80), str(r.contact, 120)].filter(Boolean).join(' · '),
     q ? tIn(L, 'hand.quote') + ': ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') : null,
