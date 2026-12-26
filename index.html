@@ -238,6 +238,20 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .role-card p{max-width:60ch}
 .listing .pro{align-content:start}
 .case{display:grid;gap:var(--s4);margin:var(--s4) 0}
+.track{list-style:none;margin:var(--s5) 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2)}
+.track li{padding-top:var(--s2);border-top:4px solid var(--line);font-size:14px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.track li[data-state=done]{border-color:var(--ok);color:var(--ink)}
+.track li[data-state=now]{border-color:var(--gold);color:var(--ink);font-weight:700}
+.offer{display:grid;gap:var(--s2);margin-top:var(--s3);padding:var(--s4);border-radius:16px;background:var(--soft)}
+.offer .price{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2)}
+.offer .price b{font-size:26px}
+.offer>.tag{justify-self:start}
+.offer .field+.actions,.case .field+.actions{margin-top:var(--s2)}
+.code{font-size:44px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.job-h{margin-top:var(--s6);font-size:24px}
+.job-sum{margin-top:var(--s5);display:grid;gap:var(--s2)}
+.qa{overflow-wrap:anywhere}
+#my-job:not(:empty){display:grid;gap:var(--s3);margin-bottom:var(--s4)}
 .proof-src{font-size:12px;color:var(--muted)}
 .quotes .actions input[type="text"]{flex:1 1 220px;min-height:40px;padding:0 var(--s3);font-size:14px}
 .pro .act{margin-top:var(--s3)}
@@ -607,6 +621,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h3 data-i18n="sent.title">요청이 접수되었습니다</h3>
           <p data-i18n="sent.body">운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.</p>
+          <div id="my-job"></div>
           <button type="button" class="btn ghost" id="btn-again" data-i18n="btn.again">새 요청 쓰기</button>
         </div>
       </div>
@@ -804,6 +819,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div class="desk-list" id="desk-reports"></div>
     <h2>요청</h2>
     <div class="seg" id="seg-requests" role="group" aria-label="요청 상태"></div>
+    <div id="desk-news"></div>
     <div class="desk-list" id="desk-requests"></div>
     <h2>전문가</h2>
     <div class="seg" id="seg-experts" role="group" aria-label="전문가 상태"></div>
@@ -813,6 +829,13 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <p class="hint" id="desk-sample-note"></p>
     <div class="actions"><button type="button" class="link" id="btn-clear-samples">예시 데이터 모두 지우기</button><span class="status" id="clear-status" role="status"></span></div>
     </div>
+  </section>
+
+  <!-- 내 요청과 견적: 고객과 업체가 각자 받은 비밀 링크로만 열립니다 -->
+  <section class="view" id="view-job" hidden>
+    <div class="page-head"><h1 tabindex="-1" id="job-title"></h1><p id="job-sub"></p></div>
+    <div id="job-body"></div>
+    <p class="status" id="job-status" role="status"></p>
   </section>
 
   <!-- 문제 해결 안내 -->
@@ -1022,6 +1045,7 @@ const I18N = {
     'err.n.pains': '하나 이상 골라 주세요.',
     'err.closed': '이 분야는 지금 접수하지 않습니다. 화면을 새로 고친 뒤 다시 확인해 주세요.',
     'h.link': '문제가 생겼을 때', 'h.title': '업체와 문제가 생겼을 때', 'h.sub': '이 순서대로 하시면 됩니다. 시드니(NSW)의 일반 소비자 기준입니다.', 'h.danger': '다쳤거나 가스, 전기, 화재 위험이 있으면 먼저 000에 전화하세요. 사기가 의심되면 바로 은행에 알리세요.', 'h.s1t': '업체에 글로 알리기', 'h.s1': '무엇이 문제인지, 어떻게 해 주기를 바라는지, 언제까지인지 문자나 이메일로 보내세요. 견적, 영수증, 사진과 주고받은 메시지를 모두 보관하세요.', 'h.s2t': '저희에게 알리기', 'h.s2': '업체 소개 아래의 문제 알리기를 눌러 주세요. 동의하시면 업체에 내용을 묻고, 받은 답을 그대로 전해 드립니다. 업체의 신원과 면허도 다시 살핍니다.', 'h.s3t': 'NSW Fair Trading에 신고', 'h.s3': '업체와 풀리지 않으면 온라인이나 전화 13 32 20으로 신고할 수 있습니다. 상대방에게 연락해 해결을 돕기도 합니다. 통역은 13 14 50에 요청하세요.', 'h.s4t': 'NCAT에 신청', 'h.s4': '결정이 필요하면 NSW 민사행정심판소에 신청합니다. 소비자 청구는 10만 달러까지이고 보통 문제가 생긴 지 3년 안에 해야 합니다. 1만 달러 이하의 신청비는 64달러입니다(2026년 7월 기준). 주택 공사는 한도와 기한이 다릅니다.', 'h.roleT': 'findinlingo가 하는 일과 하지 않는 일', 'h.role1': '작업 계약은 고객과 업체가 직접 맺습니다. 저희는 업체를 소개하고 확인 기록을 보여 드리며, 작업을 직접 하거나 결과를 보증하지 않습니다.', 'h.role2': '문제가 생기면 양쪽의 말을 전하고 공식 창구를 안내합니다. 누가 옳은지 판정하지 않고, 법률 조언이나 보상을 하지 않습니다.', 'h.role3': '이 안내는 호주 소비자법이 드리는 권리를 줄이지 않으며, 저희가 법에 따라 지는 책임을 없애지 않습니다.', 'h.note': '일반 정보이며 법률 조언이 아닙니다. 세무, 법률, 이민, 대출은 신고 창구가 다릅니다. 정리한 날: 2026년 12월 26일.', 'h.short': '작업 계약은 고객과 업체가 직접 맺으며, findinlingo는 소개와 확인을 맡고 작업 결과를 보증하지 않습니다. 법이 정한 고객의 권리는 그대로입니다.', 'h.pro': '작업 계약은 고객과 직접 맺으시는 것이며, 호주 소비자법에 따른 책임은 업체에 있습니다. 문제가 접수되면 저희가 내용을 여쭙고 답변을 고객에게 전합니다.', 'r.quality': '작업 결과에 문제가 있어요', 'r.review': '후기 내용이 사실과 달라요', 'r.rawHint': '언제, 어떤 일이었는지 적어 주세요. 여권 번호나 카드 번호는 적지 마세요.', 'r.relay': '이 내용을 업체에 전하고 답변을 받아 주세요. (제 이름과 연락처는 빼 주세요)', 'r.needContact': '답변을 전해 드릴 연락처를 적어 주세요.', 'd.proHead': '고객이 알려 온 내용이 있어 사실을 여쭙니다.', 'd.proAsk': '어떤 일이 있었는지, 어떻게 하실 계획인지 {date}까지 답해 주세요. 받은 답은 고객에게 그대로 전합니다.', 'd.neutral': 'findinlingo는 양쪽의 말을 전할 뿐, 누가 옳은지 판정하지 않습니다.', 'd.cusHead': '알려 주신 문제에 대한 안내입니다.', 'd.cusAns': '업체의 답변:', 'd.cusNone': '업체에 물었지만 아직 답변을 받지 못했습니다.', 'd.cusNext': '해결되지 않으면 NSW Fair Trading(13 32 20, 통역 13 14 50)에 신고하거나 NCAT에 신청할 수 있습니다. 신청 기한이 있으니 미루지 마세요.',
+    'jb.title': '내 요청', 'jb.sub': '견적을 비교하고, 궁금한 것을 묻고, 업체를 직접 고르세요.', 'jb.titlePro': '들어온 요청', 'jb.subPro': '내용을 보고 견적을 보내 주세요. 고객이 고르면 연락처가 열립니다.', 'jb.loading': '불러오는 중입니다.', 'jb.saved': '저장했습니다.', 'jb.copy': '링크 복사', 'jb.copied': '복사했습니다. 잃어버리지 않게 보관하세요.', 'jb.open': '내 요청 보기', 'jb.keep': '아래 링크로 견적을 보고 업체를 고를 수 있습니다. 링크를 가진 사람은 누구나 볼 수 있으니 다른 사람에게 보내지 마세요.', 'jb.custMsg': '아래 링크에서 견적을 비교하고 질문하거나 업체를 고를 수 있습니다. 다른 사람에게 보내지 마세요.', 'jb.proMsg': '아래 링크에서 내용을 보고 견적을 보내 주세요. 이 업체 전용 링크이니 다른 곳에 보내지 마세요.', 'jb.t1': '접수', 'jb.t2': '견적', 'jb.t3': '업체 선택', 'jb.t4': '방문', 'jb.t5': '완료', 'jb.p.onway': '출발함', 'jb.p.finished': '작업 마침', 'jb.offers': '받은 견적', 'jb.offersHint': '금액이 낮은 순서입니다. 싼 순서가 좋은 순서는 아니니 후기와 포함된 내용을 함께 보세요.', 'jb.noOffers': '아직 도착한 견적이 없습니다. 견적이 오면 운영자가 연락드립니다.', 'jb.notReady': '운영자가 먼저 연락드려 본인의 요청이 맞는지 확인합니다. 그 뒤에 업체에 전달합니다.', 'jb.gstYes': 'GST 포함', 'jb.gstNo': 'GST 별도', 'jb.visit': '현장을 본 뒤 금액 확정', 'jb.when': '가능한 날짜', 'jb.ask': '업체에 질문하기', 'jb.askBtn': '질문 보내기', 'jb.waitA': '답변을 기다리고 있습니다.', 'jb.pick': '이 업체 고르기', 'jb.sure': '고르시면 이름과 연락처가 이 업체에만 전달됩니다.', 'jb.sureBtn': '확인했습니다. 이 업체로 할게요', 'jb.mine': '고른 업체', 'jb.gone': '지금은 공개되지 않은 업체', 'jb.proCancelled': '업체가 취소했습니다.', 'jb.pickAgain': '다른 업체를 고르실 수 있습니다.', 'jb.codeT': '방문 확인 번호', 'jb.review': '일이 끝났어요, 후기 남기기', 'jb.date': '날짜를 바꾸고 싶으면 원하는 날짜를 적어 주세요', 'jb.dateBtn': '날짜 변경 요청', 'jb.dateOk': '업체가 날짜 변경에 동의했습니다:', 'jb.dateWait': '업체의 답을 기다리고 있습니다:', 'jb.dateAsk': '고객이 날짜 변경을 요청했습니다:', 'jb.dateYes': '이 날짜로 가능합니다', 'jb.cancelT': '취소하기', 'jb.cancelHint': 'findinlingo는 취소 비용을 받지 않습니다. 이미 업체를 고르셨다면 업체와 한 약속은 따로 확인하세요.', 'jb.cancelWhy': '이유', 'jb.cancelBtn': '취소 보내기', 'jb.safe': '결제는 업체와 직접 하십니다. 큰돈을 미리 보내지 말고 견적과 영수증을 받아 두세요.', 'jb.over': '끝난 요청입니다.', 'jb.taken': '고객이 다른 업체를 골랐습니다. 견적을 보내 주셔서 고맙습니다.', 'jb.chosen': '고객이 선택했습니다', 'jb.onway': '출발합니다', 'jb.finished': '작업을 마쳤습니다', 'jb.finishedHint': '고객에게 후기를 부탁했습니다.', 'jb.proCancelHint': '선택된 뒤 취소하면 운영자가 이유를 확인하고, 정당한 사정이 없으면 약속 어김으로 기록됩니다.', 'jb.qaT': '고객 질문', 'jb.ans': '답변', 'jb.ansBtn': '답변 보내기', 'jb.offerT': '견적 보내기', 'jb.offerEdit': '견적 고치기', 'jb.amount': '총금액 (A$)', 'jb.note': '포함된 것과 포함되지 않은 것', 'jb.gst': 'GST가 포함된 금액입니다', 'jb.offerBtn': '견적 보내기', 'jb.decline': '이번에는 어렵습니다', 'jb.declined': '이번에는 어렵다고 답하셨습니다. 마음이 바뀌면 견적을 보내실 수 있습니다.', 'jb.proRule': '고객이 낼 총금액을 적어 주세요. 고객이 고르기 전에는 전화번호나 링크를 적을 수 없습니다.', 'jb.e.no_contact': '전화번호, 이메일, 링크는 적을 수 없습니다. 연락처는 고객이 업체를 고른 뒤에 전달됩니다.', 'jb.e.already_chosen': '이미 업체가 정해졌습니다.', 'jb.e.not_available': '이 업체는 지금 확인 기간이 지나 고를 수 없습니다. 운영자가 다시 확인합니다.', 'jb.e.job_closed': '끝난 요청이라 바꿀 수 없습니다.', 'jb.e.link_closed': '링크가 맞지 않거나 기간이 지났습니다. 운영자에게 새 링크를 부탁해 주세요.', 'jb.e.missing_fields': '빠진 내용이 있습니다. 다시 확인해 주세요.',
     'tier.fresh': '새 업체', 'tier.good': '우수 업체', 'tier.top': '최우수 업체', 'tier.care': '개선 필요', 'tier.title': '등급과 혜택', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 세 곳을 소개할 때 새 업체에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 별점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '별점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '별점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 지역과 확인 상태가 먼저이고, 등급은 그다음입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 우수 업체는 별점 후기 5개와 평점 4.6 이상, 최우수 업체는 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '우수 업체만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '별점은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '별점을 골라 주세요', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 별점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
@@ -1139,6 +1163,7 @@ const I18N = {
     'err.n.pains': '请至少选择一项。',
     'err.closed': '此类别目前不接受需求。请刷新页面后再查看。',
     'h.link': '出现问题时', 'h.title': '与商家发生问题时', 'h.sub': '请按以下顺序处理。适用于悉尼（新州）的一般消费者。', 'h.danger': '如有人受伤，或有燃气、电力、火灾危险，请先拨打 000。若怀疑诈骗，请立即联系银行。', 'h.s1t': '书面告知商家', 'h.s1': '用短信或电子邮件说明问题、您希望的解决方式和期限。请保留报价、收据、照片和所有聊天记录。', 'h.s2t': '告诉我们', 'h.s2': '请点击商家介绍下方的反映问题。经您同意，我们会向商家询问，并把答复原样转达给您，也会重新查看商家的身份和执照。', 'h.s3t': '向 NSW Fair Trading 投诉', 'h.s3': '如与商家无法解决，可在网上或致电 13 32 20 投诉。该机构可能会联系对方协助解决。需要口译请拨打 13 14 50。', 'h.s4t': '向 NCAT 申请', 'h.s4': '如需裁决，可向新州民事与行政仲裁庭申请。消费者索赔上限为 10 万澳元，一般须在问题发生后 3 年内提出。1 万澳元以下的申请费为 64 澳元（2026 年 7 月标准）。住宅工程的上限和期限不同。', 'h.roleT': 'findinlingo 做什么、不做什么', 'h.role1': '服务合同由客户与商家直接订立。我们介绍商家并展示核实记录，不亲自施工，也不保证结果。', 'h.role2': '出现问题时，我们转达双方的说法并告知官方渠道。我们不判定谁对谁错，不提供法律建议或赔偿。', 'h.role3': '本说明不会减少澳大利亚消费者法赋予您的权利，也不会免除我们依法应承担的责任。', 'h.note': '以上为一般信息，并非法律建议。税务、法律、移民和贷款的投诉渠道不同。整理日期：2026 年 12 月 26 日。', 'h.short': '服务合同由客户与商家直接订立，findinlingo 负责介绍和核实，不保证服务结果。您的法定权利不受影响。', 'h.pro': '服务合同由您与客户直接订立，澳大利亚消费者法下的责任由商家承担。如收到问题反映，我们会向您询问并把答复转达给客户。', 'r.quality': '服务结果有问题', 'r.review': '评价内容与事实不符', 'r.rawHint': '请写明时间和经过。请不要填写护照号或银行卡号。', 'r.relay': '请把以上内容转达给商家并取得答复（不要提供我的姓名和联系方式）', 'r.needContact': '请填写联系方式，以便转达答复。', 'd.proHead': '有客户反映了以下情况，特向您了解事实。', 'd.proAsk': '请在 {date} 前说明经过以及您打算如何处理。您的答复会原样转达给客户。', 'd.neutral': 'findinlingo 只转达双方的说法，不判定谁对谁错。', 'd.cusHead': '关于您反映的问题，说明如下。', 'd.cusAns': '商家的答复：', 'd.cusNone': '我们已向商家询问，但尚未收到答复。', 'd.cusNext': '如仍未解决，可向 NSW Fair Trading（13 32 20，口译 13 14 50）投诉，或向 NCAT 申请。申请有期限，请勿拖延。',
+    'jb.title': '我的需求', 'jb.sub': '比较报价、提出疑问，并亲自选择商家。', 'jb.titlePro': '收到的需求', 'jb.subPro': '请查看内容并发送报价。客户选定后即可看到联系方式。', 'jb.loading': '正在加载。', 'jb.saved': '已保存。', 'jb.copy': '复制链接', 'jb.copied': '已复制，请妥善保存。', 'jb.open': '查看我的需求', 'jb.keep': '可通过以下链接查看报价并选择商家。持有链接的人都能查看，请勿转发。', 'jb.custMsg': '可在以下链接比较报价、提问或选择商家。请勿转发。', 'jb.proMsg': '请在以下链接查看内容并发送报价。此链接仅供贵店使用，请勿转发。', 'jb.t1': '已提交', 'jb.t2': '报价', 'jb.t3': '选择商家', 'jb.t4': '上门', 'jb.t5': '完成', 'jb.p.onway': '已出发', 'jb.p.finished': '已完工', 'jb.offers': '收到的报价', 'jb.offersHint': '按金额从低到高排列。便宜不一定更好，请同时参考评价和包含的内容。', 'jb.noOffers': '目前还没有报价。收到后运营者会联系您。', 'jb.notReady': '运营者会先联系您，确认需求由您本人提交，然后再转交商家。', 'jb.gstYes': '含 GST', 'jb.gstNo': '不含 GST', 'jb.visit': '看过现场后确定金额', 'jb.when': '可行日期', 'jb.ask': '向商家提问', 'jb.askBtn': '发送问题', 'jb.waitA': '正在等待答复。', 'jb.pick': '选择这家', 'jb.sure': '选定后，您的姓名和联系方式只会提供给这家商家。', 'jb.sureBtn': '已了解，就选这家', 'jb.mine': '已选商家', 'jb.gone': '目前未公开的商家', 'jb.proCancelled': '商家已取消。', 'jb.pickAgain': '您可以选择其他商家。', 'jb.codeT': '上门核对码', 'jb.review': '已完工，去评价', 'jb.date': '如需改期，请填写希望的日期', 'jb.dateBtn': '申请改期', 'jb.dateOk': '商家已同意改期：', 'jb.dateWait': '正在等待商家答复：', 'jb.dateAsk': '客户申请改期：', 'jb.dateYes': '这个日期可以', 'jb.cancelT': '取消', 'jb.cancelHint': 'findinlingo 不收取取消费用。如果您已选定商家，请另行确认与商家的约定。', 'jb.cancelWhy': '原因', 'jb.cancelBtn': '提交取消', 'jb.safe': '款项由您直接支付给商家。请勿提前支付大额款项，并保留报价和收据。', 'jb.over': '该需求已结束。', 'jb.taken': '客户选择了其他商家。感谢您的报价。', 'jb.chosen': '客户选择了您', 'jb.onway': '出发', 'jb.finished': '已完工', 'jb.finishedHint': '已请客户留下评价。', 'jb.proCancelHint': '选定后取消的，运营者会了解原因；无正当理由将记为失约。', 'jb.qaT': '客户提问', 'jb.ans': '答复', 'jb.ansBtn': '发送答复', 'jb.offerT': '发送报价', 'jb.offerEdit': '修改报价', 'jb.amount': '总金额 (A$)', 'jb.note': '包含和不包含的内容', 'jb.gst': '金额已含 GST', 'jb.offerBtn': '发送报价', 'jb.decline': '这次无法承接', 'jb.declined': '您已回复这次无法承接。如改变主意，仍可发送报价。', 'jb.proRule': '请填写客户需支付的总金额。客户选定之前，不能填写电话号码或链接。', 'jb.e.no_contact': '不能填写电话号码、电子邮箱或链接。客户选定商家后才会提供联系方式。', 'jb.e.already_chosen': '已选定商家。', 'jb.e.not_available': '该商家的核实已过期，暂时无法选择。运营者会重新核实。', 'jb.e.job_closed': '该需求已结束，无法更改。', 'jb.e.link_closed': '链接不正确或已过期。请向运营者索取新链接。', 'jb.e.missing_fields': '内容不完整，请再检查一次。',
     'tier.fresh': '新商家', 'tier.good': '优秀商家', 'tier.top': '顶级商家', 'tier.care': '需要改进', 'tier.title': '等级与权益', 'tier.freshHow': '完成核实后的起始等级。每次推荐三家时，也会为新商家留一个名额', 'tier.goodHow': '近 12 个月有 5 条星级评价，平均 4.6 分以上，失约率不超过 3%。显示徽章，同等条件下优先推荐', 'tier.topHow': '15 条星级评价，平均 4.8 分以上，失约率不超过 3%。显示金色徽章，最先推荐', 'tier.careHow': '有 3 条以上星级评价且平均低于 4.0 分，或两次失约。排在最后推荐，若无改善将停止公开', 'tier.fair': '等级只由客户评价决定，不能花钱购买。地区和核实情况优先，其次才是等级。', 'tier.whatT': '商家等级如何确定？', 'tier.what': '根据通过本平台联系的客户在近 12 个月内的评价确定。优秀商家需要 5 条星级评价且平均 4.6 分以上，顶级商家需要 15 条且 4.8 分以上，失约率均不超过 3%。等级高的商家在同等条件下优先显示。等级不能购买，也不代表质量保证。', 'ex.onlyGood': '仅看优秀商家', 'proof.missed': '失约 {n} 次', 'proof.all': '查看全部 {n} 条评价', 'rv.title': '您的体验如何？', 'rv.sub': '星级会立即计入商家等级。满意或不满意，都请如实告诉我们。', 'rv.outcome': '工作完成了吗？', 'rv.done': '是的，已完成', 'rv.noshow': '商家没有来或取消了', 'rv.stars': '请选择星级', 'rv.text': '一句话评价（选填）', 'rv.hint': '请不要填写姓名、地址或联系方式。文字经运营者确认不含个人信息后公开。', 'rv.send': '提交评价', 'rv.need': '请选择完成情况和星级。', 'rv.closed': '您已提交过评价，或链接已过期。', 'rv.thanksT': '谢谢', 'rv.thanks': '您的评价会帮助下一位客户选择商家。', 'ask.head': '您对这家商家满意吗？', 'ask.tail': '链接 14 天内有效，只能使用一次。好评和差评都会同样计入。',
     'why.id': '负责人身份已核实', 'ver.id': '负责人身份', 'ver.idHow': '视频通话核对本人与证件，不保留副本', 'visit.head': '以下商家将与您联系', 'visit.code': '上门核对码', 'visit.how': '商家到达或来电时，请询问此号码。若对方不知道，请不要开门，并告诉我们。', 'visit.pro': '到达或致电时，请向客户说出此号码。', 'visit.tail': '支付订金前，请取得书面的价格和工作范围。',
     'ver.ins': '保险', 'ver.lang': '服务语言', 'ver.langHow': '由运营人员通话确认', 'why.lang': '已通话确认语言', 'why.until': '有效至 {d}',
@@ -1256,6 +1281,7 @@ const I18N = {
     'err.n.pains': 'Hãy chọn ít nhất một mục.',
     'err.closed': 'Lĩnh vực này hiện không nhận yêu cầu. Hãy tải lại trang và kiểm tra lại.',
     'h.link': 'Khi có vấn đề', 'h.title': 'Khi có vấn đề với doanh nghiệp', 'h.sub': 'Hãy làm theo thứ tự này. Áp dụng cho người tiêu dùng thông thường tại Sydney (NSW).', 'h.danger': 'Nếu có người bị thương hoặc nguy cơ về gas, điện, cháy, hãy gọi 000 trước. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng ngay.', 'h.s1t': 'Báo cho doanh nghiệp bằng văn bản', 'h.s1': 'Nhắn tin hoặc gửi email nêu rõ vấn đề, cách bạn muốn được giải quyết và thời hạn. Hãy giữ báo giá, hóa đơn, ảnh và mọi tin nhắn.', 'h.s2t': 'Báo cho chúng tôi', 'h.s2': 'Bấm Báo vấn đề dưới phần giới thiệu. Nếu bạn đồng ý, chúng tôi sẽ hỏi doanh nghiệp và chuyển nguyên văn câu trả lời cho bạn. Chúng tôi cũng xem lại danh tính và giấy phép của họ.', 'h.s3t': 'Khiếu nại với NSW Fair Trading', 'h.s3': 'Nếu không giải quyết được, bạn có thể khiếu nại trực tuyến hoặc gọi 13 32 20. Cơ quan này có thể liên hệ bên kia để giúp giải quyết. Cần phiên dịch, hãy gọi 13 14 50.', 'h.s4t': 'Nộp đơn lên NCAT', 'h.s4': 'Nếu cần một quyết định, hãy nộp đơn lên tòa hành chính và dân sự NSW. Yêu cầu của người tiêu dùng tối đa 100.000 đô la và thường phải nộp trong 3 năm từ khi có vấn đề. Phí nộp đơn cho yêu cầu đến 10.000 đô la là 64 đô la (từ tháng 7 năm 2026). Công trình nhà ở có mức và thời hạn khác.', 'h.roleT': 'findinlingo làm gì và không làm gì', 'h.role1': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Chúng tôi giới thiệu và cho xem kết quả xác minh, không trực tiếp làm việc và không bảo đảm kết quả.', 'h.role2': 'Khi có vấn đề, chúng tôi chuyển lời của hai bên và chỉ dẫn cơ quan chính thức. Chúng tôi không phán xét ai đúng, không tư vấn pháp luật và không bồi thường.', 'h.role3': 'Thông tin này không làm giảm quyền của bạn theo Luật Người tiêu dùng Úc và không xóa bỏ trách nhiệm của chúng tôi theo pháp luật.', 'h.note': 'Đây là thông tin chung, không phải tư vấn pháp luật. Thuế, pháp lý, di trú và khoản vay có nơi khiếu nại khác. Cập nhật: 26 tháng 12 năm 2026.', 'h.short': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. findinlingo giới thiệu và xác minh, không bảo đảm kết quả công việc. Quyền theo luật của bạn vẫn giữ nguyên.', 'h.pro': 'Hợp đồng công việc là giữa bạn và khách hàng, và doanh nghiệp chịu trách nhiệm theo Luật Người tiêu dùng Úc. Khi có vấn đề được báo, chúng tôi sẽ hỏi bạn và chuyển câu trả lời cho khách.', 'r.quality': 'Kết quả công việc có vấn đề', 'r.review': 'Đánh giá không đúng sự thật', 'r.rawHint': 'Hãy ghi thời gian và diễn biến. Đừng ghi số hộ chiếu hay số thẻ.', 'r.relay': 'Hãy chuyển nội dung này cho doanh nghiệp và lấy câu trả lời (không nêu tên và liên hệ của tôi)', 'r.needContact': 'Hãy ghi thông tin liên hệ để chúng tôi chuyển câu trả lời.', 'd.proHead': 'Có khách hàng phản ánh sự việc sau, chúng tôi xin hỏi để rõ sự thật.', 'd.proAsk': 'Xin trả lời trước ngày {date}: việc đã diễn ra thế nào và bạn định xử lý ra sao. Câu trả lời sẽ được chuyển nguyên văn cho khách.', 'd.neutral': 'findinlingo chỉ chuyển lời của hai bên, không phán xét ai đúng.', 'd.cusHead': 'Thông tin về vấn đề bạn đã báo.', 'd.cusAns': 'Câu trả lời của doanh nghiệp:', 'd.cusNone': 'Chúng tôi đã hỏi nhưng chưa nhận được câu trả lời.', 'd.cusNext': 'Nếu chưa giải quyết được, bạn có thể khiếu nại với NSW Fair Trading (13 32 20, phiên dịch 13 14 50) hoặc nộp đơn lên NCAT. Có thời hạn nộp đơn nên đừng để lâu.',
+    'jb.title': 'Yêu cầu của tôi', 'jb.sub': 'So sánh báo giá, đặt câu hỏi và tự chọn doanh nghiệp.', 'jb.titlePro': 'Yêu cầu mới', 'jb.subPro': 'Hãy xem nội dung và gửi báo giá. Khi khách chọn, bạn sẽ thấy thông tin liên hệ.', 'jb.loading': 'Đang tải.', 'jb.saved': 'Đã lưu.', 'jb.copy': 'Sao chép liên kết', 'jb.copied': 'Đã sao chép. Hãy giữ cẩn thận.', 'jb.open': 'Xem yêu cầu của tôi', 'jb.keep': 'Bạn có thể xem báo giá và chọn doanh nghiệp bằng liên kết dưới đây. Ai có liên kết đều xem được, nên đừng gửi cho người khác.', 'jb.custMsg': 'Bạn có thể so sánh báo giá, đặt câu hỏi hoặc chọn doanh nghiệp tại liên kết dưới đây. Đừng gửi cho người khác.', 'jb.proMsg': 'Hãy xem nội dung và gửi báo giá tại liên kết dưới đây. Liên kết này chỉ dành cho bạn, đừng gửi cho người khác.', 'jb.t1': 'Đã gửi', 'jb.t2': 'Báo giá', 'jb.t3': 'Chọn nơi làm', 'jb.t4': 'Đến nhà', 'jb.t5': 'Hoàn thành', 'jb.p.onway': 'Đang đến', 'jb.p.finished': 'Đã làm xong', 'jb.offers': 'Báo giá đã nhận', 'jb.offersHint': 'Xếp theo giá từ thấp đến cao. Rẻ nhất chưa chắc tốt nhất, hãy xem cả đánh giá và phần đã bao gồm.', 'jb.noOffers': 'Chưa có báo giá. Khi có, người vận hành sẽ liên hệ với bạn.', 'jb.notReady': 'Người vận hành sẽ liên hệ trước để xác nhận đúng là yêu cầu của bạn, rồi mới chuyển cho doanh nghiệp.', 'jb.gstYes': 'Đã gồm GST', 'jb.gstNo': 'Chưa gồm GST', 'jb.visit': 'Chốt giá sau khi xem tận nơi', 'jb.when': 'Ngày có thể làm', 'jb.ask': 'Hỏi doanh nghiệp', 'jb.askBtn': 'Gửi câu hỏi', 'jb.waitA': 'Đang chờ trả lời.', 'jb.pick': 'Chọn nơi này', 'jb.sure': 'Khi bạn chọn, tên và liên hệ của bạn chỉ được chuyển cho doanh nghiệp này.', 'jb.sureBtn': 'Tôi hiểu, chọn nơi này', 'jb.mine': 'Nơi đã chọn', 'jb.gone': 'Doanh nghiệp hiện không hiển thị', 'jb.proCancelled': 'Doanh nghiệp đã hủy.', 'jb.pickAgain': 'Bạn có thể chọn nơi khác.', 'jb.codeT': 'Mã xác nhận khi đến', 'jb.review': 'Đã xong, viết đánh giá', 'jb.date': 'Nếu muốn đổi ngày, hãy ghi ngày bạn muốn', 'jb.dateBtn': 'Xin đổi ngày', 'jb.dateOk': 'Doanh nghiệp đã đồng ý đổi ngày:', 'jb.dateWait': 'Đang chờ doanh nghiệp trả lời:', 'jb.dateAsk': 'Khách xin đổi ngày:', 'jb.dateYes': 'Tôi làm được ngày này', 'jb.cancelT': 'Hủy', 'jb.cancelHint': 'findinlingo không thu phí hủy. Nếu bạn đã chọn doanh nghiệp, hãy kiểm tra riêng thỏa thuận với họ.', 'jb.cancelWhy': 'Lý do', 'jb.cancelBtn': 'Gửi yêu cầu hủy', 'jb.safe': 'Bạn trả tiền trực tiếp cho doanh nghiệp. Đừng trả trước số tiền lớn và hãy giữ báo giá, hóa đơn.', 'jb.over': 'Yêu cầu này đã kết thúc.', 'jb.taken': 'Khách đã chọn nơi khác. Cảm ơn bạn đã gửi báo giá.', 'jb.chosen': 'Khách đã chọn bạn', 'jb.onway': 'Tôi đang đến', 'jb.finished': 'Đã làm xong', 'jb.finishedHint': 'Đã nhờ khách viết đánh giá.', 'jb.proCancelHint': 'Nếu hủy sau khi được chọn, người vận hành sẽ hỏi lý do. Không có lý do chính đáng sẽ bị ghi là lỡ hẹn.', 'jb.qaT': 'Câu hỏi của khách', 'jb.ans': 'Trả lời', 'jb.ansBtn': 'Gửi trả lời', 'jb.offerT': 'Gửi báo giá', 'jb.offerEdit': 'Sửa báo giá', 'jb.amount': 'Tổng số tiền (A$)', 'jb.note': 'Đã gồm và chưa gồm những gì', 'jb.gst': 'Giá đã gồm GST', 'jb.offerBtn': 'Gửi báo giá', 'jb.decline': 'Lần này tôi không nhận được', 'jb.declined': 'Bạn đã trả lời là không nhận được. Nếu đổi ý, bạn vẫn có thể gửi báo giá.', 'jb.proRule': 'Hãy ghi tổng số tiền khách phải trả. Trước khi khách chọn, không được ghi số điện thoại hay liên kết.', 'jb.e.no_contact': 'Không được ghi số điện thoại, email hay liên kết. Thông tin liên hệ được chuyển sau khi khách chọn doanh nghiệp.', 'jb.e.already_chosen': 'Đã chọn doanh nghiệp rồi.', 'jb.e.not_available': 'Xác minh của doanh nghiệp này đã hết hạn nên chưa thể chọn. Người vận hành sẽ kiểm tra lại.', 'jb.e.job_closed': 'Yêu cầu đã kết thúc nên không thể thay đổi.', 'jb.e.link_closed': 'Liên kết không đúng hoặc đã hết hạn. Hãy xin người vận hành liên kết mới.', 'jb.e.missing_fields': 'Còn thiếu thông tin. Vui lòng kiểm tra lại.',
     'tier.fresh': 'Mới tham gia', 'tier.good': 'Xuất sắc', 'tier.top': 'Hàng đầu', 'tier.care': 'Cần cải thiện', 'tier.title': 'Cấp bậc và quyền lợi', 'tier.freshHow': 'Cấp khởi đầu sau khi được xác minh. Mỗi lần giới thiệu ba nơi, chúng tôi dành một chỗ cho nơi mới', 'tier.goodHow': 'Trong 12 tháng có 5 đánh giá sao, trung bình từ 4.6, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu và được giới thiệu trước khi điều kiện ngang nhau', 'tier.topHow': '15 đánh giá sao, trung bình từ 4.8, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu vàng và được giới thiệu đầu tiên', 'tier.careHow': 'Từ 3 đánh giá sao với trung bình dưới 4.0, hoặc lỡ hẹn hai lần. Được giới thiệu sau cùng và ngừng hiển thị nếu không cải thiện', 'tier.fair': 'Cấp bậc chỉ dựa trên đánh giá của khách và không thể mua bằng tiền. Khu vực và tình trạng xác minh được xét trước, sau đó mới đến cấp bậc.', 'tier.whatT': 'Cấp bậc được xác định thế nào?', 'tier.what': 'Dựa trên đánh giá trong 12 tháng gần đây của khách được kết nối tại đây. Xuất sắc cần 5 đánh giá sao và trung bình từ 4.6. Hàng đầu cần 15 đánh giá và từ 4.8. Cả hai phải có tỷ lệ lỡ hẹn không quá 3%. Cấp cao hơn được hiển thị trước khi điều kiện ngang nhau. Cấp bậc không thể mua và không phải là bảo đảm chất lượng.', 'ex.onlyGood': 'Chỉ nơi xuất sắc', 'proof.missed': 'Lỡ hẹn {n} lần', 'proof.all': 'Xem tất cả {n} đánh giá', 'rv.title': 'Bạn thấy thế nào?', 'rv.sub': 'Số sao được tính ngay vào cấp bậc của doanh nghiệp. Hài lòng hay chưa, xin hãy nói thật.', 'rv.outcome': 'Công việc đã được thực hiện chưa?', 'rv.done': 'Rồi, đã xong', 'rv.noshow': 'Họ không đến hoặc đã hủy', 'rv.stars': 'Hãy chọn số sao', 'rv.text': 'Nhận xét ngắn (không bắt buộc)', 'rv.hint': 'Đừng ghi tên, địa chỉ hay thông tin liên hệ. Nhận xét được hiển thị sau khi người vận hành kiểm tra không có thông tin cá nhân.', 'rv.send': 'Gửi đánh giá', 'rv.need': 'Hãy chọn tình trạng công việc và số sao.', 'rv.closed': 'Bạn đã gửi đánh giá hoặc liên kết đã hết hạn.', 'rv.thanksT': 'Cảm ơn bạn', 'rv.thanks': 'Đánh giá của bạn giúp người sau chọn nơi phù hợp.', 'ask.head': 'Bạn thấy doanh nghiệp vừa rồi thế nào?', 'ask.tail': 'Liên kết dùng được một lần trong 14 ngày. Đánh giá tốt hay xấu đều được tính như nhau.',
     'why.id': 'Đã xác minh danh tính người phụ trách', 'ver.id': 'Danh tính người phụ trách', 'ver.idHow': 'Đối chiếu khuôn mặt và giấy tờ qua gọi video, không lưu bản sao', 'visit.head': 'Doanh nghiệp này sẽ liên hệ với bạn', 'visit.code': 'Mã xác nhận khi đến', 'visit.how': 'Khi họ đến hoặc gọi điện, hãy hỏi mã này. Nếu họ không biết, đừng mở cửa và hãy báo cho chúng tôi.', 'visit.pro': 'Khi đến hoặc gọi điện, hãy đọc mã này cho khách.', 'visit.tail': 'Trước khi trả tiền cọc, hãy nhận giá và phạm vi công việc bằng văn bản.',
     'ver.ins': 'Bảo hiểm', 'ver.lang': 'Ngôn ngữ tư vấn', 'ver.langHow': 'Nhân viên gọi điện xác nhận trực tiếp', 'why.lang': 'Đã gọi xác nhận ngôn ngữ', 'why.until': 'đến {d}',
@@ -1778,7 +1804,7 @@ function renderGuide() {
   renderProgress();
 }
 function renderFaq() {
-  renderHelp();
+  renderHelp(); renderJob();
   $('faq-list').replaceChildren(...FAQ.map(x => h('details', { class: 'fold' }, h('summary', { text: inLang(x.q, S.lang) }), h('p', { text: inLang(x.a, S.lang) }))));
 }
 
@@ -1915,7 +1941,7 @@ async function sendNeed(ev) {
 function renderRequestCard() {
   const need = S.mode !== 'request';
   renderMode(); $('req-steps').hidden = need;
-  $('req-form').hidden = need || S.sent; $('req-done').hidden = need || !S.sent;
+  $('req-form').hidden = need || S.sent; $('req-done').hidden = need || !S.sent; drawMyJob();
   $('step-2').hidden = !S.matched; $('step-3').hidden = !S.matched;
   $('req-hint').textContent = t(S.aiOk === false ? 'form.hintNoAi' : 'form.hint');
   const find = $('btn-find');
@@ -1997,6 +2023,13 @@ async function find() {
   $('step-2').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
 
+const jobUrl = (id, key) => location.origin + location.pathname + '#job/' + id + '/' + key;
+function drawMyJob() {
+  const m = S.myJob; if (!S.sent || !m || !m.id || !m.key) { $('my-job').replaceChildren(); return; }
+  const url = jobUrl(m.id, m.key), b = h('button', { type: 'button', class: 'btn small ghost', text: t('jb.copy') }), st = h('p', { class: 'status', role: 'status' });
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); st.textContent = t('jb.copied'); } catch (e) { st.textContent = url; } });
+  $('my-job').replaceChildren(h('p', { text: t('jb.keep') }), h('div', { class: 'actions' }, h('a', { class: 'btn small', href: url, text: t('jb.open') }), b), st);
+}
 async function sendRequest() {
   const form = $('req-form'); clearErrors(form);
   const raw = $('req-text').value.trim(), cat = $('req-cat').value;
@@ -2019,7 +2052,7 @@ async function sendRequest() {
       matches: (S.picked || []).slice(0, 3), name: name.slice(0, 80), contact: contact.slice(0, 120),
       status: 'new', createdAt: Date.now(),
     };
-    if (HOSTED) await db.submit('submit_request', record); else await db.collection('requests').doc().set(record);
+    if (HOSTED) S.myJob = await db.submit('submit_request_link', record); else await db.collection('requests').doc().set(record);
     form.reset();
     Object.assign(S, { analysis: null, analysedText: '', aiFilled: {}, extraDraft: '', matched: false, picked: null, pinned: null, inContact: false, sent: true });
     $('req-summary').replaceChildren(); openDetails(false); setStatus('send-status', '');
@@ -2071,6 +2104,104 @@ async function sendJoin(ev) {
   } catch (e) { setStatus('join-status', sendError(e), 'err'); }
   finally { btn.disabled = false; }
 }
+/* ---------- one private link each: the customer compares, asks and chooses; the business offers and reports progress ---------- */
+const JOB_ERR = ['no_contact', 'already_chosen', 'not_available', 'job_closed', 'link_closed', 'missing_fields'];
+async function jobCall(extra) { const L = jobLink(); return db.submit('job_link', Object.assign({ id: L.id, key: L.key }, extra)); }
+async function openJob() {
+  const L = jobLink(); if (!L || !db) return;
+  if (!S.job || S.job.id !== L.id || S.job.key !== L.key) S.job = { id: L.id, key: L.key, data: null, err: '', draft: {} };
+  const j = S.job;
+  try { const d = await jobCall({ act: 'view' }); if (S.job !== j) return; if (!j.data && UI_LANGS.includes(d.lang) && d.lang !== S.lang) { S.lang = d.lang; j.data = d; applyLang(); } j.data = d; j.err = ''; }
+  catch (e) { j.err = e && JOB_ERR.includes(e.code) ? t('jb.e.' + e.code) : sendError(e); }
+  renderJob();
+}
+async function jobAct(btn, extra, done) {
+  btn.disabled = true; setStatus('job-status', '');
+  try { const d = await jobCall(extra); if (done && done(d)) return; S.job.data = d; S.job.draft = {}; renderJob(); setStatus('job-status', t('jb.saved'), 'ok'); }
+  catch (e) { btn.disabled = false; setStatus('job-status', e && JOB_ERR.includes(e.code) ? t('jb.e.' + e.code) : sendError(e), 'err'); }
+}
+const jobField = (key, label, o = {}) => {
+  const id = 'jb-' + key, el = h(o.area ? 'textarea' : 'input', { id, type: o.area ? null : 'text', class: o.area ? 'short' : null, maxlength: String(o.max || 400), inputmode: o.mode || null, placeholder: o.ph || null });
+  el.value = S.job.draft[key] || o.value || '';
+  el.addEventListener('input', () => { S.job.draft[key] = el.value; });
+  return h('div', { class: 'field' }, h('label', { for: id, text: label }), el);
+};
+const jobVal = key => (($('jb-' + key) || {}).value || '').trim();
+const money = n => 'A$' + Number(n).toLocaleString('en-AU');
+const offerOf = (r, id) => { const o = r.offers && typeof r.offers === 'object' ? r.offers[id] : null; return o && typeof o === 'object' ? o : null; };
+const offerLine = (o, L) => (o && o.amount ? { price: money(o.amount) + ' (' + tIn(L, o.gst ? 'jb.gstYes' : 'jb.gstNo') + ')' + (o.visit ? ', ' + tIn(L, 'jb.visit') : ''), when: str(o.when, 80), note: str(o.note, 400) } : null);
+function jobTrack(d) {
+  const n = d.status === 'done' || d.reviewed ? 5 : d.progress ? 4 : d.hired ? 3 : Object.values(d.offers || {}).some(o => o && o.amount) ? 2 : 1;
+  return h('ol', { class: 'track' }, [1, 2, 3, 4, 5].map(i => h('li', { 'data-state': i < n || n === 5 ? 'done' : i === n ? 'now' : null, 'aria-current': i === n ? 'step' : null }, t(i === 4 && d.progress ? 'jb.p.' + d.progress : 'jb.t' + i))));
+}
+function jobSummary(d) {
+  return h('div', { class: 'card job-sum' }, h('h2', { text: catLabel(d.cat) }), h('p', { text: str(d.text, 3000) }), str(d.extra, 1000) ? h('p', { text: str(d.extra, 1000) }) : null,
+    h('div', { class: 'kv' }, kv(t('f.area'), areaLabel(d.area) || t('area.any')), kv(t('f.when'), str(d.when, 80)), kv(t('f.budget'), str(d.budget, 80))));
+}
+const jobQa = qa => qa.map(x => h('p', { class: 'qa' }, h('b', { text: 'Q. ' }), str(x.q, 400), h('br'), h('b', { text: 'A. ' }), str(x.a, 400) || t('jb.waitA')));
+function jobCustomer(d) {
+  const offers = Object.entries(d.offers || {}).filter(([, o]) => o && o.amount).sort((a, b) => a[1].amount - b[1].amount), gone = arr(d.cancels), over = d.status === 'closed';
+  const say = (label, extra, ghost, done) => { const b = h('button', { type: 'button', class: 'btn small' + (ghost ? ' ghost' : ''), text: label }); b.addEventListener('click', () => jobAct(b, extra(), done)); return b; };
+  const card = ([id, o]) => {
+    const e = S.experts.find(x => x.id === id), mine = d.hired === id, qs = (d.qa || []).filter(x => x.e === id);
+    const box = h('div', { class: 'offer' },
+      h('p', { class: 'price' }, h('b', { text: money(o.amount) }), ' ', h('span', { text: t(o.gst ? 'jb.gstYes' : 'jb.gstNo') }), o.visit ? h('span', { class: 'tag tag-warn', text: t('jb.visit') }) : null),
+      h('p', { text: t('jb.when') + ': ' + str(o.when, 80) }), str(o.note, 400) ? h('p', { text: str(o.note, 400) }) : null, jobQa(qs),
+      gone.includes(id) ? h('p', { class: 'missed', text: t('jb.proCancelled') }) : !d.hired && !over ? h('div', { class: 'case' },
+        qs.length < 5 ? h('div', null, jobField('ask' + id, t('jb.ask')), h('div', { class: 'actions' }, say(t('jb.askBtn'), () => ({ act: 'ask', e: id, text: jobVal('ask' + id) }), true))) : null,
+        h('div', { class: 'actions' }, S.job.sure === id
+          ? [h('p', { class: 'hint', text: t('jb.sure') }), say(t('jb.sureBtn'), () => ({ act: 'pick', e: id }))]
+          : (() => { const b = h('button', { type: 'button', class: 'btn small', text: t('jb.pick') }); b.disabled = !d.ready || !e || !isPublic(e); b.addEventListener('click', () => { S.job.sure = id; renderJob(); }); return b; })())) : null,
+      mine ? h('p', { class: 'tag tag-ok', text: t('jb.mine') }) : null);
+    return e ? expertNode(e, { report: box }) : h('div', { class: 'item' }, h('h3', { text: str((d.names || {})[id], 80) || t('jb.gone') }), box);
+  };
+  const ch = d.change && typeof d.change === 'object' ? d.change : null;
+  return [
+    jobTrack(d), over ? h('p', { class: 'notice', text: t('jb.over') }) : null,
+    d.hired ? h('div', { class: 'card case' }, h('h2', { text: t('jb.codeT') }), h('p', { class: 'code', text: str(d.code, 4) }), h('p', { text: t('visit.how') }),
+      ch && ch.type === 'date' ? h('p', { class: 'hint', text: t(ch.ok ? 'jb.dateOk' : 'jb.dateWait') + ' ' + str(ch.text, 400) }) : null,
+      d.reviewed || over ? null : h('div', { class: 'case' }, h('div', { class: 'actions' }, say(t('jb.review'), () => ({ act: 'review' }), false, x => { location.hash = '#review/' + S.job.id + '/' + x.reviewKey; return true; })),
+        jobField('date', t('jb.date')), h('div', { class: 'actions' }, say(t('jb.dateBtn'), () => ({ act: 'date', text: jobVal('date') }), true)))) : null,
+    ch && ch.by === 'pro' && !d.hired ? h('p', { class: 'notice', text: t('jb.proCancelled') + ' ' + str(ch.text, 400) + ' ' + t('jb.pickAgain') }) : null,
+    h('h2', { class: 'job-h', text: t('jb.offers') }),
+    offers.length ? h('p', { class: 'hint', text: t('jb.offersHint') }) : h('p', { class: 'emptybox gap', text: t(d.ready ? 'jb.noOffers' : 'jb.notReady') }),
+    h('div', { class: 'listing' }, offers.map(card)), jobSummary(d),
+    over || d.reviewed || d.status === 'done' ? null : h('details', { class: 'fold' }, h('summary', { text: t('jb.cancelT') }), h('p', { text: t('jb.cancelHint') }), jobField('cancel', t('jb.cancelWhy')), h('div', { class: 'actions' }, say(t('jb.cancelBtn'), () => ({ act: 'cancel', text: jobVal('cancel') }), true))),
+    h('p', { class: 'hint' }, t('jb.safe') + ' ', h('a', { href: '#help', text: t('h.link') })),
+  ];
+}
+function jobPro(d) {
+  const o = d.offer && typeof d.offer === 'object' ? d.offer : null, over = d.status === 'closed' || d.status === 'done';
+  const say = (label, extra, ghost) => { const b = h('button', { type: 'button', class: 'btn small' + (ghost ? ' ghost' : ''), text: label }); b.addEventListener('click', () => jobAct(b, extra(), null)); return b; };
+  const box = (key, on) => h('label', { class: 'check' }, (() => { const c = h('input', { type: 'checkbox', id: 'jb-' + key }); c.checked = S.job.draft[key] === undefined ? !!on : S.job.draft[key]; c.addEventListener('change', () => { S.job.draft[key] = c.checked; }); return c; })(), h('span', { text: t('jb.' + key) }));
+  const ch = d.change && typeof d.change === 'object' ? d.change : null, open = (d.qa || []).find(x => !x.a);
+  return [
+    over ? h('p', { class: 'notice', text: t('jb.over') }) : d.taken ? h('p', { class: 'notice', text: t('jb.taken') }) : null,
+    d.chosen ? h('div', { class: 'card case' }, h('h2', { text: t('jb.chosen') }),
+      d.contact ? h('div', { class: 'kv' }, kv(t('hand.customer'), [str(d.name, 80), str(d.contact, 120)].filter(Boolean).join(' · ')), kv(t('visit.code'), str(d.code, 4))) : null,
+      h('p', { text: t('visit.pro') }), h('p', { class: 'hint', text: t('h.pro') }),
+      ch && ch.type === 'date' ? h('p', { class: 'notice', text: t('jb.dateAsk') + ' ' + str(ch.text, 400) }) : null,
+      over ? null : h('div', { class: 'actions' }, ch && ch.type === 'date' && !ch.ok ? say(t('jb.dateYes'), () => ({ act: 'dateok' })) : null,
+        d.progress ? null : say(t('jb.onway'), () => ({ act: 'onway' })), d.progress === 'finished' ? h('p', { class: 'hint', text: t('jb.finishedHint') }) : say(t('jb.finished'), () => ({ act: 'finished' }), true)),
+      over || d.progress === 'finished' ? null : h('details', { class: 'fold' }, h('summary', { text: t('jb.cancelT') }), h('p', { text: t('jb.proCancelHint') }), jobField('procancel', t('jb.cancelWhy')), h('div', { class: 'actions' }, say(t('jb.cancelBtn'), () => ({ act: 'procancel', text: jobVal('procancel') }), true)))) : null,
+    jobSummary(d), (d.qa || []).length ? h('div', { class: 'case' }, h('h2', { class: 'job-h', text: t('jb.qaT') }), jobQa(d.qa), open && !over ? h('div', null, jobField('ans', t('jb.ans')), h('div', { class: 'actions' }, say(t('jb.ansBtn'), () => ({ act: 'answer', text: jobVal('ans') })))) : null) : null,
+    d.chosen || d.taken || over ? null : h('div', { class: 'card case' }, h('h2', { text: t(o && o.amount ? 'jb.offerEdit' : 'jb.offerT') }),
+      o && o.declined ? h('p', { class: 'hint', text: t('jb.declined') }) : null,
+      h('div', { class: 'grid2' }, jobField('amount', t('jb.amount'), { mode: 'numeric', max: 9, value: o && o.amount ? String(o.amount) : '' }), jobField('owhen', t('jb.when'), { max: 80, value: o ? str(o.when, 80) : '' })),
+      jobField('note', t('jb.note'), { area: true, value: o ? str(o.note, 400) : '' }), box('gst', o && o.gst), box('visit', o && o.visit),
+      h('div', { class: 'actions' }, say(t('jb.offerBtn'), () => ({ act: 'offer', amount: jobVal('amount').replace(/[^\d]/g, ''), when: jobVal('owhen'), text: jobVal('note'), gst: $('jb-gst').checked, visit: $('jb-visit').checked })), o && o.declined ? null : say(t('jb.decline'), () => ({ act: 'decline' }), true)),
+      h('p', { class: 'hint', text: t('jb.proRule') })),
+  ];
+}
+function renderJob() {
+  const j = S.job; if (!j || !jobLink()) return;
+  const d = j.data, pro = d && d.role === 'pro';
+  $('job-title').textContent = t(pro ? 'jb.titlePro' : 'jb.title'); $('job-sub').textContent = d ? t(pro ? 'jb.subPro' : 'jb.sub') : '';
+  $('job-body').replaceChildren(...(j.err ? [h('p', { class: 'notice', text: j.err })] : !d ? [h('p', { class: 'hint', text: t('jb.loading') })] : (pro ? jobPro(d) : jobCustomer(d))).filter(Boolean));
+}
+/* a background refresh never wipes something half-typed */
+const refreshJob = () => { if (jobLink() && document.visibilityState === 'visible' && S.job && !Object.values(S.job.draft).some(Boolean)) openJob(); };
+
 function drawStars() {
   $('rv-stars').replaceChildren(...[1, 2, 3, 4, 5].map(n => h('label', null, h('input', { type: 'radio', name: 'rv-rating', value: String(n), 'aria-label': n + ' / 5' }), h('span', { 'aria-hidden': 'true', text: '★' }))));
 }
@@ -2110,7 +2241,7 @@ function quotesMessage(r, matched, quotes) {
     const checked = [c.abn ? 'ABN' : '', c.licence ? tIn(L, 'f.licence') : '', c.insurance ? tIn(L, 'f.insurance') : ''].filter(Boolean).join(', ');
     return (i + 1) + '. ' + str(e.name, 80) + '\n   ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') + (checked ? '\n   ' + tIn(L, 'qm.checked') + ': ' + checked : '');
   });
-  return ['[findinlingo] ' + tIn(L, 'qm.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), '', ...lines, '', tIn(L, 'qm.tail')].join('\n');
+  return ['[findinlingo] ' + tIn(L, 'qm.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), '', ...lines, '', tIn(L, 'qm.tail'), HOSTED && str(r.custKey, 40) ? tIn(L, 'jb.custMsg') + '\n' + jobUrl(r.id, r.custKey) : null].filter(x => x !== null).join('\n');
 }
 function handoverMessage(r, e, q) {
   const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko';
@@ -2155,6 +2286,7 @@ function visitMessage(r, e, q) {
     '', tIn(L, 'visit.code') + ': ' + str(r.code, 4), tIn(L, 'visit.how'), '', tIn(L, 'visit.tail'), '', tIn(L, 'h.short'), HOSTED ? location.origin + location.pathname + '#help' : null,
   ].filter(x => x !== null).join('\n');
 }
+const NEWS = { offer: '견적을 보냈습니다. 고객에게 알리세요', decline: '이번에는 어렵다고 답했습니다', ask: '업체에 질문했습니다. 업체에 알리세요', answer: '질문에 답했습니다. 고객에게 알리세요', pick: '업체를 골랐습니다. 업체에 알리세요', cancel: '요청을 취소했습니다', date: '날짜 변경을 요청했습니다. 업체에 알리세요', dateok: '날짜 변경에 동의했습니다. 고객에게 알리세요', onway: '출발했다고 알렸습니다', finished: '작업을 마쳤다고 알렸습니다. 후기를 부탁하세요', procancel: '일을 취소했습니다. 고객에게 바로 알리세요' };
 function requestItem(r) {
   const known = r.verify && isDay(r.verify.at) ? r.verify : null;
   const names = arr(r.matches).map(id => (S.experts.find(e => e.id === id) || {}).name).filter(Boolean);
@@ -2183,10 +2315,25 @@ function requestItem(r) {
   const readQuotes = () => {
     const q = {};
     matched.forEach(e => {
+      const o = offerLine(offerOf(r, e.id), UI_LANGS.includes(r.lang) ? r.lang : 'ko'); if (o) { q[e.id] = o; return; }
       const v = k => (($('q-' + k + '-' + r.id + '-' + e.id) || {}).value || '').trim().slice(0, 200);
       if (v('price') || v('when') || v('note')) q[e.id] = { price: v('price'), when: v('when'), note: v('note') };
     });
     return q;
+  };
+  const proMsg = e => {
+    const b = h('button', { type: 'button', class: 'btn small ghost', text: flash['pro' + r.id + e.id] ? '복사했습니다' : '이 업체용 요청 링크 복사' }); b.disabled = !known;
+    b.addEventListener('click', async () => {
+      const keys = r.proKeys && typeof r.proKeys === 'object' ? r.proKeys : {}, old = str(keys[e.id], 40), key = /^[0-9a-f]{32}$/.test(old) ? old : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+      const L = proLang(e), msg = ['[findinlingo] ' + tIn(L, 'msg.head'), tIn(L, 'f.cat') + ': ' + catLabel(r.cat, L), tIn(L, 'jb.proMsg'), jobUrl(r.id, key)].join('\n');
+      try { await navigator.clipboard.writeText(msg); flash['pro' + r.id + e.id] = true; setTimeout(() => { delete flash['pro' + r.id + e.id]; renderDesk(); }, 2000); } catch (err) { copyBox.hidden = false; copyBox.value = msg; copyBox.focus(); copyBox.select(); if (old) return; }
+      if (!old) write(() => db.doc('requests/' + r.id).update(Object.assign({ proKeys: Object.assign({}, keys, { [e.id]: key }) }, r.status === 'new' && matched.every(x => x.id === e.id || keys[x.id]) ? { status: 'sent' } : {})));
+    });
+    return b;
+  };
+  const qRow = e => {
+    const o = offerOf(r, e.id), line = offerLine(o, 'ko');
+    return h('div', { class: 'qrow' }, h('b', { text: str(e.name, 80) }), line ? h('p', { text: '업체가 직접 보낸 견적: ' + [line.price, line.when, line.note].filter(Boolean).join(' · ') }) : o && o.declined ? h('p', { class: 'hint', text: '이번에는 어렵다고 답했습니다.' }) : [qInput(e, 'price', '금액'), qInput(e, 'when', '가능한 날짜'), qInput(e, 'note', '메모')], HOSTED ? proMsg(e) : null);
   };
   const qInput = (e, k, label) => {
     const el = h('input', { type: 'text', id: 'q-' + k + '-' + r.id + '-' + e.id, 'aria-label': str(e.name, 80) + ' ' + label, placeholder: label });
@@ -2206,7 +2353,7 @@ function requestItem(r) {
   const quotes = h('div', { class: 'quotes' },
     h('h3', { text: '받은 견적' }),
     matched.length
-      ? matched.map(e => h('div', { class: 'qrow' }, h('b', { text: str(e.name, 80) }), qInput(e, 'price', '금액'), qInput(e, 'when', '가능한 날짜'), qInput(e, 'note', '메모')))
+      ? matched.map(qRow)
       : h('p', { class: 'hint', text: '전달한 전문가가 없습니다. 아래에서 직접 찾아 추가하세요.' }),
     h('div', { class: 'actions' }, adder, quoteBtn));
   /* the customer's choice, the hand-over of their contact to that one professional, and the review that closes the job */
@@ -2269,12 +2416,20 @@ function requestItem(r) {
     own && str(was.text) && shown && !shown.text ? h('div', { class: 'actions' }, release, h('span', { class: 'hint', text: '별점은 이미 반영되었습니다. 글은 이름, 연락처, 욕설이 없는지만 보고 공개하세요.' })) : null,
     was ? h('p', { class: 'hint', text: '점수가 낮다는 이유로 후기를 지우거나 숨기지 마세요. 가짜이거나 개인정보가 있을 때만 지웁니다.' }) : null);
   const korean = str(r.summaryOp || r.summary, 500);
+  const news = r.news && typeof r.news === 'object' && NEWS[r.news.act] ? r.news : null, who = news && news.by !== 'customer' ? (S.experts.find(e => e.id === news.by) || {}).name : '고객';
+  const drops = arr(r.cancels).map((id, i) => ({ id, key: r.id + '-c' + i, name: (S.experts.find(e => e.id === id) || {}).name })).map(x => {
+    const kept = S.reviews.some(v => v.id === x.key), b = h('button', { type: 'button', class: 'btn small ghost', text: kept ? '약속 어김에서 빼기' : '약속 어김으로 기록' });
+    b.addEventListener('click', () => write(() => (kept ? db.doc('reviews/' + x.key).delete() : db.doc('reviews/' + x.key).set({ expertId: x.id, rating: 0, text: '', noshow: true, by: 'operator', cat: str(r.cat, 20), lang: str(r.lang, 12), at: Date.now(), sample: !!r.sample }))));
+    return h('div', { class: 'actions' }, h('p', { class: 'hint', text: str(x.name, 80) + ': 선택된 뒤 취소했습니다. 이유를 확인하고 정당한 사정이면 기록하지 마세요.' }), b);
+  });
   return h('div', { class: 'item' },
     h('div', { class: 'item-head' },
       h('b', { text: catLabel(r.cat, 'ko') || '분야 미정' }),
       h('span', { class: 'tag', text: LANG_NAME[r.lang] || str(r.lang, 12) }),
       r.sample ? h('span', { class: 'tag', text: '예시' }) : null,
       r.createdAt ? h('time', { text: new Date(r.createdAt).toLocaleDateString('ko-KR') }) : null),
+    news ? h('p', { class: 'notice', text: '새 소식: ' + str(who, 80) + ', ' + NEWS[news.act] + ' (' + new Date(news.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ')' }) : null,
+    r.change && str(r.change.text) ? h('p', { class: 'hint', text: '변경 내용: ' + str(r.change.text, 400) }) : null, drops,
     korean ? h('p', { text: korean }) : null,
     h('p', { class: 'raw', text: str(r.raw, 3000) }),
     h('div', { class: 'kv' },
@@ -2514,6 +2669,8 @@ function paintDesk() {
   $('desk-sample-note').textContent = samples ? '화면을 확인하기 위한 예시가 ' + samples + '건 들어 있습니다. 실제 운영을 시작할 때 지우세요.' : '예시 데이터가 없습니다.';
   $('btn-clear-samples').hidden = !samples;
   const flagged = S.experts.filter(e => e.status !== 'rejected').map(e => [e, VET_PARTS.filter(([k]) => vetNote(e, k)[1]).map(([k, label]) => label + ' ' + vetNote(e, k)[0])]).filter(x => x[1].length);
+  const fresh = S.requests.filter(x => x.news && NEWS[x.news.act] && x.news.at > Date.now() - 864e5 && x.status !== 'done').sort((a, b) => b.news.at - a.news.at).slice(0, 5);
+  $('desk-news').replaceChildren(...(fresh.length ? [h('div', { class: 'notice' }, h('p', { text: '최근 24시간 새 소식' }), fresh.map(x => h('p', { class: 'hint', text: catLabel(x.cat, 'ko') + ' · ' + str(x.name, 80) + ': ' + NEWS[x.news.act] })))] : []));
   $('desk-expiry').hidden = !flagged.length;
   $('desk-expiry').textContent = flagged.length ? '다시 확인할 업체 ' + flagged.length + '곳: ' + flagged.slice(0, 5).map(([e, list]) => str(e.name, 40) + ' (' + list.join(', ') + ')').join(' · ') : '';
   safeRender('desk', $('view-desk'), () => {
@@ -2578,14 +2735,16 @@ function setLang(l) {
   ['req-status', 'send-status', 'join-status', 'need-status'].forEach(id => setStatus(id, ''));
   applyLang(); snap();
 }
-const VIEWS = ['request', 'guide', 'experts', 'join', 'desk', 'review', 'help'];
+const VIEWS = ['request', 'guide', 'experts', 'join', 'desk', 'review', 'help', 'job'];
+const jobLink = () => { const m = /^#job\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
 const reviewLink = () => { const m = /^#review\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
 function route(moved) {
   let v = location.hash.replace('#', '');
-  v = reviewLink() ? 'review' : v === 'review' ? 'request' : v;
+  v = reviewLink() ? 'review' : jobLink() ? 'job' : v === 'review' || v === 'job' ? 'request' : v;
   if (!VIEWS.includes(v) || (v === 'desk' && S.canWrite === false && !HOSTED)) v = 'request';
   VIEWS.forEach(name => { $('view-' + name).hidden = name !== v; });
   document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'job') openJob();
   if (moved) { window.scrollTo(0, 0); const h1 = $('view-' + v).querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
 }
 
@@ -2677,7 +2836,8 @@ async function initHosted() {
   /* no live channel here: operators see new requests on a short timer and whenever they come back to the tab */
   const refresh = () => { if (S.canWrite && document.visibilityState === 'visible') db.reload(); };
   setInterval(refresh, 30000);
-  document.addEventListener('visibilitychange', refresh);
+  document.addEventListener('visibilitychange', refresh); document.addEventListener('visibilitychange', refreshJob);
+  if (jobLink()) openJob();
 }
 async function initData() {
   const c = window.claude;
@@ -2695,7 +2855,7 @@ async function initData() {
   db.collection('experts').onSnapshot(s => {
     S.experts = rows(s);
     if (!s.metadata || !s.metadata.fromCache) { clearTimeout(timer); S.dbState = 'ready'; }
-    renderExperts(); renderHub(); renderQuick(); renderPinned(); renderMatches(); renderDesk();
+    renderJob(); renderExperts(); renderHub(); renderQuick(); renderPinned(); renderMatches(); renderDesk();
   }, fail);
   db.collection('catStates').onSnapshot(s => applyStates(rows(s)), () => {});
   db.collection('needs').onSnapshot(s => { S.needs = rows(s); renderDesk(); }, () => {});
