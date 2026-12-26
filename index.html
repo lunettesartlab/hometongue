@@ -12,7 +12,7 @@
 :root{
   /* layout: the promise in the reader's own language over a harbour scene, beside one guided card; how it works and trust follow in full-width bands */
   --bg:#FFFFFF; --surface:#FFFFFF; --soft:#EAEFF7; --ink:#172A32; --muted:#4B5D69; --line:#D4DDE8; --field:#788899;
-  --gold:#FFC94D; --accent:#2A568C; --on-accent:#FFFFFF; --deep:#172A32; --on-deep:#FFFFFF; --deep-muted:#BAC8D3;
+  --gold:#FFC94D; --star:#B06F00; --accent:#2A568C; --on-accent:#FFFFFF; --deep:#172A32; --on-deep:#FFFFFF; --deep-muted:#BAC8D3;
   --sky:#2A568C; --on-sky:#FFFFFF; --on-sky-2:#D6E2F1; --sun:#FFDF9A; --far:#3A679F; --city:#4B7AB3; --win:#FFE08A; --steel:#DFE8F3; --steel-2:#A8BEDA; --stone:#D8DEE8; --stone-2:#A9B7CA;
   --sail:#FFFFFF; --sail-2:#C6D5E8; --sea:#1F4678; --sea-2:#18385F; --foam:#8DAFD8; --hull:#172A32; --cream:#FFF6E0; --lit:#FFC94D; --bub:#FFFFFF; --bub-ink:#172A32; --wall-1:#F1F4F9; --wall-2:#8FB0D8; --wall-3:#C9D8EB; --roof:#172A32; --stamp:#2A568C; --ok:#276F45; --warn:#8A5D0B; --err:#B3261E; --on-ink:#FFFFFF;
   --font-display:'Black Han Sans','Be Vietnam Pro','Noto Sans SC',system-ui,sans-serif;
@@ -25,7 +25,7 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0E181E; --surface:#16252E; --soft:#1C2F3B; --ink:#EDF2F7; --muted:#A6B6C4; --line:#2A414F; --field:#6B8194;
-    --gold:#FFC94D; --accent:#8FB6E8; --on-accent:#0C1C2E; --deep:#13212A; --on-deep:#EDF2F7; --deep-muted:#A6B6C4;
+    --gold:#FFC94D; --star:#FFC94D; --accent:#8FB6E8; --on-accent:#0C1C2E; --deep:#13212A; --on-deep:#EDF2F7; --deep-muted:#A6B6C4;
     --sky:#10233C; --on-sky:#FFFFFF; --on-sky-2:#BACBE0; --sun:#F6E7B4; --far:#18304F; --city:#1F3C60; --win:#FFC94D; --steel:#7F9CC0; --steel-2:#59759A; --stone:#76859A; --stone-2:#55647A;
     --sail:#E6EDF6; --sail-2:#9BB0CB; --sea:#143052; --sea-2:#0C1D33; --foam:#4C6E99; --hull:#3E6CA5; --cream:#DDD5BC; --lit:#FFC94D; --bub:#FFFFFF; --bub-ink:#172A32; --wall-1:#66758A; --wall-2:#3F5F88; --wall-3:#4F6A8C; --roof:#22354F; --stamp:#8FB6E8; --ok:#6CC08B; --warn:#E0B354; --err:#F2857C; --on-ink:#081E22;
     --shadow-card:0 1px 2px rgba(0,0,0,.4),0 16px 32px -16px rgba(0,0,0,.6);
@@ -34,7 +34,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#0E181E; --surface:#16252E; --soft:#1C2F3B; --ink:#EDF2F7; --muted:#A6B6C4; --line:#2A414F; --field:#6B8194;
-    --gold:#FFC94D; --accent:#8FB6E8; --on-accent:#0C1C2E; --deep:#13212A; --on-deep:#EDF2F7; --deep-muted:#A6B6C4;
+    --gold:#FFC94D; --star:#FFC94D; --accent:#8FB6E8; --on-accent:#0C1C2E; --deep:#13212A; --on-deep:#EDF2F7; --deep-muted:#A6B6C4;
     --sky:#10233C; --on-sky:#FFFFFF; --on-sky-2:#BACBE0; --sun:#F6E7B4; --far:#18304F; --city:#1F3C60; --win:#FFC94D; --steel:#7F9CC0; --steel-2:#59759A; --stone:#76859A; --stone-2:#55647A;
     --sail:#E6EDF6; --sail-2:#9BB0CB; --sea:#143052; --sea-2:#0C1D33; --foam:#4C6E99; --hull:#3E6CA5; --cream:#DDD5BC; --lit:#FFC94D; --bub:#FFFFFF; --bub-ink:#172A32; --wall-1:#66758A; --wall-2:#3F5F88; --wall-3:#4F6A8C; --roof:#22354F; --stamp:#8FB6E8; --ok:#6CC08B; --warn:#E0B354; --err:#F2857C; --on-ink:#081E22;
   --shadow-card:0 1px 2px rgba(0,0,0,.4),0 16px 32px -16px rgba(0,0,0,.6);
@@ -216,6 +216,28 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .proof-line b{font-weight:600}
 .proof-line span{color:var(--muted)}
 .proof blockquote{margin:0;font-size:14px;max-width:60ch}
+.stars{color:var(--star)}
+.missed{color:var(--warn)!important;font-weight:600}
+.all-reviews{font-size:14px}
+.all-reviews summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+.all-reviews p{margin:0 0 var(--s2);max-width:60ch}
+.tier-good{border-color:var(--ink);color:var(--ink)}
+.tier-top{border-color:var(--gold);background:var(--gold);color:#172A32}
+.rv{border:0;margin:0;padding:0}
+.rv legend{font-weight:600;padding:0}
+.star-row{display:flex;gap:var(--s1)}
+.star-row label{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+.star-row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.star-row span{font-size:34px;line-height:1;color:var(--star)}
+.star-row label:has(input:checked)~label span{color:var(--line)}
+.star-row:not(:has(input:checked)) span{color:var(--field)}
+.star-row label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-2px;border-radius:10px}
+.ver-col{display:grid;gap:var(--s5);align-content:start}
+.notice{margin-top:var(--s5);padding:var(--s4) var(--s5);border-left:4px solid var(--warn);background:var(--soft);font-weight:600}
+.role-card{margin-top:var(--s6);display:grid;gap:var(--s3)}
+.role-card p{max-width:60ch}
+.listing .pro{align-content:start}
+.case{display:grid;gap:var(--s4);margin:var(--s4) 0}
 .proof-src{font-size:12px;color:var(--muted)}
 .quotes .actions input[type="text"]{flex:1 1 220px;min-height:40px;padding:0 var(--s3);font-size:14px}
 .pro .act{margin-top:var(--s3)}
@@ -573,6 +595,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
             <div>
               <label class="check"><input type="checkbox" id="req-consent" aria-describedby="err-req-consent"><span data-i18n="c.consent">요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다. 일이 성사되면 업체가 소개료를 낼 수 있다는 점을 확인했습니다.</span></label>
               <p class="ferr" id="err-req-consent" hidden></p>
+              <p class="hint"><span data-i18n="h.short"></span> <a href="#help" data-i18n="h.link"></a></p>
             </div>
             <div class="actions">
               <button type="submit" class="btn" id="btn-send" data-i18n="btn.send">요청 보내기</button>
@@ -660,10 +683,12 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <select id="ex-cat" aria-label="분야"></select>
       <select id="ex-area" aria-label="지역"></select>
       <label class="pick flat"><input type="checkbox" id="ex-verified" checked><span data-i18n="ex.onlyVerified">검증된 전문가만</span></label>
+      <label class="pick flat" id="ex-good-wrap" hidden><input type="checkbox" id="ex-good"><span data-i18n="ex.onlyGood">우수 업체만</span></label>
       <span class="count" id="ex-count"></span>
     </div>
     <div class="listing" id="ex-list"></div>
     <details class="fold"><summary data-i18n="ex.meanT">'검증됨'은 무슨 뜻인가요?</summary><p data-i18n="ex.mean"></p></details>
+    <details class="fold"><summary data-i18n="tier.whatT">업체 등급은 어떻게 정하나요?</summary><p data-i18n="tier.what"></p></details>
   </section>
 
   <!-- 전문가 등록 -->
@@ -702,6 +727,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <button type="button" class="btn ghost" id="btn-join-again" data-i18n="btn.joinAgain">다른 전문가 등록하기</button>
         </div>
       </div>
+      <div class="ver-col">
       <table class="ver">
         <caption data-i18n="ver.title">분야별로 이렇게 확인합니다</caption>
         <tbody>
@@ -716,7 +742,36 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <tr><th data-i18n="ver.legal">법무, 컨베이언싱</th><td>Law Society of NSW, NSW Fair Trading</td></tr>
         </tbody>
       </table>
+      <table class="ver">
+        <caption data-i18n="tier.title">등급과 혜택</caption>
+        <tbody>
+          <tr><th data-i18n="tier.fresh"></th><td data-i18n="tier.freshHow"></td></tr>
+          <tr><th data-i18n="tier.good"></th><td data-i18n="tier.goodHow"></td></tr>
+          <tr><th data-i18n="tier.top"></th><td data-i18n="tier.topHow"></td></tr>
+          <tr><th data-i18n="tier.care"></th><td data-i18n="tier.careHow"></td></tr>
+        </tbody>
+      </table>
+      <p class="hint" data-i18n="tier.fair"></p>
+      </div>
     </div>
+  </section>
+
+  <!-- 고객 후기: 운영자가 보낸 링크로만 열립니다 -->
+  <section class="view" id="view-review" hidden>
+    <div class="page-head"><h1 tabindex="-1" data-i18n="rv.title">어떠셨나요?</h1><p data-i18n="rv.sub"></p></div>
+    <div class="join"><div class="card">
+      <form id="review-form" class="step" novalidate>
+        <fieldset class="rv"><legend data-i18n="rv.outcome"></legend>
+          <label class="pick"><input type="radio" name="rv-outcome" id="rv-done" value="done"><span data-i18n="rv.done"></span></label>
+          <label class="pick"><input type="radio" name="rv-outcome" id="rv-noshow" value="noshow"><span data-i18n="rv.noshow"></span></label>
+        </fieldset>
+        <fieldset class="rv" id="rv-stars-box" hidden><legend data-i18n="rv.stars"></legend><div class="star-row" id="rv-stars"></div></fieldset>
+        <div class="field"><label for="rv-text" data-i18n="rv.text"></label><textarea id="rv-text" class="short" maxlength="300"></textarea><p class="hint" data-i18n="rv.hint"></p></div>
+        <div class="actions"><button type="submit" class="btn" id="btn-review" data-i18n="rv.send"></button></div>
+        <p class="status" id="review-status" role="status"></p>
+      </form>
+      <div id="review-done" hidden><h3 tabindex="-1" data-i18n="rv.thanksT"></h3><p data-i18n="rv.thanks"></p></div>
+    </div></div>
   </section>
 
   <!-- 운영 -->
@@ -760,6 +815,15 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     </div>
   </section>
 
+  <!-- 문제 해결 안내 -->
+  <section class="view" id="view-help" hidden>
+    <div class="page-head"><h1 tabindex="-1" data-i18n="h.title"></h1><p data-i18n="h.sub"></p></div>
+    <p class="notice" data-i18n="h.danger"></p>
+    <div class="g-items" id="h-steps"></div>
+    <div class="card role-card"><h2 data-i18n="h.roleT"></h2><p data-i18n="h.role1"></p><p data-i18n="h.role2"></p><p data-i18n="h.role3"></p><p class="hint" data-i18n="h.note"></p></div>
+  </section>
+
+  <p class="foot"><a href="#help" data-i18n="h.link"></a></p>
   <p class="foot tag-line" lang="en">Find in your language. Feel at home, anywhere.</p>
   <p class="foot" data-i18n="foot">작동을 확인하기 위한 첫 버전입니다. 요청은 운영자에게만 저장되고, 전문가에게 자동으로 발송되지 않습니다.</p>
 </main>
@@ -899,10 +963,15 @@ const FAQ = [
   { q: { ko: '지금 무엇을 할 수 있나요?', zh: '现在可以做什么？', vi: 'Hiện giờ tôi làm được gì?' }, a: { ko: '정착 안내를 보고, 찾기 어려웠던 서비스를 알려 주실 수 있습니다. 많은 분이 어려워하는 분야부터 업체를 확인해 엽니다. 업체는 지금 등록을 신청할 수 있습니다.', zh: '您可以查看安家指南，并告诉我们哪些服务难找。我们会从大家最困难的类别开始核实商家并开通。商家现在就可以申请入驻。', vi: 'Bạn có thể xem hướng dẫn và cho biết dịch vụ nào khó tìm. Chúng tôi kiểm tra doanh nghiệp và mở trước những lĩnh vực nhiều người gặp khó khăn. Doanh nghiệp có thể đăng ký ngay bây giờ.' } },
   { q: { ko: '업체는 어떻게 확인하나요?', zh: '如何核实商家？', vi: 'Doanh nghiệp được kiểm tra thế nào?' }, a: { ko: '운영자가 담당자의 얼굴과 신분증을 영상통화로 보고, 그 언어로 직접 통화하고, ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다. 확인한 날짜를 함께 보여 드립니다. 작업 품질을 보증하는 것은 아닙니다.', zh: '运营者会通过视频核对负责人本人与证件，用该语言直接通话，在公开登记册核实 ABN 和执照，并查看保险凭证。我们会显示核实日期，但不保证工作质量。', vi: 'Người vận hành đối chiếu khuôn mặt và giấy tờ của người phụ trách qua gọi video, gọi điện trực tiếp bằng ngôn ngữ đó, kiểm tra ABN và giấy phép trên sổ công khai, và xem giấy chứng nhận bảo hiểm. Ngày kiểm tra được hiển thị. Đây không phải là bảo đảm chất lượng công việc.' } },
   { q: { ko: '고객도 확인하나요?', zh: '客户也需要核实吗？', vi: 'Khách hàng có được xác minh không?' }, a: { ko: '네. 요청을 업체에 전달하기 전에 적어 주신 연락처로 연락해 본인의 요청이 맞는지 확인합니다. 신분증은 요구하지 않습니다. 업체를 고르시면 네 자리 방문 확인 번호를 드립니다. 번호를 모르는 사람에게는 문을 열지 마세요.', zh: '是的。转交需求前，我们会通过您留下的联系方式确认是您本人提出的，不要求身份证件。选定商家后，您会收到四位数的上门核对码。对方若不知道此号码，请不要开门。', vi: 'Có. Trước khi chuyển yêu cầu, chúng tôi liên hệ theo thông tin bạn để lại để xác nhận đúng là bạn yêu cầu. Chúng tôi không đòi giấy tờ tùy thân. Khi chọn doanh nghiệp, bạn nhận mã bốn chữ số. Đừng mở cửa cho người không biết mã này.' } },
-  { q: { ko: '업체와 문제가 생기면요?', zh: '与商家发生问题怎么办？', vi: 'Nếu có vấn đề với doanh nghiệp thì sao?' }, a: { ko: '업체 소개 아래의 "문제 알리기"를 눌러 주세요. 운영자가 읽고 다시 확인하며, 필요하면 공개를 멈춥니다. 사기가 의심되면 은행과 Scamwatch에 먼저 알리세요.', zh: '请点击商家介绍下方的“反映问题”。运营者会查看并重新核实，必要时停止公开。若怀疑诈骗，请先联系银行和 Scamwatch。', vi: 'Hãy bấm "Báo vấn đề" dưới phần giới thiệu. Người vận hành sẽ đọc, kiểm tra lại và ngừng hiển thị nếu cần. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng và Scamwatch trước.' } },
+  { q: { ko: '업체와 문제가 생기면요?', zh: '与商家发生问题怎么办？', vi: 'Nếu có vấn đề với doanh nghiệp thì sao?' }, a: { ko: '업체 소개 아래의 "문제 알리기"를 눌러 주세요. 동의하시면 업체에 묻고 답을 전해 드리며, 필요하면 공개를 멈춥니다. 공식 신고 방법은 화면 맨 아래 "문제가 생겼을 때"에 있습니다. 사기가 의심되면 은행과 Scamwatch에 먼저 알리세요.', zh: '请点击商家介绍下方的“反映问题”。经您同意，我们会询问商家并转达答复，必要时停止公开。官方投诉方式见页面底部的“出现问题时”。若怀疑诈骗，请先联系银行和 Scamwatch。', vi: 'Hãy bấm "Báo vấn đề" dưới phần giới thiệu. Nếu bạn đồng ý, chúng tôi sẽ hỏi doanh nghiệp, chuyển câu trả lời và ngừng hiển thị nếu cần. Cách khiếu nại chính thức có ở "Khi có vấn đề" cuối trang. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng và Scamwatch trước.' } },
   { q: { ko: '제 정보는 어떻게 되나요?', zh: '我的信息会怎样？', vi: 'Thông tin của tôi được dùng thế nào?' }, a: { ko: '불편 조사는 이름과 연락처를 받지 않습니다. 정착 안내의 체크 표시는 이 기기에만 저장됩니다.', zh: '困难调查不收集姓名和联系方式。安家指南的勾选只保存在本设备上。', vi: 'Khảo sát khó khăn không thu thập tên và thông tin liên hệ. Các dấu tích trong hướng dẫn chỉ được lưu trên thiết bị này.' } },
 ];
-const REASONS = ['lang', 'licence', 'price', 'noshow', 'other'];
+const REASONS = ['quality', 'price', 'noshow', 'lang', 'licence', 'review', 'other'];
+const HELP_LINKS = [[], [], [['NSW Fair Trading', 'https://www.nsw.gov.au/departments-and-agencies/fair-trading/contact']], [['NCAT', 'https://ncat.nsw.gov.au/case-types/consumers-and-businesses/consumer-claims.html'], ['Legal Aid NSW', 'https://www.legalaid.nsw.gov.au/my-problem-is-about/consumer-claims']]];
+function renderHelp() {
+  $('h-steps').replaceChildren(...[1, 2, 3, 4].map(n => h('div', { class: 'g-item' }, h('h3', { text: n + '. ' + t('h.s' + n + 't') }), h('p', { text: t('h.s' + n) }),
+    HELP_LINKS[n - 1].length ? h('div', { class: 'actions' }, HELP_LINKS[n - 1].map(x => h('a', { href: x[1], target: '_blank', rel: 'noopener', text: x[0] }))) : null)));
+}
 const AREAS = [
   { id: 'cbd', label: 'CBD, Inner Sydney' },
   { id: 'iw', label: 'Inner West · Strathfield, Burwood' },
@@ -952,6 +1021,8 @@ const I18N = {
     'err.n.cat': '분야를 골라 주세요.',
     'err.n.pains': '하나 이상 골라 주세요.',
     'err.closed': '이 분야는 지금 접수하지 않습니다. 화면을 새로 고친 뒤 다시 확인해 주세요.',
+    'h.link': '문제가 생겼을 때', 'h.title': '업체와 문제가 생겼을 때', 'h.sub': '이 순서대로 하시면 됩니다. 시드니(NSW)의 일반 소비자 기준입니다.', 'h.danger': '다쳤거나 가스, 전기, 화재 위험이 있으면 먼저 000에 전화하세요. 사기가 의심되면 바로 은행에 알리세요.', 'h.s1t': '업체에 글로 알리기', 'h.s1': '무엇이 문제인지, 어떻게 해 주기를 바라는지, 언제까지인지 문자나 이메일로 보내세요. 견적, 영수증, 사진과 주고받은 메시지를 모두 보관하세요.', 'h.s2t': '저희에게 알리기', 'h.s2': '업체 소개 아래의 문제 알리기를 눌러 주세요. 동의하시면 업체에 내용을 묻고, 받은 답을 그대로 전해 드립니다. 업체의 신원과 면허도 다시 살핍니다.', 'h.s3t': 'NSW Fair Trading에 신고', 'h.s3': '업체와 풀리지 않으면 온라인이나 전화 13 32 20으로 신고할 수 있습니다. 상대방에게 연락해 해결을 돕기도 합니다. 통역은 13 14 50에 요청하세요.', 'h.s4t': 'NCAT에 신청', 'h.s4': '결정이 필요하면 NSW 민사행정심판소에 신청합니다. 소비자 청구는 10만 달러까지이고 보통 문제가 생긴 지 3년 안에 해야 합니다. 1만 달러 이하의 신청비는 64달러입니다(2026년 7월 기준). 주택 공사는 한도와 기한이 다릅니다.', 'h.roleT': 'findinlingo가 하는 일과 하지 않는 일', 'h.role1': '작업 계약은 고객과 업체가 직접 맺습니다. 저희는 업체를 소개하고 확인 기록을 보여 드리며, 작업을 직접 하거나 결과를 보증하지 않습니다.', 'h.role2': '문제가 생기면 양쪽의 말을 전하고 공식 창구를 안내합니다. 누가 옳은지 판정하지 않고, 법률 조언이나 보상을 하지 않습니다.', 'h.role3': '이 안내는 호주 소비자법이 드리는 권리를 줄이지 않으며, 저희가 법에 따라 지는 책임을 없애지 않습니다.', 'h.note': '일반 정보이며 법률 조언이 아닙니다. 세무, 법률, 이민, 대출은 신고 창구가 다릅니다. 정리한 날: 2026년 12월 26일.', 'h.short': '작업 계약은 고객과 업체가 직접 맺으며, findinlingo는 소개와 확인을 맡고 작업 결과를 보증하지 않습니다. 법이 정한 고객의 권리는 그대로입니다.', 'h.pro': '작업 계약은 고객과 직접 맺으시는 것이며, 호주 소비자법에 따른 책임은 업체에 있습니다. 문제가 접수되면 저희가 내용을 여쭙고 답변을 고객에게 전합니다.', 'r.quality': '작업 결과에 문제가 있어요', 'r.review': '후기 내용이 사실과 달라요', 'r.rawHint': '언제, 어떤 일이었는지 적어 주세요. 여권 번호나 카드 번호는 적지 마세요.', 'r.relay': '이 내용을 업체에 전하고 답변을 받아 주세요. (제 이름과 연락처는 빼 주세요)', 'r.needContact': '답변을 전해 드릴 연락처를 적어 주세요.', 'd.proHead': '고객이 알려 온 내용이 있어 사실을 여쭙니다.', 'd.proAsk': '어떤 일이 있었는지, 어떻게 하실 계획인지 {date}까지 답해 주세요. 받은 답은 고객에게 그대로 전합니다.', 'd.neutral': 'findinlingo는 양쪽의 말을 전할 뿐, 누가 옳은지 판정하지 않습니다.', 'd.cusHead': '알려 주신 문제에 대한 안내입니다.', 'd.cusAns': '업체의 답변:', 'd.cusNone': '업체에 물었지만 아직 답변을 받지 못했습니다.', 'd.cusNext': '해결되지 않으면 NSW Fair Trading(13 32 20, 통역 13 14 50)에 신고하거나 NCAT에 신청할 수 있습니다. 신청 기한이 있으니 미루지 마세요.',
+    'tier.fresh': '새 업체', 'tier.good': '우수 업체', 'tier.top': '최우수 업체', 'tier.care': '개선 필요', 'tier.title': '등급과 혜택', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 세 곳을 소개할 때 새 업체에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 별점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '별점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '별점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 지역과 확인 상태가 먼저이고, 등급은 그다음입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 우수 업체는 별점 후기 5개와 평점 4.6 이상, 최우수 업체는 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '우수 업체만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '별점은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '별점을 골라 주세요', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 별점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
     'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '시드니에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '시드니(NSW) 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'검증됨\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
@@ -1067,6 +1138,8 @@ const I18N = {
     'err.n.cat': '请选择类别。',
     'err.n.pains': '请至少选择一项。',
     'err.closed': '此类别目前不接受需求。请刷新页面后再查看。',
+    'h.link': '出现问题时', 'h.title': '与商家发生问题时', 'h.sub': '请按以下顺序处理。适用于悉尼（新州）的一般消费者。', 'h.danger': '如有人受伤，或有燃气、电力、火灾危险，请先拨打 000。若怀疑诈骗，请立即联系银行。', 'h.s1t': '书面告知商家', 'h.s1': '用短信或电子邮件说明问题、您希望的解决方式和期限。请保留报价、收据、照片和所有聊天记录。', 'h.s2t': '告诉我们', 'h.s2': '请点击商家介绍下方的反映问题。经您同意，我们会向商家询问，并把答复原样转达给您，也会重新查看商家的身份和执照。', 'h.s3t': '向 NSW Fair Trading 投诉', 'h.s3': '如与商家无法解决，可在网上或致电 13 32 20 投诉。该机构可能会联系对方协助解决。需要口译请拨打 13 14 50。', 'h.s4t': '向 NCAT 申请', 'h.s4': '如需裁决，可向新州民事与行政仲裁庭申请。消费者索赔上限为 10 万澳元，一般须在问题发生后 3 年内提出。1 万澳元以下的申请费为 64 澳元（2026 年 7 月标准）。住宅工程的上限和期限不同。', 'h.roleT': 'findinlingo 做什么、不做什么', 'h.role1': '服务合同由客户与商家直接订立。我们介绍商家并展示核实记录，不亲自施工，也不保证结果。', 'h.role2': '出现问题时，我们转达双方的说法并告知官方渠道。我们不判定谁对谁错，不提供法律建议或赔偿。', 'h.role3': '本说明不会减少澳大利亚消费者法赋予您的权利，也不会免除我们依法应承担的责任。', 'h.note': '以上为一般信息，并非法律建议。税务、法律、移民和贷款的投诉渠道不同。整理日期：2026 年 12 月 26 日。', 'h.short': '服务合同由客户与商家直接订立，findinlingo 负责介绍和核实，不保证服务结果。您的法定权利不受影响。', 'h.pro': '服务合同由您与客户直接订立，澳大利亚消费者法下的责任由商家承担。如收到问题反映，我们会向您询问并把答复转达给客户。', 'r.quality': '服务结果有问题', 'r.review': '评价内容与事实不符', 'r.rawHint': '请写明时间和经过。请不要填写护照号或银行卡号。', 'r.relay': '请把以上内容转达给商家并取得答复（不要提供我的姓名和联系方式）', 'r.needContact': '请填写联系方式，以便转达答复。', 'd.proHead': '有客户反映了以下情况，特向您了解事实。', 'd.proAsk': '请在 {date} 前说明经过以及您打算如何处理。您的答复会原样转达给客户。', 'd.neutral': 'findinlingo 只转达双方的说法，不判定谁对谁错。', 'd.cusHead': '关于您反映的问题，说明如下。', 'd.cusAns': '商家的答复：', 'd.cusNone': '我们已向商家询问，但尚未收到答复。', 'd.cusNext': '如仍未解决，可向 NSW Fair Trading（13 32 20，口译 13 14 50）投诉，或向 NCAT 申请。申请有期限，请勿拖延。',
+    'tier.fresh': '新商家', 'tier.good': '优秀商家', 'tier.top': '顶级商家', 'tier.care': '需要改进', 'tier.title': '等级与权益', 'tier.freshHow': '完成核实后的起始等级。每次推荐三家时，也会为新商家留一个名额', 'tier.goodHow': '近 12 个月有 5 条星级评价，平均 4.6 分以上，失约率不超过 3%。显示徽章，同等条件下优先推荐', 'tier.topHow': '15 条星级评价，平均 4.8 分以上，失约率不超过 3%。显示金色徽章，最先推荐', 'tier.careHow': '有 3 条以上星级评价且平均低于 4.0 分，或两次失约。排在最后推荐，若无改善将停止公开', 'tier.fair': '等级只由客户评价决定，不能花钱购买。地区和核实情况优先，其次才是等级。', 'tier.whatT': '商家等级如何确定？', 'tier.what': '根据通过本平台联系的客户在近 12 个月内的评价确定。优秀商家需要 5 条星级评价且平均 4.6 分以上，顶级商家需要 15 条且 4.8 分以上，失约率均不超过 3%。等级高的商家在同等条件下优先显示。等级不能购买，也不代表质量保证。', 'ex.onlyGood': '仅看优秀商家', 'proof.missed': '失约 {n} 次', 'proof.all': '查看全部 {n} 条评价', 'rv.title': '您的体验如何？', 'rv.sub': '星级会立即计入商家等级。满意或不满意，都请如实告诉我们。', 'rv.outcome': '工作完成了吗？', 'rv.done': '是的，已完成', 'rv.noshow': '商家没有来或取消了', 'rv.stars': '请选择星级', 'rv.text': '一句话评价（选填）', 'rv.hint': '请不要填写姓名、地址或联系方式。文字经运营者确认不含个人信息后公开。', 'rv.send': '提交评价', 'rv.need': '请选择完成情况和星级。', 'rv.closed': '您已提交过评价，或链接已过期。', 'rv.thanksT': '谢谢', 'rv.thanks': '您的评价会帮助下一位客户选择商家。', 'ask.head': '您对这家商家满意吗？', 'ask.tail': '链接 14 天内有效，只能使用一次。好评和差评都会同样计入。',
     'why.id': '负责人身份已核实', 'ver.id': '负责人身份', 'ver.idHow': '视频通话核对本人与证件，不保留副本', 'visit.head': '以下商家将与您联系', 'visit.code': '上门核对码', 'visit.how': '商家到达或来电时，请询问此号码。若对方不知道，请不要开门，并告诉我们。', 'visit.pro': '到达或致电时，请向客户说出此号码。', 'visit.tail': '支付订金前，请取得书面的价格和工作范围。',
     'ver.ins': '保险', 'ver.lang': '服务语言', 'ver.langHow': '由运营人员通话确认', 'why.lang': '已通话确认语言', 'why.until': '有效至 {d}',
     'nav.guide': '安家指南', 'hub.title': '澳洲生活所需，尽在一处', 'hub.sub': '先开放现在能用的，其余的将根据大家的反馈决定顺序。', 'hub.now': '现在可用', 'hub.check': '正在核实商家', 'hub.ask': '正在征求意见', 'faq.title': '常见问题', 'g.title': '在澳洲的头三个月', 'g.sub': '如果您刚到悉尼，可以按这个顺序进行。完成后打勾，勾选只保存在本设备上。', 'g.count': '{n} 项中已完成 {d} 项', 'g.all': '全部', 'g.week': '第一周', 'g.month': '第一个月', 'g.three': '三个月内', 'g.done': '已完成', 'g.official': '官方说明', 'g.stuck': '这件事很难办', 'g.note': '以悉尼（新州）为准的一般信息，不构成法律、税务或移民建议。规定可能变动，请以官方说明为准。整理日期：2026 年 12 月 26 日。', 'ex.q': '按名称或服务搜索', 'ex.lang': '服务语言', 'ex.titleAny': '用您的语言服务的专业人士', 'ex.meanT': '“已核实”是什么意思？', 'ex.mean': '我们只公开运营者已核实负责人身份、用服务语言通话并核实 ABN 的商家。需要执照的类别还会在登记册上查询执照。保险仅在查看凭证后显示。以上为核实当日的情况，不保证质量或价格。委托前请取得书面的价格和范围。', 'r.open': '反映问题', 'r.why': '遇到了什么问题？', 'r.lang': '语言不通', 'r.licence': '执照或信息不属实', 'r.price': '价格与约定不符', 'r.noshow': '联系不上或没有来', 'r.other': '其他问题', 'r.raw': '具体是什么事？', 'r.send': '发送', 'r.done': '谢谢。运营者会查看并重新核实该商家。',
@@ -1182,6 +1255,8 @@ const I18N = {
     'err.n.cat': 'Hãy chọn lĩnh vực.',
     'err.n.pains': 'Hãy chọn ít nhất một mục.',
     'err.closed': 'Lĩnh vực này hiện không nhận yêu cầu. Hãy tải lại trang và kiểm tra lại.',
+    'h.link': 'Khi có vấn đề', 'h.title': 'Khi có vấn đề với doanh nghiệp', 'h.sub': 'Hãy làm theo thứ tự này. Áp dụng cho người tiêu dùng thông thường tại Sydney (NSW).', 'h.danger': 'Nếu có người bị thương hoặc nguy cơ về gas, điện, cháy, hãy gọi 000 trước. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng ngay.', 'h.s1t': 'Báo cho doanh nghiệp bằng văn bản', 'h.s1': 'Nhắn tin hoặc gửi email nêu rõ vấn đề, cách bạn muốn được giải quyết và thời hạn. Hãy giữ báo giá, hóa đơn, ảnh và mọi tin nhắn.', 'h.s2t': 'Báo cho chúng tôi', 'h.s2': 'Bấm Báo vấn đề dưới phần giới thiệu. Nếu bạn đồng ý, chúng tôi sẽ hỏi doanh nghiệp và chuyển nguyên văn câu trả lời cho bạn. Chúng tôi cũng xem lại danh tính và giấy phép của họ.', 'h.s3t': 'Khiếu nại với NSW Fair Trading', 'h.s3': 'Nếu không giải quyết được, bạn có thể khiếu nại trực tuyến hoặc gọi 13 32 20. Cơ quan này có thể liên hệ bên kia để giúp giải quyết. Cần phiên dịch, hãy gọi 13 14 50.', 'h.s4t': 'Nộp đơn lên NCAT', 'h.s4': 'Nếu cần một quyết định, hãy nộp đơn lên tòa hành chính và dân sự NSW. Yêu cầu của người tiêu dùng tối đa 100.000 đô la và thường phải nộp trong 3 năm từ khi có vấn đề. Phí nộp đơn cho yêu cầu đến 10.000 đô la là 64 đô la (từ tháng 7 năm 2026). Công trình nhà ở có mức và thời hạn khác.', 'h.roleT': 'findinlingo làm gì và không làm gì', 'h.role1': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Chúng tôi giới thiệu và cho xem kết quả xác minh, không trực tiếp làm việc và không bảo đảm kết quả.', 'h.role2': 'Khi có vấn đề, chúng tôi chuyển lời của hai bên và chỉ dẫn cơ quan chính thức. Chúng tôi không phán xét ai đúng, không tư vấn pháp luật và không bồi thường.', 'h.role3': 'Thông tin này không làm giảm quyền của bạn theo Luật Người tiêu dùng Úc và không xóa bỏ trách nhiệm của chúng tôi theo pháp luật.', 'h.note': 'Đây là thông tin chung, không phải tư vấn pháp luật. Thuế, pháp lý, di trú và khoản vay có nơi khiếu nại khác. Cập nhật: 26 tháng 12 năm 2026.', 'h.short': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. findinlingo giới thiệu và xác minh, không bảo đảm kết quả công việc. Quyền theo luật của bạn vẫn giữ nguyên.', 'h.pro': 'Hợp đồng công việc là giữa bạn và khách hàng, và doanh nghiệp chịu trách nhiệm theo Luật Người tiêu dùng Úc. Khi có vấn đề được báo, chúng tôi sẽ hỏi bạn và chuyển câu trả lời cho khách.', 'r.quality': 'Kết quả công việc có vấn đề', 'r.review': 'Đánh giá không đúng sự thật', 'r.rawHint': 'Hãy ghi thời gian và diễn biến. Đừng ghi số hộ chiếu hay số thẻ.', 'r.relay': 'Hãy chuyển nội dung này cho doanh nghiệp và lấy câu trả lời (không nêu tên và liên hệ của tôi)', 'r.needContact': 'Hãy ghi thông tin liên hệ để chúng tôi chuyển câu trả lời.', 'd.proHead': 'Có khách hàng phản ánh sự việc sau, chúng tôi xin hỏi để rõ sự thật.', 'd.proAsk': 'Xin trả lời trước ngày {date}: việc đã diễn ra thế nào và bạn định xử lý ra sao. Câu trả lời sẽ được chuyển nguyên văn cho khách.', 'd.neutral': 'findinlingo chỉ chuyển lời của hai bên, không phán xét ai đúng.', 'd.cusHead': 'Thông tin về vấn đề bạn đã báo.', 'd.cusAns': 'Câu trả lời của doanh nghiệp:', 'd.cusNone': 'Chúng tôi đã hỏi nhưng chưa nhận được câu trả lời.', 'd.cusNext': 'Nếu chưa giải quyết được, bạn có thể khiếu nại với NSW Fair Trading (13 32 20, phiên dịch 13 14 50) hoặc nộp đơn lên NCAT. Có thời hạn nộp đơn nên đừng để lâu.',
+    'tier.fresh': 'Mới tham gia', 'tier.good': 'Xuất sắc', 'tier.top': 'Hàng đầu', 'tier.care': 'Cần cải thiện', 'tier.title': 'Cấp bậc và quyền lợi', 'tier.freshHow': 'Cấp khởi đầu sau khi được xác minh. Mỗi lần giới thiệu ba nơi, chúng tôi dành một chỗ cho nơi mới', 'tier.goodHow': 'Trong 12 tháng có 5 đánh giá sao, trung bình từ 4.6, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu và được giới thiệu trước khi điều kiện ngang nhau', 'tier.topHow': '15 đánh giá sao, trung bình từ 4.8, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu vàng và được giới thiệu đầu tiên', 'tier.careHow': 'Từ 3 đánh giá sao với trung bình dưới 4.0, hoặc lỡ hẹn hai lần. Được giới thiệu sau cùng và ngừng hiển thị nếu không cải thiện', 'tier.fair': 'Cấp bậc chỉ dựa trên đánh giá của khách và không thể mua bằng tiền. Khu vực và tình trạng xác minh được xét trước, sau đó mới đến cấp bậc.', 'tier.whatT': 'Cấp bậc được xác định thế nào?', 'tier.what': 'Dựa trên đánh giá trong 12 tháng gần đây của khách được kết nối tại đây. Xuất sắc cần 5 đánh giá sao và trung bình từ 4.6. Hàng đầu cần 15 đánh giá và từ 4.8. Cả hai phải có tỷ lệ lỡ hẹn không quá 3%. Cấp cao hơn được hiển thị trước khi điều kiện ngang nhau. Cấp bậc không thể mua và không phải là bảo đảm chất lượng.', 'ex.onlyGood': 'Chỉ nơi xuất sắc', 'proof.missed': 'Lỡ hẹn {n} lần', 'proof.all': 'Xem tất cả {n} đánh giá', 'rv.title': 'Bạn thấy thế nào?', 'rv.sub': 'Số sao được tính ngay vào cấp bậc của doanh nghiệp. Hài lòng hay chưa, xin hãy nói thật.', 'rv.outcome': 'Công việc đã được thực hiện chưa?', 'rv.done': 'Rồi, đã xong', 'rv.noshow': 'Họ không đến hoặc đã hủy', 'rv.stars': 'Hãy chọn số sao', 'rv.text': 'Nhận xét ngắn (không bắt buộc)', 'rv.hint': 'Đừng ghi tên, địa chỉ hay thông tin liên hệ. Nhận xét được hiển thị sau khi người vận hành kiểm tra không có thông tin cá nhân.', 'rv.send': 'Gửi đánh giá', 'rv.need': 'Hãy chọn tình trạng công việc và số sao.', 'rv.closed': 'Bạn đã gửi đánh giá hoặc liên kết đã hết hạn.', 'rv.thanksT': 'Cảm ơn bạn', 'rv.thanks': 'Đánh giá của bạn giúp người sau chọn nơi phù hợp.', 'ask.head': 'Bạn thấy doanh nghiệp vừa rồi thế nào?', 'ask.tail': 'Liên kết dùng được một lần trong 14 ngày. Đánh giá tốt hay xấu đều được tính như nhau.',
     'why.id': 'Đã xác minh danh tính người phụ trách', 'ver.id': 'Danh tính người phụ trách', 'ver.idHow': 'Đối chiếu khuôn mặt và giấy tờ qua gọi video, không lưu bản sao', 'visit.head': 'Doanh nghiệp này sẽ liên hệ với bạn', 'visit.code': 'Mã xác nhận khi đến', 'visit.how': 'Khi họ đến hoặc gọi điện, hãy hỏi mã này. Nếu họ không biết, đừng mở cửa và hãy báo cho chúng tôi.', 'visit.pro': 'Khi đến hoặc gọi điện, hãy đọc mã này cho khách.', 'visit.tail': 'Trước khi trả tiền cọc, hãy nhận giá và phạm vi công việc bằng văn bản.',
     'ver.ins': 'Bảo hiểm', 'ver.lang': 'Ngôn ngữ tư vấn', 'ver.langHow': 'Nhân viên gọi điện xác nhận trực tiếp', 'why.lang': 'Đã gọi xác nhận ngôn ngữ', 'why.until': 'đến {d}',
     'nav.guide': 'Hướng dẫn', 'hub.title': 'Mọi thứ cho cuộc sống ở Úc, tại một nơi', 'hub.sub': 'Chúng tôi mở trước những gì dùng được ngay. Phần còn lại sẽ theo thứ tự mọi người cần.', 'hub.now': 'Dùng được ngay', 'hub.check': 'Đang kiểm tra doanh nghiệp', 'hub.ask': 'Đang lắng nghe', 'faq.title': 'Câu hỏi thường gặp', 'g.title': 'Ba tháng đầu ở Úc', 'g.sub': 'Nếu bạn vừa đến Sydney, hãy làm theo thứ tự này. Xong việc nào đánh dấu việc đó. Dấu tích chỉ lưu trên thiết bị này.', 'g.count': 'Đã xong {d}/{n} việc', 'g.all': 'Tất cả', 'g.week': 'Tuần đầu', 'g.month': 'Tháng đầu', 'g.three': 'Trong ba tháng', 'g.done': 'Đã xong', 'g.official': 'Trang chính thức', 'g.stuck': 'Việc này khó với tôi', 'g.note': 'Thông tin chung cho Sydney (NSW), không phải tư vấn pháp lý, thuế hay di trú. Quy định có thể thay đổi, hãy xem lại trang chính thức. Ngày soạn: 26/12/2026.', 'ex.q': 'Tìm theo tên hoặc công việc', 'ex.lang': 'Ngôn ngữ phục vụ', 'ex.titleAny': 'Chuyên gia phục vụ bằng ngôn ngữ của bạn', 'ex.meanT': '"Đã xác minh" nghĩa là gì?', 'ex.mean': 'Chúng tôi chỉ hiển thị nơi mà người vận hành đã xác minh danh tính người phụ trách, gọi điện bằng ngôn ngữ phục vụ và kiểm tra ABN. Lĩnh vực cần giấy phép được tra trên sổ đăng ký. Bảo hiểm chỉ hiển thị khi đã xem giấy chứng nhận. Đây là tình trạng vào ngày kiểm tra, không bảo đảm chất lượng hay giá. Hãy nhận giá và phạm vi bằng văn bản trước khi thuê.', 'r.open': 'Báo vấn đề', 'r.why': 'Vấn đề là gì?', 'r.lang': 'Không nói được ngôn ngữ đã ghi', 'r.licence': 'Giấy phép hoặc thông tin không đúng', 'r.price': 'Giá khác với thỏa thuận', 'r.noshow': 'Không liên lạc được hoặc không đến', 'r.other': 'Vấn đề khác', 'r.raw': 'Đó là việc gì?', 'r.send': 'Gửi', 'r.done': 'Cảm ơn bạn. Người vận hành sẽ đọc và kiểm tra lại.',
@@ -1469,6 +1544,24 @@ const licensed = e => !isReg(e) || checksOf(e).licence;
 const bookable = e => speaksHere(e) && licensed(e) && arr(e.cats).some(isOpen);
 const pinnedExpert = () => { const e = S.experts.find(x => x.id === S.pinned); return bookable(e) ? e : null; };
 
+/* ---------- levels: worked out from the last twelve months of jobs, never stored and never sold ---------- */
+const TIER = { top: { jobs: 15, avg: 4.8 }, good: { jobs: 5, avg: 4.6 }, miss: 0.03, careAvg: 4, careJobs: 3, careMiss: 2 };
+const TIER_RANK = { top: 3, good: 2, none: 1, fresh: 1, care: 0 };
+function tierOf(e) {
+  const since = Date.now() - 365 * 864e5, year = S.reviews.filter(v => v.expertId === e.id && v.at >= since);
+  const missed = year.filter(v => v.noshow).length, rated = year.filter(v => !v.noshow && v.rating > 0), done = year.length - missed;
+  const avg = rated.length ? rated.reduce((a, v) => a + v.rating, 0) / rated.length : 0, share = year.length ? missed / year.length : 0;
+  const meets = g => rated.length >= g.jobs && avg >= g.avg && share <= TIER.miss;
+  const id = (rated.length >= TIER.careJobs && avg < TIER.careAvg) || missed >= TIER.careMiss ? 'care' : meets(TIER.top) ? 'top' : meets(TIER.good) ? 'good' : S.reviews.filter(v => v.expertId === e.id && !v.noshow).length < TIER.good.jobs ? 'fresh' : 'none';
+  return { id, rank: TIER_RANK[id], done, missed, rated: rated.length, avg };
+}
+const isGood = e => ['good', 'top'].includes(tierOf(e).id);
+const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function tierTag(e) {
+  const id = tierOf(e).id;
+  return id === 'top' || id === 'good' ? h('span', { class: 'tag tier-' + id, text: t('tier.' + id) }) : id === 'fresh' ? h('span', { class: 'tag', text: t('tier.fresh') }) : null;
+}
+
 function expertNode(e, extra) {
   extra = extra || {};
   const c = checksOf(e), p = proofOf(e) || {};
@@ -1478,20 +1571,25 @@ function expertNode(e, extra) {
   const speaks = langsOf(e).map(l => LANG_NAME[l] || l).join(' · ');
   /* the numbers a reader can look up themselves, and what customers connected here said afterwards */
   const nums = verified ? [c.abn && hasNum(e.abn) ? 'ABN ' + abnText(e.abn) : '', c.licence && hasNum(e.licence) ? t('f.licence') + ' ' + str(e.licence, 60) : ''].filter(Boolean).join('  ·  ') : '';
-  const jobs = S.reviews.filter(v => v.expertId === e.id), rated = jobs.filter(v => v.rating > 0);
+  const all = S.reviews.filter(v => v.expertId === e.id), jobs = all.filter(v => !v.noshow), missed = all.length - jobs.length, rated = jobs.filter(v => v.rating > 0);
   const voice = jobs.filter(v => v.text).sort((a, b) => b.at - a.at)[0];
-  const proof = jobs.length ? h('div', { class: 'proof' },
+  const listed = rated.slice().sort((a, b) => b.at - a.at);
+  const proof = all.length ? h('div', { class: 'proof' },
     h('p', { class: 'proof-line' },
+      rated.length ? h('b', { class: 'stars', 'aria-hidden': 'true', text: '★' }) : null,
       h('b', { text: t('proof.done').replace('{n}', String(jobs.length)) }),
       rated.length ? h('span', { text: t('proof.rating').replace('{r}', (rated.reduce((a, v) => a + v.rating, 0) / rated.length).toFixed(1)).replace('{n}', String(rated.length)) }) : null,
+      missed ? h('span', { class: 'missed', text: t('proof.missed').replace('{n}', String(missed)) }) : null,
       jobs.some(v => v.sample) ? h('span', { class: 'tag', text: t('sample.tag') }) : null),
     voice ? h('blockquote', { text: voice.text }) : null,
-    voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null) : null;
+    voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null,
+    listed.length > 1 ? h('details', { class: 'all-reviews' }, h('summary', { text: t('proof.all').replace('{n}', String(listed.length)) }),
+      listed.map(v => h('p', null, h('span', { class: 'stars', role: 'img', 'aria-label': v.rating + ' / 5', text: stars(v.rating) }), ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')))) : null) : null;
   const body = h('div', { class: 'pro-body' },
     h('div', { class: 'pro-head' },
       h('h3', { text: str(e.name, 80) || '—' }),
       e.sample ? h('span', { class: 'tag', text: t('sample.tag') }) : null,
-      !verified ? h('span', { class: 'tag tag-warn', text: t('pending.tag') }) : null),
+      verified ? tierTag(e) : h('span', { class: 'tag tag-warn', text: t('pending.tag') })),
     h('p', { class: 'cat', text: arr(e.cats).map(id => catLabel(id)).filter(Boolean).join(', ') }),
     h('p', { class: 'meta', text: [where, speaks].filter(Boolean).join('  ·  ') }),
     str(e.intro) ? h('p', { class: 'intro', text: str(e.intro) }) : null,
@@ -1524,10 +1622,12 @@ function findMatches(cat, area) {
     .filter(e => !def.reg || checksOf(e).licence)
     .map(judge)
     .filter(m => !area || m.areaHit || m.anyArea)
-    .sort((a, b) => b.score - a.score || String(a.e.name).localeCompare(String(b.e.name)));
+    .sort((a, b) => (tierOf(a.e).rank ? 0 : 1) - (tierOf(b.e).rank ? 0 : 1) || b.score - a.score || tierOf(b.e).rank - tierOf(a.e).rank || String(a.e.name).localeCompare(String(b.e.name)));
   const pin = pinnedExpert();
   if (pin) found = [judge(pin), ...found.filter(m => m.e.id !== pin.id)];
-  return found.slice(0, 3);
+  /* the third place goes to a newcomer when none made it, or nobody new could ever earn a review */
+  const fresh = m => tierOf(m.e).id === 'fresh', next = found.slice(3).find(fresh);
+  return found.length > 3 && next && !found.slice(0, 3).some(fresh) ? [found[0], found[1], next] : found.slice(0, 3);
 }
 
 function renderMatches() {
@@ -1565,13 +1665,15 @@ function renderExperts() {
   $('view-experts').querySelector('h1').textContent = t($('ex-lang').value === S.lang ? 'ex.title' : 'ex.titleAny');
   if (list.contains(document.activeElement) && document.activeElement.closest('.report')) return;
   const cat = $('ex-cat').value, area = $('ex-area').value, only = $('ex-verified').checked;
+  $('ex-good-wrap').hidden = !S.experts.some(e => inPlace(e) && isPublic(e) && isGood(e));
+  const best = !$('ex-good-wrap').hidden && $('ex-good').checked;
   const shown = S.experts
     .filter(e => inPlace(e) && (!$('ex-lang').value || langsOf(e).includes($('ex-lang').value)) && e.status !== 'rejected')
     .filter(e => !q || [str(e.name, 80), str(e.intro), arr(e.cats).map(id => catLabel(id)).join(' ')].join(' ').toLowerCase().includes(q))
-    .filter(e => (only ? isPublic(e) : true))
+    .filter(e => (only ? isPublic(e) : true) && (!best || (isPublic(e) && isGood(e))))
     .filter(e => !cat || arr(e.cats).includes(cat))
     .filter(e => !area || arr(e.areas).includes(area) || arr(e.areas).includes('all'))
-    .sort((a, b) => (isPublic(a) ? 0 : 1) - (isPublic(b) ? 0 : 1) || String(a.name).localeCompare(String(b.name)));
+    .sort((a, b) => (isPublic(a) ? 0 : 1) - (isPublic(b) ? 0 : 1) || tierOf(b).rank - tierOf(a).rank || String(a.name).localeCompare(String(b.name)));
   const anySample = shown.some(e => e.sample);
   note.hidden = !anySample; note.textContent = anySample ? t('ex.sampleNote') : '';
   $('ex-count').textContent = shown.length ? t('ex.count').replace('{n}', String(shown.length)) : '';
@@ -1599,11 +1701,14 @@ function reportNode(e) {
     if (S.reportOpen !== e.id) { box.replaceChildren(btn); return; }
     const why = h('select', { id: 'rep-why-' + e.id }, REASONS.map(x => h('option', { value: x, text: t('r.' + x) })));
     const raw = h('textarea', { id: 'rep-raw-' + e.id, class: 'short', maxlength: '1000' });
+    const contact = h('input', { type: 'text', id: 'rep-contact-' + e.id, maxlength: '120', autocomplete: 'off' });
+    const relay = h('input', { type: 'checkbox', id: 'rep-relay-' + e.id });
     const send = h('button', { type: 'button', class: 'btn small', text: t('r.send') }), status = h('p', { class: 'status', role: 'status' });
     send.addEventListener('click', async () => {
       if (!db) { status.textContent = t('err.send'); return; }
+      if (relay.checked && !contact.value.trim()) { status.textContent = t('r.needContact'); contact.focus(); return; }
       send.disabled = true;
-      const record = { expertId: e.id, reason: why.value, raw: raw.value.trim().slice(0, 1000), lang: S.lang, createdAt: Date.now() };
+      const record = { contact: contact.value.trim().slice(0, 120), relay: relay.checked, expertId: e.id, reason: why.value, raw: raw.value.trim().slice(0, 1000), lang: S.lang, createdAt: Date.now() };
       try {
         if (HOSTED) await db.submit('submit_report', record); else await db.collection('reports').doc().set(record);
         S.reportOpen = ''; box.replaceChildren(h('p', { class: 'status ok', role: 'status', tabindex: '-1', text: t('r.done') })); box.firstChild.focus();
@@ -1611,7 +1716,10 @@ function reportNode(e) {
     });
     box.replaceChildren(btn, h('div', { class: 'details' },
       h('div', { class: 'field' }, h('label', { for: why.id, text: t('r.why') }), why),
-      h('div', { class: 'field' }, h('label', { for: raw.id, text: t('r.raw') + ' ' + t('optional') }), raw, h('p', { class: 'hint', text: t('n.rawHint') })),
+      h('div', { class: 'field' }, h('label', { for: raw.id, text: t('r.raw') + ' ' + t('optional') }), raw, h('p', { class: 'hint', text: t('r.rawHint') })),
+      h('div', { class: 'field' }, h('label', { for: contact.id, text: t('c.contact') + ' ' + t('optional') }), contact),
+      h('label', { class: 'check' }, relay, h('span', { text: t('r.relay') })),
+      h('p', { class: 'hint' }, t('h.short') + ' ', h('a', { href: '#help', text: t('h.link') })),
       h('div', { class: 'actions' }, send), status));
   };
   draw(); return box;
@@ -1670,6 +1778,7 @@ function renderGuide() {
   renderProgress();
 }
 function renderFaq() {
+  renderHelp();
   $('faq-list').replaceChildren(...FAQ.map(x => h('details', { class: 'fold' }, h('summary', { text: inLang(x.q, S.lang) }), h('p', { text: inLang(x.a, S.lang) }))));
 }
 
@@ -1962,6 +2071,22 @@ async function sendJoin(ev) {
   } catch (e) { setStatus('join-status', sendError(e), 'err'); }
   finally { btn.disabled = false; }
 }
+function drawStars() {
+  $('rv-stars').replaceChildren(...[1, 2, 3, 4, 5].map(n => h('label', null, h('input', { type: 'radio', name: 'rv-rating', value: String(n), 'aria-label': n + ' / 5' }), h('span', { 'aria-hidden': 'true', text: '★' }))));
+}
+const rvPick = name => (document.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
+async function sendReview(ev) {
+  ev.preventDefault();
+  const link = reviewLink(), outcome = rvPick('rv-outcome'), rating = Number(rvPick('rv-rating')) || 0, btn = $('btn-review');
+  if (!outcome || (outcome === 'done' && !rating)) { setStatus('review-status', t('rv.need'), 'err'); return; }
+  if (!link || !db) { setStatus('review-status', t('err.send'), 'err'); return; }
+  btn.disabled = true; setStatus('review-status', '');
+  try {
+    await db.submit('submit_review', { id: link.id, key: link.key, outcome, rating, text: $('rv-text').value.trim().slice(0, 300) });
+    $('review-form').hidden = true; $('review-done').hidden = false; $('review-done').querySelector('h3').focus();
+  } catch (e) { setStatus('review-status', e && e.code === 'link_closed' ? t('rv.closed') : sendError(e), 'err'); }
+  finally { btn.disabled = false; }
+}
 function renderJoin() { $('join-form').hidden = S.joined; $('join-done').hidden = !S.joined; }
 
 /* ---------- desk (operator, Korean) ---------- */
@@ -1996,7 +2121,7 @@ function handoverMessage(r, e, q) {
     q ? tIn(L, 'hand.quote') + ': ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') : null,
     tIn(L, 'msg.body') + ': ' + (str(r.summary, 500) || str(r.raw, 500)),
     str(r.code, 4) ? '\n' + tIn(L, 'visit.code') + ': ' + str(r.code, 4) + '\n' + tIn(L, 'visit.pro') : null,
-    '', tIn(L, 'hand.tail'),
+    '', tIn(L, 'hand.tail'), tIn(L, 'h.pro'),
   ].filter(x => x !== null).join('\n');
 }
 function armed(btn, label, run) {
@@ -2027,7 +2152,7 @@ function visitMessage(r, e, q) {
     c.abn && hasNum(e.abn) ? 'ABN ' + abnText(e.abn) : null,
     c.licence && hasNum(e.licence) ? tIn(L, 'f.licence') + ' ' + str(e.licence, 60) : null,
     q ? tIn(L, 'hand.quote') + ': ' + [q.price, q.when, q.note].filter(Boolean).join(' · ') : null,
-    '', tIn(L, 'visit.code') + ': ' + str(r.code, 4), tIn(L, 'visit.how'), '', tIn(L, 'visit.tail'),
+    '', tIn(L, 'visit.code') + ': ' + str(r.code, 4), tIn(L, 'visit.how'), '', tIn(L, 'visit.tail'), '', tIn(L, 'h.short'), HOSTED ? location.origin + location.pathname + '#help' : null,
   ].filter(x => x !== null).join('\n');
 }
 function requestItem(r) {
@@ -2104,15 +2229,28 @@ function requestItem(r) {
       : h('div', null, h('p', { class: 'hint', text: '적힌 연락처로 먼저 연락해 본인이 요청한 일이 맞는지 확인하세요. 확인해야 업체에 전달할 수 있습니다. 신분증은 요구하지 않습니다.' }), h('div', { class: 'actions' }, how)));
   const was = r.review && typeof r.review === 'object' ? r.review : null;
   const d = drafts[r.id] || (drafts[r.id] = { rating: was && was.rating ? String(was.rating) : '', text: was ? str(was.text, 300) : '' });
-  const rate = h('select', { id: 'rq-rate-' + r.id, 'aria-label': '평점' }, h('option', { value: '', text: '평점 없음' }), [5, 4, 3, 2, 1].map(n => h('option', { value: String(n), text: n + '점' })));
+  const own = !!was && was.by === 'customer', shown = S.reviews.find(v => v.id === r.id);
+  if (was && was.noshow && !own && !d.rating) d.rating = 'x';
+  const ask = h('button', { type: 'button', class: 'btn small', text: flash['ask' + r.id] ? '복사했습니다' : '고객에게 보낼 후기 링크 복사' });
+  ask.addEventListener('click', async () => {
+    const live = /^[0-9a-f]{32}$/.test(str(r.reviewKey, 40)) && r.reviewUntil > Date.now();
+    const key = live ? r.reviewKey : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+    const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko', msg = ['[findinlingo] ' + tIn(L, 'ask.head'), str(hired.name, 80), '', location.origin + location.pathname + '#review/' + r.id + '/' + key, '', tIn(L, 'ask.tail')].join('\n');
+    try { await navigator.clipboard.writeText(msg); flash['ask' + r.id] = true; setTimeout(() => { delete flash['ask' + r.id]; renderDesk(); }, 2000); }
+    catch (e) { copyBox.hidden = false; copyBox.value = msg; copyBox.focus(); copyBox.select(); if (live) return; }
+    if (!live) write(() => db.doc('requests/' + r.id).update({ reviewKey: key, reviewUntil: Date.now() + 14 * 864e5 }));
+  });
+  const release = h('button', { type: 'button', class: 'btn small', text: '후기 글 공개' });
+  release.addEventListener('click', () => write(() => db.doc('reviews/' + r.id).update({ text: str(was.text, 300) })));
+  const rate = h('select', { id: 'rq-rate-' + r.id, 'aria-label': '평점' }, h('option', { value: '', text: '평점 없음' }), [5, 4, 3, 2, 1].map(n => h('option', { value: String(n), text: n + '점' })), h('option', { value: 'x', text: '업체가 오지 않거나 취소함' }));
   rate.value = d.rating; rate.addEventListener('change', () => { d.rating = rate.value; });
   const words = h('input', { type: 'text', id: 'rq-review-' + r.id, maxlength: '300', 'aria-label': '고객이 남긴 후기', placeholder: '고객이 남긴 한 줄 후기 (선택)' });
   words.value = d.text; words.addEventListener('input', () => { d.text = words.value; });
   const doneBtn = h('button', { type: 'button', class: 'btn small ghost', text: was ? '후기 고쳐 저장' : '완료 처리' });
   doneBtn.addEventListener('click', () => write(async () => {
-    const rating = Number(d.rating) || 0, text = d.text.trim().slice(0, 300);
-    await db.doc('reviews/' + r.id).set({ expertId: hired.id, rating, text, cat: str(r.cat, 20), lang: str(r.lang, 12), at: Date.now(), sample: !!r.sample });
-    await db.doc('requests/' + r.id).update({ status: 'done', review: { rating, text } });
+    const rating = Number(d.rating) || 0, text = d.text.trim().slice(0, 300), noshow = d.rating === 'x';
+    await db.doc('reviews/' + r.id).set({ expertId: hired.id, rating, text, noshow, by: 'operator', cat: str(r.cat, 20), lang: str(r.lang, 12), at: Date.now(), sample: !!r.sample });
+    await db.doc('requests/' + r.id).update(Object.assign({ review: { rating, text, noshow }, reviewKey: '' }, noshow ? {} : { status: 'done' }));
   }));
   const closing = h('div', { class: 'quotes' },
     h('h3', { text: '연결과 마무리' }),
@@ -2120,11 +2258,16 @@ function requestItem(r) {
     hired && !fit ? h('p', { class: 'hint', text: '이 업체는 확인이 만료되었거나 공개가 멈춰 있습니다. 다시 확인한 뒤 연결하세요.' }) : null,
     hired && str(r.code, 4) ? h('p', { class: 'hint' }, '방문 확인 번호 ', h('b', { text: str(r.code, 4) }), '. 업체와 고객에게 같은 번호가 전달됩니다.') : null,
     hired
-      ? h('div', { class: 'actions' }, rate, words, doneBtn)
+      ? h('div', null,
+        !was && HOSTED ? h('div', { class: 'actions' }, ask, h('span', { class: 'hint', text: r.reviewUntil > Date.now() && r.reviewKey ? dots(new Date(r.reviewUntil).toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' })) + '까지 쓸 수 있습니다.' : '링크는 14일 동안 한 번만 쓸 수 있습니다.' })) : null,
+        own ? null : h('p', { class: 'hint', text: '고객이 전화나 메신저로 말해 준 경우에만 아래에 대신 적으세요.' }),
+        own ? null : h('div', { class: 'actions' }, rate, words, doneBtn))
       : h('p', { class: 'hint', text: '고객이 견적을 고르면 여기서 그 전문가를 선택하세요. 고객 연락처는 그 전문가에게만 전달합니다.' }),
     hired ? h('p', { class: 'hint', text: '완료 처리한 요청만 그 전문가의 완료 건수와 후기로 공개됩니다. 후기는 고객이 한 말만 적어 주세요.' }) : null,
-    was ? h('p', { class: 'hint' }, '저장된 후기: ' + (was.rating ? was.rating + '점 ' : '평점 없음 ') + (str(was.text, 300) ? '“' + str(was.text, 300) + '” ' : ''),
-      quietDelete(async () => { await db.doc('reviews/' + r.id).delete(); await db.doc('requests/' + r.id).update({ review: null }); delete drafts[r.id]; })) : null);
+    was ? h('p', { class: 'hint' }, (own ? '고객이 직접 남긴 후기: ' : '저장된 후기: ') + (was.noshow ? '업체가 오지 않거나 취소함 ' : was.rating ? was.rating + '점 ' : '평점 없음 ') + (str(was.text, 300) ? '“' + str(was.text, 300) + '” ' : ''),
+      quietDelete(async () => { await db.doc('reviews/' + r.id).delete(); await db.doc('requests/' + r.id).update({ review: null }); delete drafts[r.id]; })) : null,
+    own && str(was.text) && shown && !shown.text ? h('div', { class: 'actions' }, release, h('span', { class: 'hint', text: '별점은 이미 반영되었습니다. 글은 이름, 연락처, 욕설이 없는지만 보고 공개하세요.' })) : null,
+    was ? h('p', { class: 'hint', text: '점수가 낮다는 이유로 후기를 지우거나 숨기지 마세요. 가짜이거나 개인정보가 있을 때만 지웁니다.' }) : null);
   const korean = str(r.summaryOp || r.summary, 500);
   return h('div', { class: 'item' },
     h('div', { class: 'item-head' },
@@ -2247,6 +2390,15 @@ function vetForm(e) {
   box.addEventListener('toggle', () => { S.vetOpen[e.id] = box.open; });
   return box;
 }
+const TIER_KO = { top: '최우수', good: '우수', none: '일반', fresh: '새 업체', care: '개선 필요' };
+function tierLine(e) {
+  const x = tierOf(e), goal = x.id === 'top' ? null : x.id === 'good' ? ['최우수', TIER.top] : ['우수', TIER.good];
+  return h('div', null,
+    h('div', { class: 'kv' }, h('span', null, h('b', { text: '등급' }), h('span', { class: 'tag' + (x.id === 'care' ? ' tag-warn' : ''), text: TIER_KO[x.id] })),
+      kv('최근 12개월', '완료 ' + x.done + '건 · ' + (x.rated ? '평점 ' + x.avg.toFixed(1) + ' (' + x.rated + '개)' : '평점 없음') + ' · 약속 어김 ' + x.missed + '건'),
+      kv('다음 등급', goal ? goal[0] + ': 별점 후기 ' + goal[1].jobs + '개, 평점 ' + goal[1].avg + ' 이상, 약속 어김 3% 이하' : '')),
+    x.id === 'care' ? h('p', { class: 'hint', text: '연결 순서가 맨 뒤로 갑니다. 업체에 이유를 알리고 고칠 기회를 준 뒤, 나아지지 않으면 공개를 멈추세요.' }) : null);
+}
 function expertItem(e) {
   const lack = lacking(e);
   const setState = (status, label, primary) => {
@@ -2266,6 +2418,7 @@ function expertItem(e) {
       kv('ABN', str(e.abn, 20)), kv('면허', str(e.licence, 60)), kv('보험', e.insured ? '가입했다고 함' : ''),
       kv('연락처', str((S.contacts[e.id] || {}).contact, 120))),
     vetLine(e),
+    e.status === 'verified' ? tierLine(e) : null,
     lack.length && e.status !== 'rejected' ? h('p', { class: 'hint', text: '공개하려면 더 필요한 확인: ' + lack.join(', ') }) : null,
     vetForm(e),
     h('div', { class: 'actions' },
@@ -2300,13 +2453,50 @@ function needItem(n) {
     h('div', { class: 'kv' }, kv('문제', arr(n.pains).map(p => tIn('ko', 'n.p.' + p)).join(', ')), kv('결과', OUTCOMES.includes(n.outcome) ? tIn('ko', 'n.o.' + n.outcome) : ''), kv('지역', areaLabel(n.area, 'ko'))),
     h('div', { class: 'actions' }, quietDelete(() => db.doc('needs/' + n.id).delete())));
 }
+/* the desk passes words between the two sides and points to the official office. It never decides who is right. */
+const CASE_STEPS = [['new', '접수'], ['asked', '업체에 물음'], ['told', '고객에게 답변 전달'], ['official', '공식 창구 안내'], ['closed', '종료']];
+const proLang = e => arr(e && e.langs).find(x => UI_LANGS.includes(x)) || 'ko';
+const helpUrl = () => (HOSTED ? location.origin + location.pathname + '#help' : null);
+function askPro(r, e) {
+  const L = proLang(e), by = new Date(Date.now() + 7 * 864e5).toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
+  return ['[findinlingo] ' + tIn(L, 'd.proHead'), tIn(L, 'r.why') + ' ' + tIn(L, 'r.' + r.reason), str(r.relayText, 1000), '', tIn(L, 'd.proAsk').replace('{date}', by), tIn(L, 'd.neutral')].filter(x => x !== undefined && x !== null).join('\n');
+}
+function tellCustomer(r, e) {
+  const L = UI_LANGS.includes(r.lang) ? r.lang : 'ko', ans = str(r.answer, 1000).trim();
+  return ['[findinlingo] ' + tIn(L, 'd.cusHead'), str(e.name, 80), '', ans ? tIn(L, 'd.cusAns') + '\n' + ans : tIn(L, 'd.cusNone'), '', tIn(L, 'd.cusNext'), tIn(L, 'd.neutral'), helpUrl()].filter(x => x !== null).join('\n');
+}
 function reportItem(r) {
-  const e = S.experts.find(x => x.id === r.expertId);
+  const e = S.experts.find(x => x.id === r.expertId), step = CASE_STEPS.some(x => x[0] === r.step) ? r.step : 'new';
+  const key = 'rep' + r.id, d = drafts[key] || (drafts[key] = { say: str(r.relayText, 1000) || str(r.raw, 1000), ans: str(r.answer, 1000) });
+  const save = patch => write(() => db.doc('reports/' + r.id).update(patch));
+  const say = h('textarea', { id: 'rep-say-' + r.id, class: 'short', maxlength: '1000' }), ans = h('textarea', { id: 'rep-ans-' + r.id, class: 'short', maxlength: '1000' });
+  say.value = d.say; ans.value = d.ans;
+  say.addEventListener('input', () => { d.say = say.value; }); ans.addEventListener('input', () => { d.ans = ans.value; });
+  const out = h('textarea', { class: 'short', readonly: 'readonly', hidden: 'hidden', 'aria-label': '복사할 메시지' });
+  const copy = (label, make, patch) => {
+    const b = h('button', { type: 'button', class: 'btn small', text: label });
+    b.addEventListener('click', async () => {
+      const p = patch(), msg = make(Object.assign({}, r, p));
+      try { await navigator.clipboard.writeText(msg); } catch (err) { out.hidden = false; out.value = msg; out.focus(); out.select(); return; }
+      b.textContent = '복사했습니다'; setTimeout(() => save(p), 900);
+    });
+    return b;
+  };
+  const move = h('select', { id: 'rep-step-' + r.id, 'aria-label': '진행 단계' }, CASE_STEPS.map(x => h('option', { value: x[0], text: x[1] })));
+  move.value = step; move.addEventListener('change', () => save({ step: move.value }));
   return h('div', { class: 'item' },
     h('div', { class: 'item-head' }, h('b', { text: e ? str(e.name, 80) : '지워진 업체' }), h('span', { class: 'tag tag-warn', text: REASONS.includes(r.reason) ? tIn('ko', 'r.' + r.reason) : '기타' }),
       r.createdAt ? h('time', { text: new Date(r.createdAt).toLocaleDateString('ko-KR') }) : null),
     str(r.raw) ? h('p', { class: 'raw', text: str(r.raw, 1000) }) : null,
-    h('div', { class: 'actions' }, quietDelete(() => db.doc('reports/' + r.id).delete())));
+    h('div', { class: 'kv' }, kv('연락처', str(r.contact, 120)), kv('업체에 전달', r.relay === true ? '동의함' : '동의하지 않음')),
+    r.reason === 'review' ? h('p', { class: 'hint', text: '후기 이의는 명예훼손 문제가 될 수 있습니다. 받은 날부터 7일 안에 살펴보고, 어렵거나 법적 요구가 있으면 변호사에게 물어보세요.' }) : null,
+    e && r.relay === true ? h('div', { class: 'case' },
+      h('div', { class: 'field' }, h('label', { for: say.id, text: '업체에 전할 내용 (이름, 연락처, 주소는 지우기)' }), say),
+      h('div', { class: 'actions' }, copy('업체에 보낼 문의 복사', x => askPro(x, e), () => ({ relayText: say.value.trim(), step: 'asked' }))),
+      h('div', { class: 'field' }, h('label', { for: ans.id, text: '업체의 답변 (받은 그대로)' }), ans),
+      h('div', { class: 'actions' }, copy('고객에게 보낼 안내 복사', x => tellCustomer(x, e), () => ({ answer: ans.value.trim(), step: 'told' }))), out,
+      h('p', { class: 'hint', text: '말을 전하고 공식 창구를 알려 주는 데까지만 하세요. 누가 옳은지, 얼마를 물어야 하는지 말하거나 환불을 약속하지 마세요.' })) : h('p', { class: 'hint', text: '전달에 동의하지 않은 신고입니다. 업체에 알리지 말고 확인 기록을 다시 살피는 데만 쓰세요.' }),
+    h('div', { class: 'actions' }, move, quietDelete(() => db.doc('reports/' + r.id).delete())));
 }
 /* the desk repaints a moment after the data changes, once focus has settled on the next field */
 let deskTimer = 0;
@@ -2388,9 +2578,11 @@ function setLang(l) {
   ['req-status', 'send-status', 'join-status', 'need-status'].forEach(id => setStatus(id, ''));
   applyLang(); snap();
 }
-const VIEWS = ['request', 'guide', 'experts', 'join', 'desk'];
+const VIEWS = ['request', 'guide', 'experts', 'join', 'desk', 'review', 'help'];
+const reviewLink = () => { const m = /^#review\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
 function route(moved) {
   let v = location.hash.replace('#', '');
+  v = reviewLink() ? 'review' : v === 'review' ? 'request' : v;
   if (!VIEWS.includes(v) || (v === 'desk' && S.canWrite === false && !HOSTED)) v = 'request';
   VIEWS.forEach(name => { $('view-' + name).hidden = name !== v; });
   document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2511,7 +2703,7 @@ async function initData() {
   db.collection('requests').onSnapshot(s => { S.requests = rows(s); renderDesk(); }, () => {});
   /* one record per job finished through the desk: the only source of the counts and reviews on a profile */
   db.collection('reviews').onSnapshot(s => {
-    S.reviews = rows(s).map(v => ({ id: v.id, expertId: str(v.expertId, 80), rating: Math.max(0, Math.min(5, Number(v.rating) || 0)), text: str(v.text, 300).trim(), cat: str(v.cat, 20), at: Number(v.at) || 0, sample: !!v.sample }));
+    S.reviews = rows(s).map(v => ({ id: v.id, expertId: str(v.expertId, 80), rating: Math.max(0, Math.min(5, Number(v.rating) || 0)), text: str(v.text, 300).trim(), noshow: v.noshow === true, cat: str(v.cat, 20), at: Number(v.at) || 0, sample: !!v.sample }));
     renderExperts(); renderMatches(); renderDesk();
   }, () => {});
   db.collection('expertContacts').onSnapshot(s => {
@@ -2542,13 +2734,15 @@ $('req-form').addEventListener('submit', ev => {
 $('btn-details').addEventListener('click', () => { openDetails(!S.open); snap(); });
 $('btn-again').addEventListener('click', () => { S.sent = false; renderRequestCard(); snap(); $('req-text').focus(); });
 $('join-form').addEventListener('submit', sendJoin);
+drawStars(); $('review-form').addEventListener('submit', sendReview);
+$('review-form').addEventListener('change', () => { $('rv-stars-box').hidden = rvPick('rv-outcome') !== 'done'; });
 $('btn-join-again').addEventListener('click', () => { S.joined = false; renderJoin(); $('j-name').focus(); });
 [['req-cat', 'cat'], ['req-area', 'area'], ['req-when', 'when'], ['req-budget', 'budget']].forEach(([id, key]) => $(id).addEventListener('change', () => {
   delete S.aiFilled[key]; S.picked = null; renderQuick(); renderSummary(); renderMatches();
 }));
 $('step-3').addEventListener('focusin', () => { if (!S.inContact) { S.inContact = true; renderSteps(); } });
 ['step-1', 'step-2'].forEach(id => $(id).addEventListener('focusin', () => { if (S.inContact) { S.inContact = false; renderSteps(); } }));
-['ex-lang', 'ex-cat', 'ex-area', 'ex-verified'].forEach(id => $(id).addEventListener('change', renderExperts));
+['ex-lang', 'ex-cat', 'ex-area', 'ex-verified', 'ex-good'].forEach(id => $(id).addEventListener('change', renderExperts));
 $('ex-lang').addEventListener('change', () => { $('ex-lang').dataset.set = '1'; });
 $('ex-q').addEventListener('input', renderExperts);
 $('btn-clear-samples').addEventListener('click', ev => armed(ev.currentTarget, '한 번 더 누르면 모두 삭제', clearSamples));
