@@ -727,6 +727,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
             <div class="grid2">
               <div class="field"><label for="req-name" data-i18n="c.name">이름</label><input type="text" id="req-name" autocomplete="name" aria-describedby="err-req-name"><p class="ferr" id="err-req-name" hidden></p></div>
               <div class="field"><label for="req-contact" data-i18n="c.contact">카카오톡 ID 또는 전화번호</label><input type="text" id="req-contact" aria-describedby="err-req-contact"><p class="ferr" id="err-req-contact" hidden></p></div>
+              <div class="field" id="req-email-field" hidden><label for="req-email" data-i18n="c.email">이메일</label><input type="email" id="req-email" autocomplete="email" maxlength="120" aria-describedby="hint-req-email err-req-email"><p class="hint" id="hint-req-email" data-i18n="c.emailHint">확인 링크를 보냅니다. 이 링크를 눌러야 업체에 전달됩니다. 업체에는 알려 주지 않습니다.</p><p class="ferr" id="err-req-email" hidden></p></div>
             </div>
             <div>
               <label class="check"><input type="checkbox" id="req-consent" aria-describedby="err-req-consent"><span data-i18n="c.consent">요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다. 업체가 findinlingo에 이용료를 낼 수 있다는 점을 확인했습니다.</span></label>
@@ -742,7 +743,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
         <div class="done" id="req-done" hidden>
           <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h3 data-i18n="sent.title">요청이 접수되었습니다</h3>
-          <p data-i18n="sent.body">운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.</p>
+          <p id="sent-text" data-i18n="sent.body">운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.</p>
           <div id="my-job"></div>
           <button type="button" class="btn ghost" id="btn-again" data-i18n="btn.again">새 요청 쓰기</button>
         </div>
@@ -865,6 +866,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <label class="check"><input type="checkbox" id="j-ins"><span data-i18n="j.ins">배상책임보험에 가입되어 있습니다</span></label>
           <div class="field"><label for="j-intro"><span data-i18n="j.intro">소개</span> <span class="opt" data-i18n="optional">(선택)</span></label><textarea id="j-intro" data-i18n-ph="j.introPh" placeholder="하는 일, 경력, 강점을 두세 문장으로 적어 주세요."></textarea></div>
           <div class="field"><label for="j-contact" data-i18n="j.contact">연락처</label><input type="text" id="j-contact" aria-describedby="err-j-contact"><p class="ferr" id="err-j-contact" hidden></p></div>
+          <div class="field" id="j-email-field" hidden><label for="j-email" data-i18n="j.email">의뢰를 받을 이메일</label><input type="email" id="j-email" maxlength="120" aria-describedby="err-j-email"><p class="ferr" id="err-j-email" hidden></p></div>
           <div class="actions"><button type="submit" class="btn" id="btn-join" data-i18n="btn.join">등록 신청</button></div>
           <div class="status" id="join-status" role="status"></div>
         </form>
@@ -952,6 +954,16 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div class="desk-list" id="desk-reports"></div>
     <h2>요청</h2>
     <div class="seg" id="seg-requests" role="group" aria-label="요청 상태"></div>
+    <div id="desk-auto" class="card" hidden style="padding-top:var(--s4)">
+      <h2>자동화</h2>
+      <label class="check"><input type="checkbox" id="auto-on"><span>자동화 켜기: 고객은 이메일로 확인하고, 확인되면 맞는 업체 3곳에 자동으로 전달합니다.</span></label>
+      <label class="check"><input type="checkbox" id="auto-send"><span>메일 실제로 보내기: 끄면 아래 목록에만 쌓입니다.</span></label>
+      <p class="hint">켜기 전에 도메인, 메일 발송 서비스, 개인정보 안내문이 준비되어야 합니다. 업체 신원 영상통화와 분쟁은 계속 직접 합니다.</p>
+      <p class="status" id="auto-status" role="status"></p>
+      <div id="auto-missing"></div>
+      <h3>보낼 메일 (최근 30건)</h3>
+      <div id="auto-list"></div>
+    </div>
     <div id="desk-news"></div>
     <div class="desk-list" id="desk-requests"></div>
     <h2>전문가</h2>
@@ -1252,7 +1264,7 @@ const I18N = {
     'sample.tag': '예시', 'pending.tag': '확인 대기',
     'pin.label': '선택한 전문가', 'pin.remove': '선택 취소',
     'step3.title': '연락처를 남겨 주세요',
-    'c.name': '이름', 'c.contact': '카카오톡 ID 또는 전화번호',
+    'c.name': '이름', 'c.contact': '카카오톡 ID 또는 전화번호', 'c.email': '이메일', 'c.emailHint': '확인 링크를 보냅니다. 이 링크를 눌러야 업체에 전달됩니다. 업체에는 알려 주지 않습니다.', 'err.email': '이메일 주소를 확인해 주세요.', 'j.email': '의뢰를 받을 이메일', 'sent.auto': '보내 드린 이메일의 링크를 눌러야 의뢰가 확인되고 업체에 전달됩니다. 메일이 안 보이면 스팸함을 확인해 주세요.', 'jb.confirmed': '의뢰가 확인되었습니다. 맞는 업체에 전달했습니다. 견적이 오면 이메일로 알려 드립니다.',
     'c.consent': '요청 내용을 전문가에게 전달하고, 제가 고른 전문가에게만 연락처를 전달하는 데 동의합니다. 업체가 findinlingo에 이용료를 낼 수 있다는 점을 확인했습니다.',
     'btn.send': '요청 보내기', 'sent.title': '요청이 접수되었습니다',
     'sent.body': '운영자가 요청을 확인해 고르신 전문가에게 전달합니다. 견적이 모이면 한 장으로 정리해 남기신 연락처로 알려 드립니다.',
@@ -2230,7 +2242,9 @@ async function find() {
 }
 
 const jobUrl = (id, key) => location.origin + location.pathname + '#job/' + id + '/' + key;
+const MAIL = /^[^@\s<>",;]{1,64}@[a-z0-9.-]{1,100}\.[a-z]{2,24}$/i;
 function drawMyJob() {
+  $('sent-text').setAttribute('data-i18n', S.auto ? 'sent.auto' : 'sent.body'); $('sent-text').textContent = t(S.auto ? 'sent.auto' : 'sent.body');
   const m = S.myJob; if (!S.sent || !m || !m.id || !m.key) { $('my-job').replaceChildren(); return; }
   const url = jobUrl(m.id, m.key), b = h('button', { type: 'button', class: 'btn small ghost', text: t('jb.copy') }), st = h('p', { class: 'status', role: 'status' });
   b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); st.textContent = t('jb.copied'); } catch (e) { st.textContent = url; } });
@@ -2244,6 +2258,8 @@ async function sendRequest() {
   if (!cat) { openDetails(true); fieldError('req-cat', t('err.needCat')); }
   if (!name) fieldError('req-name', t('err.needName'));
   if (!contact) fieldError('req-contact', t('err.needContactOnly'));
+  const email = $('req-email').value.trim();
+  if (S.auto && !MAIL.test(email)) fieldError('req-email', t('err.email'));
   if (!$('req-consent').checked) fieldError('req-consent', t('err.needConsent'));
   if (focusFirstBad()) return;
   if (!db) { setStatus('send-status', t('err.save'), 'err'); return; }
@@ -2255,7 +2271,7 @@ async function sendRequest() {
       lang: S.lang, country: S.country, city: S.city, raw: raw.slice(0, 3000), cat, area: $('req-area').value,
       when: $('req-when').value.trim().slice(0, 80), budget: $('req-budget').value.trim().slice(0, 80),
       summary: a.summary || '', summaryOp: a.summaryOp || '', questions: a.questions || [], extra: extra.slice(0, 1000),
-      matches: (S.picked || []).slice(0, 3), name: name.slice(0, 80), contact: contact.slice(0, 120),
+      matches: (S.picked || []).slice(0, 3), name: name.slice(0, 80), contact: contact.slice(0, 120), email: S.auto ? email.slice(0, 120) : '',
       status: 'new', createdAt: Date.now(),
     };
     if (HOSTED) S.myJob = await db.submit('submit_request_link', record); else await db.collection('requests').doc().set(record);
@@ -2289,6 +2305,8 @@ async function sendJoin(ev) {
   if (!langs.length) fieldError('j-langs', t('err.j.langs'));
   if (abn && !/^\d{11}$/.test(abn)) fieldError('j-abn', t('err.abn'));
   if (!contact) fieldError('j-contact', t('err.needContactOnly'));
+  const jmail = $('j-email').value.trim();
+  if (S.auto && !MAIL.test(jmail)) fieldError('j-email', t('err.email'));
   if (firstBad && firstBad.id === 'j-langs') firstBad = $('j-lang-' + JOIN_LANGS[0]);
   if (focusFirstBad()) return;
   if (!db) { setStatus('join-status', t('err.save'), 'err'); return; }
@@ -2299,7 +2317,7 @@ async function sendJoin(ev) {
       insured: $('j-ins').checked, intro: $('j-intro').value.trim().slice(0, 400),
       status: 'pending', checks: { abn: false, licence: false, insurance: false }, createdAt: Date.now(),
     };
-    if (HOSTED) await db.submit('submit_expert', Object.assign({ contact: contact.slice(0, 120) }, record));
+    if (HOSTED) await db.submit('submit_expert', Object.assign({ contact: contact.slice(0, 120), email: S.auto ? jmail.slice(0, 120) : '' }, record));
     else {
       const ref = db.collection('experts').doc();
       await ref.set(record);
@@ -2313,10 +2331,16 @@ async function sendJoin(ev) {
 /* ---------- one private link each: the customer compares, asks and chooses; the business offers and reports progress ---------- */
 const JOB_ERR = ['no_contact', 'already_chosen', 'not_available', 'job_closed', 'link_closed', 'missing_fields'];
 async function jobCall(extra) { const L = jobLink(); return db.submit('job_link', Object.assign({ id: L.id, key: L.key }, extra)); }
+async function confirmByMail(L, j) {
+  if (!L.code || j.confirmed) return;
+  j.confirmed = true;
+  try { await jobCall({ act: 'confirm', code: L.code }); setTimeout(() => setStatus('job-status', t('jb.confirmed'), 'ok'), 0); } catch (e) { /* the view below says why */ }
+}
 async function openJob() {
   const L = jobLink(); if (!L || !db) return;
   if (!S.job || S.job.id !== L.id || S.job.key !== L.key) S.job = { id: L.id, key: L.key, data: null, err: '', draft: {} };
   const j = S.job;
+  await confirmByMail(L, j);
   try { const d = await jobCall({ act: 'view' }); if (S.job !== j) return; if (!j.data && LIVE_LANGS.includes(d.lang) && d.lang !== S.lang) { S.lang = d.lang; j.data = d; applyLang(); } j.data = d; j.err = ''; }
   catch (e) { j.err = e && JOB_ERR.includes(e.code) ? t('jb.e.' + e.code) : sendError(e); }
   renderJob();
@@ -2503,7 +2527,7 @@ function visitMessage(r, e, q) {
     '', tIn(L, 'visit.code') + ': ' + str(r.code, 4), tIn(L, 'visit.how'), '', tIn(L, 'visit.tail'), '', tIn(L, 'h.short'), HOSTED ? location.origin + location.pathname + '#help' : null,
   ].filter(x => x !== null).join('\n');
 }
-const NEWS = { offer: '견적을 보냈습니다. 고객에게 알리세요', decline: '이번에는 어렵다고 답했습니다', ask: '업체에 질문했습니다. 업체에 알리세요', answer: '질문에 답했습니다. 고객에게 알리세요', pick: '업체를 골랐습니다. 업체에 알리세요', cancel: '요청을 취소했습니다', date: '날짜 변경을 요청했습니다. 업체에 알리세요', dateok: '날짜 변경에 동의했습니다. 고객에게 알리세요', onway: '출발했다고 알렸습니다', redo: '다시 해 달라고 요청했습니다. 업체에 바로 알리세요', finished: '작업을 마쳤다고 알렸습니다. 후기를 부탁하세요', procancel: '일을 취소했습니다. 고객에게 바로 알리세요' };
+const NEWS = { confirm: '고객이 이메일로 확인했습니다', offer: '견적을 보냈습니다. 고객에게 알리세요', decline: '이번에는 어렵다고 답했습니다', ask: '업체에 질문했습니다. 업체에 알리세요', answer: '질문에 답했습니다. 고객에게 알리세요', pick: '업체를 골랐습니다. 업체에 알리세요', cancel: '요청을 취소했습니다', date: '날짜 변경을 요청했습니다. 업체에 알리세요', dateok: '날짜 변경에 동의했습니다. 고객에게 알리세요', onway: '출발했다고 알렸습니다', redo: '다시 해 달라고 요청했습니다. 업체에 바로 알리세요', finished: '작업을 마쳤다고 알렸습니다. 후기를 부탁하세요', procancel: '일을 취소했습니다. 고객에게 바로 알리세요' };
 function requestItem(r) {
   const known = r.verify && isDay(r.verify.at) ? r.verify : null;
   const names = arr(r.matches).map(id => (S.experts.find(e => e.id === id) || {}).name).filter(Boolean);
@@ -2898,6 +2922,7 @@ function reportItem(r) {
 let deskTimer = 0;
 function renderDesk() { clearTimeout(deskTimer); deskTimer = setTimeout(paintDesk, 40); }
 function paintDesk() {
+  drawMissing();
   const rq = $('desk-requests'), ex = $('desk-experts');
   const rqGroup = r => (RQ_GROUPS.find(g => g[2].includes(r.status)) || RQ_GROUPS[0])[0];
   const exGroup = e => (EX_GROUPS.some(g => g[0] === e.status) ? e.status : 'pending');
@@ -2978,7 +3003,7 @@ function setLang(l) {
   applyLang(); snap();
 }
 const VIEWS = ['request', 'guide', 'experts', 'join', 'desk', 'review', 'help', 'job'];
-const jobLink = () => { const m = /^#job\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
+const jobLink = () => { const m = /^#job\/([\w-]{1,80})\/([0-9a-f]{32})(?:\/([0-9a-f]{32}))?$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2], code: m[3] || '' } : null; };
 const reviewLink = () => { const m = /^#review\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
 function route(moved) {
   let v = location.hash.replace('#', '');
@@ -3040,6 +3065,7 @@ async function checkOperator() {
   }
   const changed = S.canWrite !== op; S.canWrite = op; paintGate();
   if (changed && db && db.reload) await db.reload();
+  if (changed) await loadAuto();
   return op;
 }
 async function submitLogin(ev) {
@@ -3073,13 +3099,50 @@ async function initHosted() {
   $('login-form').addEventListener('submit', submitLogin);
   $('btn-setup-toggle').addEventListener('click', () => { setupMode = !setupMode; clearErrors($('login-form')); setStatus('login-status', ''); paintGate(); $(setupMode ? 'op-code' : 'op-email').focus(); });
   $('btn-logout').addEventListener('click', async () => { supa.signOut(); await checkOperator(); route(true); });
+  $('auto-on').addEventListener('change', e => setAuto({ p_auto: e.target.checked, p_send: null }));
+  $('auto-send').addEventListener('change', e => setAuto({ p_auto: null, p_send: e.target.checked }));
   supa.open('/rest/v1/rpc/setup_open', { method: 'POST', body: {} }).then(open => { $('btn-setup-toggle').hidden = open !== true; }, () => {});
   await checkOperator();
+  await loadAuto();
   /* no live channel here: operators see new requests on a short timer and whenever they come back to the tab */
-  const refresh = () => { if (S.canWrite && document.visibilityState === 'visible') db.reload(); };
+  const refresh = () => { if (S.canWrite && document.visibilityState === 'visible') { db.reload(); if (!document.querySelector('#desk-auto input:focus, #desk-auto details[open]')) loadAuto(); } };
   setInterval(refresh, 30000); setInterval(tickToday, 15000);
   document.addEventListener('visibilitychange', refresh); document.addEventListener('visibilitychange', refreshJob);
   if (jobLink()) openJob();
+}
+async function loadAuto() {
+  try { S.auto = (await supa.call('/rest/v1/rpc/auto_state', { method: 'POST', body: {} })) || {}; } catch (e) { S.auto = null; }
+  const on = !!(S.auto && S.auto.auto);
+  S.autoState = S.auto; S.auto = on;
+  $('req-email-field').hidden = !on; $('j-email-field').hidden = !on;
+  drawAuto();
+}
+let outRows = [];
+const MAIL_KINDS = { verify: '고객 확인', lead: '업체에 새 의뢰', quote: '견적 도착', chosen: '업체 선택됨', connected: '연결', change: '변경·취소', review: '후기 요청', remind: '다시 알림', nomatch: '맞는 업체 없음', noquote: '견적 없음' };
+const MAIL_STATE = { queued: '보내기 전', sending: '보내는 중', sent: '보냄', failed: '실패' };
+async function setAuto(body) {
+  try { await supa.call('/rest/v1/rpc/set_automation', { method: 'POST', body }); setStatus('auto-status', '저장했습니다.', 'ok'); }
+  catch (e) { setStatus('auto-status', '저장하지 못했습니다. 다시 로그인해 보세요.', 'err'); }
+  await loadAuto();
+}
+async function drawAuto() {
+  const box = $('desk-auto'); if (!box) return;
+  box.hidden = !(HOSTED && S.canWrite); if (box.hidden) return;
+  const a = S.autoState || {};
+  $('auto-on').checked = !!a.auto; $('auto-send').checked = !!a.send;
+  try { outRows = await supa.call('/rest/v1/outbox?select=id,data&order=created_at.desc&limit=30') || []; } catch (e) { outRows = []; }
+  $('auto-list').replaceChildren(...(outRows.length ? outRows.map(x => { const d = x.data || {}; return h('details', { class: 'hint' },
+    h('summary', { text: (MAIL_STATE[d.status] || d.status) + ' · ' + (MAIL_KINDS[d.kind] || d.kind) + ' · ' + str(d.to, 80) }),
+    h('p', { text: str(d.subject, 120) }), h('p', { text: str(d.body, 600) })); }) : [h('p', { class: 'hint', text: '대기 중인 메일이 없습니다.' })]));
+  drawMissing();
+}
+function drawMissing() {
+  if (!HOSTED || !S.canWrite || document.querySelector('#auto-missing input:focus')) return;
+  const missing = S.experts.filter(e => e.status === 'verified' && !(S.contacts[e.id] || {}).email);
+  $('auto-missing').replaceChildren(...(missing.length ? [h('p', { class: 'hint', text: '이메일이 없어 자동 전달을 받지 못하는 업체 ' + missing.length + '곳' }), ...missing.slice(0, 20).map(e => {
+    const inp = h('input', { type: 'email', id: 'mail-' + e.id, maxlength: '120', 'aria-label': str(e.name, 40) + ' 이메일' }), b = h('button', { type: 'button', class: 'btn small ghost', text: '저장' });
+    b.addEventListener('click', () => { const v = inp.value.trim(); if (!MAIL.test(v)) { setStatus('auto-status', '이메일 주소를 확인해 주세요.', 'err'); return; } write(() => db.doc('expertContacts/' + e.id).update({ email: v })); });
+    return h('div', { class: 'field' }, h('label', { for: inp.id, text: str(e.name, 60) }), inp, b); })] : []));
 }
 async function initData() {
   const c = window.claude;
