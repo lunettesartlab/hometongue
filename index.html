@@ -944,7 +944,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div id="desk-body">
     <div class="status" id="desk-status" role="status"></div>
     <h2>분야</h2>
-    <p class="hint">접수 가능으로 바꾼 분야만 이름과 연락처를 받습니다. 여는 기준(제안)은 불편 사례 10건과 검증된 업체 3곳입니다. 실제로 열기 전에 개인정보 안내문, 상담 담당자, 업종별 이용료 규정을 먼저 확인하세요. 집 구하기, 중고 거래, 일자리, 재능 나눔, 모임, 노인 돌봄, 의료, 기타는 조사와 공식 안내만 합니다.</p>
+    <p class="hint">접수 가능으로 바꾼 분야만 이름과 연락처를 받습니다. 여는 기준(제안)은 불편 사례 10건과 검증된 업체 3곳입니다. 전기, 배관, 가스, 에어컨은 금액과 관계없이 광고에도 면허가 필요하니 변호사 확인 전에는 열지 마세요. 실제로 열기 전에 개인정보 안내문, 상담 담당자, 업종별 이용료 규정을 먼저 확인하세요. 집 구하기, 중고 거래, 일자리, 재능 나눔, 모임, 노인 돌봄, 의료, 기타는 조사와 공식 안내만 합니다.</p>
     <div class="desk-list" id="desk-cats"></div>
     <h2>불편 기록</h2>
     <div class="desk-list" id="desk-needs"></div>
@@ -995,9 +995,10 @@ const JOIN_LANGS = ['ko', 'zh', 'yue', 'vi', 'en', 'ar', 'hi'];
 /* the service opens country by country, city by city; every record carries its place */
 const COUNTRIES = {
   au: { live: true, name: { ko: '호주', zh: '澳洲', vi: 'Úc' }, cities: { sydney: { ko: '시드니', zh: '悉尼', vi: 'Sydney' } } },
+  kr: { live: false, name: { ko: '한국', zh: '韩国', vi: 'Hàn Quốc' }, cities: {} },
+  jp: { live: false, name: { ko: '일본', zh: '日本', vi: 'Nhật Bản' }, cities: {} },
   ca: { live: false, name: { ko: '캐나다', zh: '加拿大', vi: 'Canada' }, cities: {} },
   us: { live: false, name: { ko: '미국', zh: '美国', vi: 'Mỹ' }, cities: {} },
-  kr: { live: false, name: { ko: '한국', zh: '韩国', vi: 'Hàn Quốc' }, cities: {} },
 };
 
 const CATS = [
@@ -1091,6 +1092,15 @@ const GUIDE = [
     t: { ko: '수리·공사를 맡기기 전 면허 조회', zh: '请人维修前先查执照', vi: 'Tra giấy phép trước khi thuê thợ' },
     d: { ko: '전기, 배관, 가스 작업은 면허가 필요합니다. 업체가 준 번호를 공식 사이트에서 직접 조회하세요.', zh: '电工、水管和燃气工程需要执照。请在官方网站查询对方提供的号码。', vi: 'Việc về điện, ống nước và gas cần có giấy phép. Hãy tự tra số giấy phép trên trang chính thức.' },
     w: { ko: '일을 시작하기 전에 금액과 범위를 글로 받으세요.', zh: '开工前请取得书面的价格和工作范围。', vi: 'Hãy nhận báo giá và phạm vi công việc bằng văn bản trước khi bắt đầu.' } },
+  { id: 'leave', stage: 'three', cat: 'clean', src: 'NSW Government', url: 'https://www.nsw.gov.au/housing-and-construction/renting-a-place-to-live/getting-your-bond-back',
+    t: { ko: '이사 나갈 때 본드 돌려받기', zh: '退租时取回押金', vi: 'Lấy lại tiền cọc khi trả nhà' },
+    d: { ko: '전문 청소가 꼭 필요한 것은 아닙니다. 입주 때 상태를 기준으로 적당히 깨끗하면 됩니다. 입주 상태 기록과 청소 뒤 사진, 영수증을 보관하세요.', zh: '不一定要请专业清洁。以入住时的状况为准，合理干净即可。请保存入住状况报告、打扫后的照片和收据。', vi: 'Không bắt buộc phải thuê dịch vụ dọn chuyên nghiệp. Nhà cần sạch ở mức hợp lý so với lúc dọn vào. Hãy giữ biên bản tình trạng nhà, ảnh sau khi dọn và hóa đơn.' },
+    w: { ko: '빈 양식이나 동의하지 않는 본드 신청서에는 서명하지 마세요.', zh: '不要在空白表格或您不同意的押金申请上签字。', vi: 'Đừng ký vào mẫu trống hoặc đơn xin tiền cọc mà bạn không đồng ý.' } },
+  { id: 'parent', stage: 'three', cat: 'aged', src: 'My Aged Care', url: 'https://www.myagedcare.gov.au/ko/korean',
+    u: { zh: 'https://www.myagedcare.gov.au/zh-hans/chinese-simplified', vi: 'https://www.myagedcare.gov.au/accessible-all' },
+    t: { ko: '부모님 돌봄 도움 알아보기', zh: '为父母了解养老服务', vi: 'Tìm hỗ trợ chăm sóc cha mẹ' },
+    d: { ko: '131 450에 전화해 "Korean"이라고 말하고, My Aged Care(1800 200 422)로 연결해 달라고 하세요. 정부 지원을 먼저 확인할 수 있습니다.', zh: '拨打 131 450，说“Mandarin”，请口译员接通 My Aged Care（1800 200 422）。可先了解政府支持。', vi: 'Gọi 131 450, nói "Vietnamese" và nhờ nối máy tới My Aged Care (1800 200 422). Hãy tìm hiểu hỗ trợ của chính phủ trước.' },
+    w: { ko: '돈을 내고 신청을 맡기기 전에 공식 창구에 먼저 물어보세요.', zh: '付费请人代办之前，请先咨询官方渠道。', vi: 'Hãy hỏi kênh chính thức trước khi trả tiền cho người làm hộ.' } },
   { id: 'scam', stage: 'three', cat: '', src: 'Scamwatch', url: 'https://www.scamwatch.gov.au/',
     t: { ko: '사기 전화와 문자 피하기', zh: '防范诈骗电话和短信', vi: 'Tránh cuộc gọi và tin nhắn lừa đảo' },
     d: { ko: '비자 취소나 체포를 들먹이며 돈을 재촉하면 끊으세요. 기관의 공식 번호를 직접 찾아 다시 전화하세요.', zh: '若有人以取消签证或逮捕相威胁并催促付款，请挂断，自行查找机构的官方号码再致电。', vi: 'Nếu ai đó dọa hủy thị thực hoặc bắt giữ để giục trả tiền, hãy cúp máy, rồi tự tìm số chính thức của cơ quan để gọi lại.' },
@@ -1207,7 +1217,7 @@ const I18N = {
     'match.order': '지역이 맞고 확인된 항목이 많은 순서입니다.',
     'after4.t': '고르신 전문가와 연결합니다', 'after4.d': '연락처는 고르신 전문가에게만 전달합니다. 일이 끝나면 어떠셨는지 여쭙니다.',
     'place.now': '지금 여는 곳', 'place.next': '다음 나라',
-    'proof.done': '이곳에서 완료 {n}건', 'proof.rating': '평점 {r} · 후기 {n}개',
+    'proof.pay': '업체가 이용료를 낼 수 있지만, 후기와 등급에는 영향을 주지 않습니다.', 'proof.done': '이곳에서 완료 {n}건', 'proof.rating': '평점 {r} · 후기 {n}개',
     'hand.head': '고객이 견적을 선택했습니다', 'hand.customer': '고객', 'hand.quote': '선택한 견적', 'hand.tail': '고객에게 직접 연락해 일정을 확정해 주세요.',
     'qm.head': '견적이 도착했습니다', 'qm.checked': '확인', 'qm.tail': '마음에 드는 곳을 알려 주시면 바로 연결해 드립니다.',
     'trust1': 'ABN과 면허는 공개 등록부에서, 보험은 증서로 확인합니다',
@@ -1329,7 +1339,7 @@ const I18N = {
     'match.order': '按地区匹配和已核实项目的多少排序。',
     'after4.t': '为您联系选定的专业人士', 'after4.d': '联系方式只提供给您选定的专业人士。完成后我们会询问您的评价。',
     'place.now': '现已开通', 'place.next': '即将开通的国家',
-    'proof.done': '通过本平台完成 {n} 单', 'proof.rating': '评分 {r} · {n} 条评价',
+    'proof.pay': '商家可能向我们支付使用费，但不影响评价和等级。', 'proof.done': '通过本平台完成 {n} 单', 'proof.rating': '评分 {r} · {n} 条评价',
     'hand.head': '客户已选定报价', 'hand.customer': '客户', 'hand.quote': '选定的报价', 'hand.tail': '请直接联系客户确认时间。',
     'qm.head': '报价到了', 'qm.checked': '已核实', 'qm.tail': '告诉我们您想选哪一家，我们马上为您联系。',
     'trust1': '在公开登记册上核实 ABN 和执照，保险凭证书核实',
@@ -1451,7 +1461,7 @@ const I18N = {
     'match.order': 'Xếp theo mức độ đúng khu vực và số mục đã được xác minh.',
     'after4.t': 'Kết nối với chuyên gia bạn chọn', 'after4.d': 'Thông tin liên hệ chỉ được chuyển cho chuyên gia bạn chọn. Khi xong việc, chúng tôi sẽ hỏi cảm nhận của bạn.',
     'place.now': 'Đang hoạt động', 'place.next': 'Quốc gia tiếp theo',
-    'proof.done': 'Đã hoàn thành {n} việc qua đây', 'proof.rating': 'Điểm {r} · {n} đánh giá',
+    'proof.pay': 'Doanh nghiệp có thể trả phí cho chúng tôi, nhưng điều đó không ảnh hưởng đến đánh giá và cấp bậc.', 'proof.done': 'Đã hoàn thành {n} việc qua đây', 'proof.rating': 'Điểm {r} · {n} đánh giá',
     'hand.head': 'Khách hàng đã chọn báo giá', 'hand.customer': 'Khách hàng', 'hand.quote': 'Báo giá đã chọn', 'hand.tail': 'Vui lòng liên hệ trực tiếp với khách để chốt lịch.',
     'qm.head': 'Đã có báo giá', 'qm.checked': 'Đã xác minh', 'qm.tail': 'Hãy cho chúng tôi biết bạn chọn nơi nào, chúng tôi sẽ kết nối ngay.',
     'trust1': 'Xác minh ABN và giấy phép trên sổ đăng ký công khai, bảo hiểm qua giấy chứng nhận',
@@ -1768,7 +1778,8 @@ function expertNode(e, extra) {
     voice ? h('blockquote', { text: voice.text }) : null,
     voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null,
     listed.length > 1 ? h('details', { class: 'all-reviews' }, h('summary', { text: t('proof.all').replace('{n}', String(listed.length)) }),
-      listed.map(v => h('p', null, h('span', { class: 'stars', role: 'img', 'aria-label': v.rating + ' / 5', text: stars(v.rating) }), ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')))) : null) : null;
+      listed.map(v => h('p', null, h('span', { class: 'stars', role: 'img', 'aria-label': v.rating + ' / 5', text: stars(v.rating) }), ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')))) : null,
+    h('p', { class: 'proof-src', text: t('proof.pay') })) : null;
   const body = h('div', { class: 'pro-body' },
     h('div', { class: 'pro-head' },
       h('h3', { text: str(e.name, 80) || '—' }),
@@ -1952,7 +1963,7 @@ function renderToday() {
   }));
   $('today-tips').replaceChildren(...[0, 1, 2].map(i => GUIDE[(n * 3 + i) % GUIDE.length]).map(g => h('article', { class: 'post' },
     h('span', { class: 'post-face', 'aria-hidden': 'true', text: g.src.slice(0, 1) }),
-    h('div', null, h('p', { class: 'post-src', text: t('td.from').replace('{s}', g.src) }), h('h4', { text: inLang(g.t, S.lang) }), h('p', { text: inLang(g.d, S.lang) }), h('a', { href: g.url, target: '_blank', rel: 'noopener', text: t('td.open') })))));
+    h('div', null, h('p', { class: 'post-src', text: t('td.from').replace('{s}', g.src) }), h('h4', { text: inLang(g.t, S.lang) }), h('p', { text: inLang(g.d, S.lang) }), h('a', { href: (g.u && g.u[S.lang]) || g.url, target: '_blank', rel: 'noopener', text: t('td.open') })))));
 }
 const TICKS = 'findinlingo.guide';
 let ticks = [];
@@ -1983,7 +1994,7 @@ function renderGuide() {
       if (stuck) stuck.addEventListener('click', () => askAbout(g.cat));
       card.append(h('h3', { text: inLang(g.t, S.lang) }), h('label', { class: 'g-tick' }, box, h('span', { text: t('g.done') })),
         h('p', { text: inLang(g.d, S.lang) }), h('p', { class: 'g-warn', text: inLang(g.w, S.lang) }),
-        h('div', { class: 'actions' }, h('a', { href: g.url, target: '_blank', rel: 'noopener', text: t('g.official') + ': ' + g.src }), stuck));
+        h('div', { class: 'actions' }, h('a', { href: (g.u && g.u[S.lang]) || g.url, target: '_blank', rel: 'noopener', text: t('g.official') + ': ' + g.src }), stuck));
       return card;
     })))));
   renderProgress();
