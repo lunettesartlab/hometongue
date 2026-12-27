@@ -715,7 +715,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <a href="#guide" data-view="guide" data-i18n="nav.guide">정착 안내</a>
       <a href="#experts" data-view="experts" data-i18n="nav.experts">전문가 둘러보기</a>
       <a href="#join" data-view="join" data-i18n="nav.join">전문가 등록</a>
-      <a href="#refer" data-view="refer" data-i18n="nav.refer">좋은 곳 알리기</a>
+      <a href="#refer" data-view="refer" data-i18n="nav.refer">숨은 보석 알리기</a>
       <a href="#desk" data-view="desk" id="nav-desk" class="nav-op">운영</a>
     </nav>
     <label class="langpick" id="langpick" hidden>
@@ -1102,59 +1102,103 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
   <!-- 좋은 곳 알리기 (추천) -->
   <section class="view" id="view-refer" hidden>
     <div class="page-head">
-      <h1 tabindex="-1" data-i18n="ref.title">내가 아는 좋은 곳 알리기</h1>
-      <p data-i18n="ref.sub">직접 경험한 좋은 업체나 전문가를 알려 주세요. 다른 분이 실제로 연결되면 혜택을 드립니다.</p>
+      <h1 tabindex="-1" data-i18n="ref.title">숨겨진 보석 알리기</h1>
+      <p data-i18n="ref.sub" style="font-size:1.05rem;line-height:1.6">혼자만 알고 있던 그 과외쌤, 그 회계사님, 그 청소 서비스.<br>알려 주시면, 혼자 알 때보다 더 좋은 혜택이 돌아옵니다.</p>
     </div>
+
     <div class="join">
-      <div class="card">
-        <!-- 혜택 안내 -->
-        <div class="ref-benefits" style="background:var(--soft);border-radius:12px;padding:var(--s4);margin-bottom:var(--s4)">
-          <h3 style="margin:0 0 var(--s2);color:var(--accent)" data-i18n="ref.whyT">알려 주면 돌아오는 혜택</h3>
-          <div style="display:grid;gap:var(--s2)">
-            <div style="display:flex;gap:var(--s2);align-items:start">
-              <span style="font-size:1.3rem">1</span>
-              <div><strong data-i18n="ref.b1t">내 요청 우선 처리</strong><br><small data-i18n="ref.b1">추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.</small></div>
-            </div>
-            <div style="display:flex;gap:var(--s2);align-items:start">
-              <span style="font-size:1.3rem">2</span>
-              <div><strong data-i18n="ref.b2t">추천인 크레딧</strong><br><small data-i18n="ref.b2">추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.</small></div>
-            </div>
-            <div style="display:flex;gap:var(--s2);align-items:start">
-              <span style="font-size:1.3rem">3</span>
-              <div><strong data-i18n="ref.b3t">커뮤니티 기여자 뱃지</strong><br><small data-i18n="ref.b3">추천 3건 이상이면 프로필에 '동네 길잡이' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.</small></div>
-            </div>
+      <!-- 왜 공유해야 하는가 — 핵심 메시지 -->
+      <div class="gem-why" style="background:linear-gradient(135deg,var(--soft),#FFF8EE);border-radius:16px;padding:var(--s4);margin-bottom:var(--s4);border:2px solid var(--egg)">
+        <h3 style="margin:0 0 var(--s3);color:var(--accent);font-size:1.15rem;text-align:center" data-i18n="ref.whyShare">나만 알면 1 &nbsp;×&nbsp; 알리면 10</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)">
+          <div style="background:rgba(255,255,255,.7);border-radius:12px;padding:var(--s3);text-align:center">
+            <div style="font-size:2rem;margin-bottom:.3rem">🤫</div>
+            <strong style="color:var(--muted)" data-i18n="ref.alone">혼자 알고 있으면</strong>
+            <ul style="text-align:left;padding-left:1rem;margin:.5rem 0 0;font-size:.88rem;color:var(--muted);list-style:disc">
+              <li data-i18n="ref.alone1">그 한 곳이 문 닫으면 끝</li>
+              <li data-i18n="ref.alone2">내 순서는 항상 똑같이</li>
+              <li data-i18n="ref.alone3">아무 보상 없음</li>
+            </ul>
           </div>
-          <p style="margin:var(--s2) 0 0;font-size:.85rem;color:var(--muted)" data-i18n="ref.compare">혼자 알고 계시면 언제나 그 한 곳뿐이지만, 알려 주시면 우선 처리 + 크레딧 + 뱃지가 쌓여 갈수록 좋은 서비스를 먼저 받으실 수 있습니다.</p>
+          <div style="background:rgba(231,165,80,.12);border-radius:12px;padding:var(--s3);text-align:center;border:1.5px solid var(--egg)">
+            <div style="font-size:2rem;margin-bottom:.3rem">💎</div>
+            <strong style="color:var(--accent)" data-i18n="ref.share">알려 주시면</strong>
+            <ul style="text-align:left;padding-left:1rem;margin:.5rem 0 0;font-size:.88rem;list-style:disc">
+              <li data-i18n="ref.share1"><strong>내 요청 최우선</strong> 처리</li>
+              <li data-i18n="ref.share2">성사마다 <strong>A$10 크레딧</strong></li>
+              <li data-i18n="ref.share3">3건 이상 → <strong>동네 길잡이</strong> 뱃지</li>
+              <li data-i18n="ref.share4">숨은 보석 주인도 <strong>고객이 찾아와</strong> 감사</li>
+            </ul>
+          </div>
         </div>
+        <p style="margin:var(--s3) 0 0;font-size:.85rem;text-align:center;color:var(--accent);font-weight:600" data-i18n="ref.punchline">알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.</p>
+      </div>
+
+      <!-- 추천 티어 카드 -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s4);text-align:center">
+        <div style="background:var(--soft);border-radius:12px;padding:var(--s3)">
+          <div style="font-size:1.4rem">🥚</div>
+          <strong style="font-size:.82rem" data-i18n="ref.tier1t">첫 추천</strong>
+          <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0" data-i18n="ref.tier1">내 의뢰 우선 처리 1회</p>
+        </div>
+        <div style="background:#FFF8EE;border-radius:12px;padding:var(--s3);border:1.5px solid var(--egg)">
+          <div style="font-size:1.4rem">🐣</div>
+          <strong style="font-size:.82rem" data-i18n="ref.tier2t">3건 달성</strong>
+          <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0" data-i18n="ref.tier2">동네 길잡이 뱃지 + 누적 크레딧</p>
+        </div>
+        <div style="background:var(--soft);border-radius:12px;padding:var(--s3)">
+          <div style="font-size:1.4rem">🐥</div>
+          <strong style="font-size:.82rem" data-i18n="ref.tier3t">10건 이상</strong>
+          <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0" data-i18n="ref.tier3">VIP 길잡이 + 월 구독 할인권</p>
+        </div>
+      </div>
+
+      <!-- 카테고리 바로가기 -->
+      <div style="margin-bottom:var(--s4)">
+        <p style="font-weight:600;margin:0 0 var(--s2);font-size:.95rem" data-i18n="ref.catHead">어떤 숨은 보석을 알고 계세요?</p>
+        <div class="gem-cats" style="display:flex;flex-wrap:wrap;gap:.5rem">
+          <button type="button" class="gem-cat-btn" data-gem="tutor" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">📚 과외·교육</button>
+          <button type="button" class="gem-cat-btn" data-gem="accounting" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">📊 회계·세무</button>
+          <button type="button" class="gem-cat-btn" data-gem="cleaning" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🧹 청소·생활</button>
+          <button type="button" class="gem-cat-btn" data-gem="health" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">💆 건강·웰빙</button>
+          <button type="button" class="gem-cat-btn" data-gem="repair" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🔧 수리·시공</button>
+          <button type="button" class="gem-cat-btn" data-gem="legal" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">⚖️ 법률·이민</button>
+          <button type="button" class="gem-cat-btn" data-gem="food" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🍳 맛집·케이터링</button>
+          <button type="button" class="gem-cat-btn" data-gem="other" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">✨ 기타</button>
+        </div>
+      </div>
+
+      <div class="card">
         <!-- 업체 추천 form -->
         <form id="refer-form" class="step" novalidate>
-          <div class="field"><label for="ref-name" data-i18n="ref.name">업체 또는 전문가 이름</label><input type="text" id="ref-name" required><p class="ferr" id="err-ref-name" hidden></p></div>
+          <div class="field"><label for="ref-name" data-i18n="ref.name">숨은 보석 이름 (업체·전문가·서비스)</label><input type="text" id="ref-name" required placeholder="예: 김쌤 수학 과외, ABC 청소"><p class="ferr" id="err-ref-name" hidden></p></div>
           <div class="grid2">
             <div class="field"><label for="ref-cat" data-i18n="ref.cat">분야</label><select id="ref-cat"></select></div>
             <div class="field"><label for="ref-area" data-i18n="ref.area">지역</label><select id="ref-state" aria-label="주(State)" style="margin-bottom:.5rem"></select>
               <select id="ref-area"></select></div>
           </div>
-          <div class="field"><label for="ref-contact" data-i18n="ref.contact">업체 연락처</label><input type="text" id="ref-contact" placeholder="전화, 카카오, 이메일 등" required><p class="ferr" id="err-ref-contact" hidden></p></div>
-          <div class="field"><label for="ref-why" data-i18n="ref.why">어떤 점이 좋았나요?</label><textarea id="ref-why" rows="2" placeholder="직접 이용한 경험을 한두 줄로 적어 주세요." required></textarea></div>
+          <div class="field"><label for="ref-contact" data-i18n="ref.contact">연락 방법 (아는 범위에서)</label><input type="text" id="ref-contact" placeholder="전화, 카카오, 인스타, 이메일 등"><p class="ferr" id="err-ref-contact" hidden></p></div>
+          <div class="field"><label for="ref-why" data-i18n="ref.why">왜 숨은 보석인가요?</label><textarea id="ref-why" rows="3" placeholder="'몇몇만 아는데 진짜 좋아요' — 그 이유를 한두 줄로 적어 주세요." required></textarea></div>
           <div class="field"><label for="ref-my" data-i18n="ref.my">내 연락처 (혜택 받을 곳)</label><input type="text" id="ref-my" placeholder="카카오 ID, 전화번호 또는 이메일" required><p class="ferr" id="err-ref-my" hidden></p></div>
-          <div class="actions"><button type="submit" class="btn" id="btn-refer" data-i18n="btn.refer">추천하기</button></div>
+          <div class="actions"><button type="submit" class="btn" id="btn-refer" data-i18n="btn.refer" style="width:100%;padding:.9rem;font-size:1rem">💎 숨은 보석 알리기</button></div>
           <p class="status" id="refer-status" role="status"></p>
         </form>
         <div class="done" id="refer-done" hidden>
           <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <h3 data-i18n="ref.sentTitle">추천이 접수되었습니다!</h3>
-          <p data-i18n="ref.sent">운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 혜택을 보내 드립니다.</p>
-          <button type="button" class="btn ghost" id="btn-refer-again" data-i18n="btn.referAgain">다른 곳도 추천하기</button>
+          <h3 data-i18n="ref.sentTitle">보석이 접수되었습니다! 💎</h3>
+          <p data-i18n="ref.sent">운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 크레딧과 우선 처리 혜택을 보내 드립니다.</p>
+          <button type="button" class="btn ghost" id="btn-refer-again" data-i18n="btn.referAgain">또 다른 보석 알리기</button>
         </div>
       </div>
+
       <!-- 업체 혜택 안내 -->
       <div class="ver-col" style="margin-top:var(--s4)">
-        <h3 data-i18n="ref.bizT">업체·전문가에게도 좋습니다</h3>
+        <h3 data-i18n="ref.bizT">숨은 보석으로 소개받는 업체·전문가</h3>
         <ul style="list-style:none;padding:0;display:grid;gap:var(--s2)">
-          <li style="display:flex;gap:var(--s2);align-items:start"><span style="font-size:1.1rem">🥚</span><span data-i18n="ref.biz0">베타 기간 중 가입하는 모든 업체 <strong>첫 3개월 구독료 무료</strong>. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="font-size:1.1rem">🥚</span><span data-i18n="ref.biz0">베타 기간 중 가입하는 모든 업체 <strong>첫 3개월 구독료 무료</strong>.</span></li>
           <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz1">고객이 직접 추천한 업체는 <strong>신뢰도 점수</strong>가 높아져 검색 상위에 노출됩니다.</span></li>
-          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz2">추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.</span></li>
-          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz3">추천 3건 이상 받은 업체는 <strong>'동네 추천'</strong> 뱃지를 달아 차별화할 수 있습니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz2">추천 경로 고객은 전환율이 3배. 광고비 없이 실제 고객이 옵니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz3">추천 3건 이상 받은 업체는 <strong>'숨은 보석'</strong> 뱃지를 달아 차별화.</span></li>
         </ul>
       </div>
     </div>
@@ -1517,8 +1561,9 @@ const I18N = {
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
     'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '호주에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '호주 연방 및 각 주 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
-    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '좋은 곳 알리기',
-    'ref.title': '내가 아는 좋은 곳 알리기', 'ref.sub': '직접 경험한 좋은 업체나 전문가를 알려 주세요. 다른 분이 실제로 연결되면 혜택을 드립니다.', 'ref.whyT': '알려 주면 돌아오는 혜택', 'ref.b1t': '내 요청 우선 처리', 'ref.b1': '추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.', 'ref.b2t': '추천인 크레딧', 'ref.b2': '추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.', 'ref.b3t': '커뮤니티 기여자 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.', 'ref.compare': '혼자 알고 계시면 언제나 그 한 곳뿐이지만, 알려 주시면 우선 처리 + 크레딧 + 뱃지가 쌓여 갈수록 좋은 서비스를 먼저 받으실 수 있습니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '추천하기', 'ref.sentTitle': '추천이 접수되었습니다!', 'ref.sent': '운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 혜택을 보내 드립니다.', 'btn.referAgain': '다른 곳도 추천하기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천받은 업체가 가입하면 첫 3개월 구독료 무료. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'동네 추천\' 뱃지를 달아 차별화할 수 있습니다.',
+    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '숨은 보석 알리기',
+    'ref.title': '숨겨진 보석 알리기', 'ref.sub': '혼자만 알고 있던 그 과외쌤, 그 회계사님, 그 청소 서비스. 알려 주시면, 혼자 알 때보다 더 좋은 혜택이 돌아옵니다.', 'ref.whyT': '나만 알면 1 × 알리면 10', 'ref.b1t': '내 요청 우선 처리', 'ref.b1': '추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.', 'ref.b2t': '추천인 크레딧', 'ref.b2': '추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.', 'ref.b3t': '커뮤니티 기여자 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.', 'ref.compare': '알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '💎 숨은 보석 알리기', 'ref.sentTitle': '보석이 접수되었습니다! 💎', 'ref.sent': '운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 크레딧과 우선 처리 혜택을 보내 드립니다.', 'btn.referAgain': '또 다른 보석 알리기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천받은 업체가 가입하면 첫 3개월 구독료 무료. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'동네 추천\' 뱃지를 달아 차별화할 수 있습니다.',
+    'ref.whyShare': '나만 알면 1 \u00a0×\u00a0 알리면 10', 'ref.alone': '혼자 알고 있으면', 'ref.alone1': '그 한 곳이 문 닫으면 끝', 'ref.alone2': '내 순서는 항상 똑같이', 'ref.alone3': '아무 보상 없음', 'ref.share': '알려 주시면', 'ref.share1': '내 요청 최우선 처리', 'ref.share2': '성사마다 A$10 크레딧', 'ref.share3': '3건 이상 → 동네 길잡이 뱃지', 'ref.share4': '숨은 보석 주인도 고객이 찾아와 감사', 'ref.punchline': '알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.', 'ref.tier1t': '첫 추천', 'ref.tier1': '내 의뢰 우선 처리 1회', 'ref.tier2t': '3건 달성', 'ref.tier2': '동네 길잡이 뱃지 + 누적 크레딧', 'ref.tier3t': '10건 이상', 'ref.tier3': 'VIP 길잡이 + 월 구독 할인권', 'ref.catHead': '어떤 숨은 보석을 알고 계세요?',
     'hero.a': '낯선 곳에서도,', 'hero.b': '내 말로 맡기면, 여기가 집이 됩니다.',
     'hero.sub': '아무것도 모르던 첫날의 막막함을 기억합니다. 필요한 일을 한 번만 적으세요. 우리말로 상담하는 확인된 전문가 최대 3곳의 견적을 한 장으로 정리해 드립니다.',
     'soon': '다음 언어',
