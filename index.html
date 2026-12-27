@@ -8,7 +8,17 @@
 <link rel="canonical" href="https://lunettesartlab.github.io/hometongue/">
 <meta name="claude:search" content="이민자가 사는 나라에서 필요한 서비스를 모국어로 찾게 돕는 플랫폼의 베타 버전. 호주 전역에서 운영한다. 먼저 어떤 서비스를 찾기 어려웠는지 이름과 연락처 없이 기록하고, 수요와 확인을 마친 업체가 있는 분야만 운영자가 연다. 열린 분야는 요청을 최대 3명에게 전달하고 견적을 한 장으로 비교한다. 연락처는 고객이 고른 전문가에게만 전달한다. 한국어 화면, 전문가 목록과 등록 양식, 운영 데스크가 있다.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0%2525'%20stop-color='%25234CAF50'/%3E%3Cstop%20offset='100%2525'%20stop-color='%25232B7637'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M32%204%20C20%204%2010%2014%2010%2024%20C10%2036%2032%2056%2032%2056%20C32%2056%2054%2036%2054%2024%20C54%2014%2044%204%2032%204Z'%20fill='url(%2523a)'/%3E%3Ccircle%20cx='32'%20cy='22'%20r='12'%20fill='%2523fff'/%3E%3Ccircle%20cx='32'%20cy='22'%20r='5.5'%20fill='%25232B7637'/%3E%3Cpath%20d='M8%2048%20C16%2056%2024%2058%2032%2054%20C40%2050%2048%2056%2056%2048'%20fill='none'%20stroke='%25234CAF50'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M5%2043%20C15%2053%2024%2055%2032%2050%20C40%2045%2049%2053%2059%2043'%20fill='none'%20stroke='%25232B7637'%20stroke-width='3.5'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/settlo-app-icon.png">
+<meta name="theme-color" content="#2B7637">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Settlo">
+<meta property="og:title" content="Settlo · 호주에서 우리말로 찾는 확인된 전문가">
+<meta property="og:description" content="호주 어디서든 한국어로 생활 정보를 찾고, 필요한 서비스를 알려 주세요. ABN과 면허를 확인한 업체만 연결합니다.">
+<meta property="og:url" content="https://lunettesartlab.github.io/hometongue/">
+<meta property="og:image" content="https://lunettesartlab.github.io/hometongue/assets/settlo-logo-horizontal.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
 <style>
 :root{
   /* layout: the promise in the reader's own language over a harbour scene, beside one guided card; how it works and trust follow in full-width bands */
@@ -1154,18 +1164,19 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
         </div>
       </div>
 
+      <p class="hint" style="margin:calc(-1 * var(--s2)) 0 var(--s4);text-align:center" data-i18n="ref.cond">할인은 추천하신 업체가 Settlo에 가입하고 추천인 할인에 동의한 뒤부터 적용됩니다. 할인율은 업체마다 다를 수 있습니다.</p>
+
       <!-- 카테고리 바로가기 -->
       <div style="margin-bottom:var(--s4)">
         <p style="font-weight:600;margin:0 0 var(--s2);font-size:.95rem" data-i18n="ref.catHead">어떤 숨은 보석을 알고 계세요?</p>
         <div class="gem-cats" style="display:flex;flex-wrap:wrap;gap:.5rem">
-          <button type="button" class="gem-cat-btn" data-gem="tutor" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">📚 과외·교육</button>
-          <button type="button" class="gem-cat-btn" data-gem="accounting" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">📊 회계·세무</button>
-          <button type="button" class="gem-cat-btn" data-gem="cleaning" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🧹 청소·생활</button>
-          <button type="button" class="gem-cat-btn" data-gem="health" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">💆 건강·웰빙</button>
-          <button type="button" class="gem-cat-btn" data-gem="repair" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🔧 수리·시공</button>
-          <button type="button" class="gem-cat-btn" data-gem="legal" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">⚖️ 법률·이민</button>
-          <button type="button" class="gem-cat-btn" data-gem="food" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">🍳 맛집·케이터링</button>
-          <button type="button" class="gem-cat-btn" data-gem="other" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:.85rem;cursor:pointer">✨ 기타</button>
+          <button type="button" class="gem-cat-btn" data-gem="tutor" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">📚 과외·교육</button>
+          <button type="button" class="gem-cat-btn" data-gem="tax" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">📊 회계·세무</button>
+          <button type="button" class="gem-cat-btn" data-gem="clean" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">🧹 청소·생활</button>
+          <button type="button" class="gem-cat-btn" data-gem="handy" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">🔧 수리·시공</button>
+          <button type="button" class="gem-cat-btn" data-gem="legal" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">⚖️ 법률·이민</button>
+          <button type="button" class="gem-cat-btn" data-gem="other" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">🍳 음식·케이터링</button>
+          <button type="button" class="gem-cat-btn" data-gem="other" style="padding:.4rem .8rem;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-size:.85rem;cursor:pointer">✨ 기타</button>
         </div>
       </div>
 
@@ -1198,7 +1209,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
         <ul style="list-style:none;padding:0;display:grid;gap:var(--s2)">
           <li style="display:flex;gap:var(--s2);align-items:start"><span style="font-size:1.1rem">🥚</span><span data-i18n="ref.biz0">추천인에게 할인을 제공하면 <strong>단골 고객</strong>이 늘어납니다. 할인 조건은 업체가 직접 설정.</span></li>
           <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz1">고객이 직접 추천한 업체는 <strong>신뢰도 점수</strong>가 높아져 검색 상위에 노출됩니다.</span></li>
-          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz2">추천 경로 고객은 전환율이 3배. 광고비 없이 실제 고객이 옵니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz2">이미 써 본 고객의 소개로 오는 손님입니다. 광고비가 들지 않습니다.</span></li>
           <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz3">추천 3건 이상 받은 업체는 <strong>'숨은 보석'</strong> 뱃지를 달아 차별화.</span></li>
         </ul>
       </div>
@@ -1249,6 +1260,9 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div class="desk-list" id="desk-cats"></div>
     <h2>불편 기록</h2>
     <div class="desk-list" id="desk-needs"></div>
+    <h2>숨은 보석 추천</h2>
+    <p class="hint">추천받은 업체에는 운영자가 직접 연락해 등록 의사를 묻습니다. 추천인 혜택은 업체가 가입하고 동의한 뒤에 안내합니다.</p>
+    <div class="desk-list" id="desk-referrals"></div>
     <h2>전문가 신고</h2>
     <div class="desk-list" id="desk-reports"></div>
     <h2>요청</h2>
@@ -1562,8 +1576,8 @@ const I18N = {
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
     'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '호주에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '호주 연방 및 각 주 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
-    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '숨은 보석 알리기',
-    'ref.title': '숨겨진 보석 알리기', 'ref.sub': '혼자만 알고 있던 그 과외쌤, 그 회계사님, 그 청소 서비스. 알려 주시면, 혼자 알 때보다 더 좋은 혜택이 돌아옵니다.', 'ref.whyT': '나만 알면 1 × 알리면 10', 'ref.b1t': '추천 업체 할인', 'ref.b1': '내가 알려 준 업체에서 직접 할인을 받습니다. 1건이면 첫 서비스 10%, 3건이면 상시 10%, 10건이면 15%.', 'ref.b2t': '의뢰 우선 처리', 'ref.b2': '추천 실적이 쌓일수록 내 의뢰가 전문가에게 가장 먼저 갑니다.', 'ref.b3t': '동네 길잡이 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 10건이면 VIP 추천인 패스로 모든 등록 업체에서 5% 할인.', 'ref.compare': '알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '💎 숨은 보석 알리기', 'ref.sentTitle': '보석이 접수되었습니다! 💎', 'ref.sent': '운영자가 확인 후 등록합니다. 업체가 가입하면 추천인 할인 혜택이 바로 적용됩니다.', 'btn.referAgain': '또 다른 보석 알리기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천인에게 할인을 제공하면 단골 고객이 늘어납니다. 할인 조건은 업체가 직접 설정합니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'동네 추천\' 뱃지를 달아 차별화할 수 있습니다.',
+    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '숨은 보석 알리기', 'beta.joinT': 'BETA 기간 혜택', 'beta.joinD': '지금 등록하시면 첫 3개월 구독료 무료. 월 A$39를 아끼면서 플랫폼과 고객을 먼저 만나 보세요.', 'state.any': '모든 주', 'ex.allStates': '모든 주', 'ref.cond': '할인은 추천하신 업체가 Settlo에 가입하고 추천인 할인에 동의한 뒤부터 적용됩니다. 할인율은 업체마다 다를 수 있습니다.',
+    'ref.title': '숨겨진 보석 알리기', 'ref.sub': '혼자만 알고 있던 그 과외쌤, 그 회계사님, 그 청소 서비스. 알려 주시면, 혼자 알 때보다 더 좋은 혜택이 돌아옵니다.', 'ref.whyT': '나만 알면 1 × 알리면 10', 'ref.b1t': '추천 업체 할인', 'ref.b1': '내가 알려 준 업체에서 직접 할인을 받습니다. 1건이면 첫 서비스 10%, 3건이면 상시 10%, 10건이면 15%.', 'ref.b2t': '의뢰 우선 처리', 'ref.b2': '추천 실적이 쌓일수록 내 의뢰가 전문가에게 가장 먼저 갑니다.', 'ref.b3t': '동네 길잡이 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 10건이면 VIP 추천인 패스로 모든 등록 업체에서 5% 할인.', 'ref.compare': '알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '💎 숨은 보석 알리기', 'ref.sentTitle': '보석이 접수되었습니다! 💎', 'ref.sent': '운영자가 확인 후 등록합니다. 업체가 가입하면 추천인 할인 혜택이 바로 적용됩니다.', 'btn.referAgain': '또 다른 보석 알리기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천인에게 할인을 제공하면 단골 고객이 늘어납니다. 할인 조건은 업체가 직접 설정합니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '이미 써 본 고객의 소개로 오는 손님입니다. 광고비가 들지 않습니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'숨은 보석\' 뱃지를 달아 차별화할 수 있습니다.',
     'ref.whyShare': '나만 알면 1 \u00a0×\u00a0 알리면 10', 'ref.alone': '혼자 알고 있으면', 'ref.alone1': '그 한 곳이 문 닫으면 끝', 'ref.alone2': '내 순서는 항상 똑같이', 'ref.alone3': '아무 보상 없음', 'ref.share': '알려 주시면', 'ref.share1': '추천한 업체에서 10% 할인', 'ref.share2': '3건 이상 → 상시 할인 + 뱃지', 'ref.share3': '10건 → 15% 할인 + 추천인 패스', 'ref.share4': '내 의뢰도 최우선 처리', 'ref.punchline': '알리면 알릴수록, 나에게 돌아오는 것이 더 큽니다.', 'ref.tier1t': '첫 추천', 'ref.tier1': '추천 업체 첫 서비스 10% 할인', 'ref.tier2t': '3건 달성', 'ref.tier2': '추천 업체 모두 상시 10% 할인 + 길잡이 뱃지', 'ref.tier3t': '10건 이상', 'ref.tier3': '모든 추천 업체 15% 할인 + VIP 패스 + 신규 업체 첫 서비스 무료', 'ref.catHead': '어떤 숨은 보석을 알고 계세요?',
     'hero.a': '낯선 곳에서도,', 'hero.b': '내 말로 맡기면, 여기가 집이 됩니다.',
     'hero.sub': '아무것도 모르던 첫날의 막막함을 기억합니다. 필요한 일을 한 번만 적으세요. 우리말로 상담하는 확인된 전문가 최대 3곳의 견적을 한 장으로 정리해 드립니다.',
@@ -1893,7 +1907,7 @@ const I18N = {
 
 /* ---------- state ---------- */
 const S = {
-  lang: 'ko', country: 'au', state: 'nsw', states: {}, needs: [], mode: 'need', modeChosen: false, needSent: false, needCat: '', experts: [], requests: [], reviews: [], contacts: {}, reports: [], reportOpen: '', stage: 'all', vets: {}, vetDraft: {}, menuDraft: {}, menuOpen: {}, vetOpen: {}, dbState: 'loading', canWrite: null,
+  lang: 'ko', country: 'au', state: 'nsw', states: {}, needs: [], mode: 'need', modeChosen: false, needSent: false, needCat: '', experts: [], requests: [], reviews: [], contacts: {}, reports: [], referrals: [], reportOpen: '', stage: 'all', vets: {}, vetDraft: {}, menuDraft: {}, menuOpen: {}, vetOpen: {}, dbState: 'loading', canWrite: null,
   analysis: null, analysedText: '', aiOk: null, aiFilled: {}, extraDraft: '',
   matched: false, picked: null, pinned: null, inContact: false, sent: false, joined: false, open: false,
   rqFilter: 'new', exFilter: 'pending',
@@ -1941,8 +1955,8 @@ const supa = (() => {
 })();
 /* the same small surface the page uses inside Claude, kept on tables whose rules let visitors read only published professionals and reviews */
 function hostedDb() {
-  const TABLE = { experts: 'experts', requests: 'requests', reviews: 'reviews', expertContacts: 'expert_contacts', expertChecks: 'expert_checks', needs: 'needs', reports: 'reports', catStates: 'cat_states' };
-  const STAFF = ['requests', 'expertContacts', 'expertChecks', 'needs', 'reports'];
+  const TABLE = { experts: 'experts', requests: 'requests', reviews: 'reviews', expertContacts: 'expert_contacts', expertChecks: 'expert_checks', needs: 'needs', reports: 'reports', catStates: 'cat_states', referrals: 'referrals' };
+  const STAFF = ['requests', 'expertContacts', 'expertChecks', 'needs', 'reports', 'referrals'];
   const subs = {};
   const shot = rows => ({ docs: rows.map(r => ({ id: r.id, data: () => (r.data && typeof r.data === 'object' ? r.data : {}) })), metadata: { fromCache: false } });
   async function load(coll) {
@@ -2378,6 +2392,7 @@ function renderExperts() {
     .filter(e => (only ? isPublic(e) : true) && (!best || (isPublic(e) && isGood(e))))
     .filter(e => !cat || arr(e.cats).includes(cat))
     .filter(e => !area || arr(e.areas).includes(area) || arr(e.areas).includes('all'))
+    .filter(e => { const st = $('ex-state').value; if (!st || area) return true; const ids = (AREAS[st] || []).map(a => a.id); return arr(e.areas).includes('all') || arr(e.areas).some(a => ids.includes(a)); })
     .sort((a, b) => (isPublic(a) ? 0 : 1) - (isPublic(b) ? 0 : 1) || tierOf(b).rank - tierOf(a).rank || String(a.name).localeCompare(String(b.name)));
   const anySample = shown.some(e => e.sample);
   note.hidden = !anySample; note.textContent = anySample ? t('ex.sampleNote') : '';
@@ -3449,6 +3464,14 @@ function catRow(c) {
   return h('div', { class: 'catrow' }, h('b', { text: catLabel(c.id, 'ko') }),
     h('span', { text: ['사례 ' + mine.length + '/' + GOAL.needs, c.never ? '안내만' : '확인 업체 ' + pros + '/' + GOAL.experts + (ready ? ' · 기준 충족' : ''), top].filter(Boolean).join(' · ') }), sel);
 }
+function referralItem(r) {
+  return h('div', { class: 'item' },
+    h('div', { class: 'item-head' }, h('b', { text: str(r.name, 80) || '이름 없음' }), h('span', { class: 'tag', text: catLabel(r.cat, 'ko') || '분야 미정' }),
+      r.createdAt ? h('time', { text: new Date(r.createdAt).toLocaleDateString('ko-KR') }) : null),
+    str(r.why) ? h('p', { class: 'raw', text: str(r.why, 500) }) : null,
+    h('div', { class: 'kv' }, kv('지역', areaLabel(r.area, 'ko')), kv('업체 연락처', str(r.contact, 120)), kv('추천인 연락처', str(r.referrerContact, 120))),
+    h('div', { class: 'actions' }, quietDelete(() => db.doc('referrals/' + r.id).delete())));
+}
 function needItem(n) {
   return h('div', { class: 'item' },
     h('div', { class: 'item-head' }, h('b', { text: catLabel(n.cat, 'ko') || '분야 미정' }), h('span', { class: 'tag', text: LANG_NAME[n.lang] || str(n.lang, 12) }),
@@ -3535,6 +3558,8 @@ function paintDesk() {
     $('desk-cats').replaceChildren(...CATS.slice().sort((a, b) => tally(b.id) - tally(a.id)).map(catRow));
     const latest = S.needs.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 30);
     $('desk-needs').replaceChildren(...(latest.length ? latest.map(needItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || '아직 기록이 없습니다.' }))]));
+    const refs = S.referrals.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    $('desk-referrals').replaceChildren(...(refs.length ? refs.map(referralItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || '들어온 추천이 없습니다.' }))]));
     const reps = S.reports.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     $('desk-reports').replaceChildren(...(reps.length ? reps.map(reportItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || '들어온 신고가 없습니다.' }))]));
     rq.replaceChildren(...(reqs.length ? reqs.map(requestItem) : [h('div', { class: 'emptybox gap' }, h('p', { text: waiting || rqEmpty }))]));
@@ -3557,35 +3582,35 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   $('lang-select').value = S.lang;
-  $('place-now').textContent = inLang(COUNTRIES[S.country].name, S.lang) + ' ' + t('area.any');
+  $('place-now').textContent = t('area.any');
   $('place-next').textContent = Object.values(COUNTRIES).filter(c => !c.live).map(c => inLang(c.name, S.lang)).join(' · ');
   $('note-preview').hidden = !t('preview');
   const cats = CATS.map(c => [c.id, c[S.lang] || c.ko]), allAreas = Object.values(AREAS).flat(), areas = allAreas.map(a => [a.id, a.label]);
   const pros = CATS.filter(c => !c.never).map(c => [c.id, c[S.lang] || c.ko]);
   fillSelect($('n-cat'), cats, t('opt.choose'));
-  fillSelect($('n-state'), STATES_AU.map(st => [st.id, st.label + ' — ' + st.capital]), t('area.any'));
+  fillSelect($('n-state'), STATES_AU.map(st => [st.id, st.label + ' — ' + st.capital]), t('state.any'));
   const fillAreaForState = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('n-area'), list, t('area.any')); };
   fillAreaForState($('n-state').value);
-  $('n-state').addEventListener('change', () => fillAreaForState($('n-state').value));
+  $('n-state').onchange = () => fillAreaForState($('n-state').value);
   fillSelect($('n-from'), FROMS.map(o => [o, t('n.f.' + o)]), t('opt.choose'));
   fillSelect($('n-outcome'), OUTCOMES.map(o => [o, t('n.o.' + o)]), t('opt.choose'));
   PAINS.forEach(p => { $('n-pt-' + p).textContent = t('n.p.' + p); });
   fillSelect($('req-cat'), openCats().map(c => [c.id, c[S.lang] || c.ko]), t('opt.choose'));
-  fillSelect($('req-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  fillSelect($('req-state'), STATES_AU.map(st => [st.id, st.label]), t('state.any'));
   const fillReqArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('req-area'), list, t('area.any')); };
-  fillReqArea($('req-state').value); $('req-state').addEventListener('change', () => fillReqArea($('req-state').value));
+  fillReqArea($('req-state').value); $('req-state').onchange = () => fillReqArea($('req-state').value);
   fillSelect($('ex-cat'), pros, t('ex.allCats'));
-  fillSelect($('ex-state'), STATES_AU.map(st => [st.id, st.label]), t('ex.allAreas'));
+  fillSelect($('ex-state'), STATES_AU.map(st => [st.id, st.label]), t('ex.allStates'));
   const fillExArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('ex-area'), list, t('ex.allAreas')); };
-  fillExArea($('ex-state').value); $('ex-state').addEventListener('change', () => { fillExArea($('ex-state').value); renderExperts(); });
+  fillExArea($('ex-state').value); $('ex-state').onchange = () => { fillExArea($('ex-state').value); renderExperts(); };
   fillSelect($('j-cat'), pros, t('opt.choose'));
-  fillSelect($('j-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  fillSelect($('j-state'), STATES_AU.map(st => [st.id, st.label]), t('state.any'));
   const fillJArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('j-area'), [['all', t('area.any')], ...list], t('opt.choose')); };
-  fillJArea($('j-state').value); $('j-state').addEventListener('change', () => fillJArea($('j-state').value));
-  fillSelect($('ref-cat'), pros, t('opt.choose'));
-  fillSelect($('ref-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  fillJArea($('j-state').value); $('j-state').onchange = () => fillJArea($('j-state').value);
+  fillSelect($('ref-cat'), [...pros, ['other', catLabel('other')]], t('opt.choose'));
+  fillSelect($('ref-state'), STATES_AU.map(st => [st.id, st.label]), t('state.any'));
   const fillRefArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('ref-area'), [['all', t('area.any')], ...list], t('opt.choose')); };
-  fillRefArea($('ref-state').value); $('ref-state').addEventListener('change', () => fillRefArea($('ref-state').value));
+  fillRefArea($('ref-state').value); $('ref-state').onchange = () => fillRefArea($('ref-state').value);
   $('ex-cat').setAttribute('aria-label', t('f.cat')); $('ex-area').setAttribute('aria-label', t('f.area'));
   $('lang-stack').replaceChildren(...LIVE_LANGS.filter(l => l !== S.lang).map(l => {
     const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, S.mode === 'request' ? 'hero.b' : 'n.heroB') }));
@@ -3606,7 +3631,7 @@ function setLang(l) {
   ['req-status', 'send-status', 'join-status', 'need-status'].forEach(id => setStatus(id, ''));
   applyLang(); snap();
 }
-const VIEWS = ['request', 'guide', 'experts', 'join', 'desk', 'review', 'help', 'job'];
+const VIEWS = ['request', 'guide', 'experts', 'join', 'refer', 'desk', 'review', 'help', 'job'];
 const jobLink = () => { const m = /^#job\/([\w-]{1,80})\/([0-9a-f]{32})(?:\/([0-9a-f]{32}))?$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2], code: m[3] || '' } : null; };
 const reviewLink = () => { const m = /^#review\/([\w-]{1,80})\/([0-9a-f]{32})$/.exec(location.hash); return m && HOSTED ? { id: m[1], key: m[2] } : null; };
 function route(moved) {
@@ -3770,6 +3795,7 @@ async function initData() {
   db.collection('catStates').onSnapshot(s => applyStates(rows(s)), () => {});
   db.collection('needs').onSnapshot(s => { S.needs = rows(s); renderDesk(); }, () => {});
   db.collection('reports').onSnapshot(s => { S.reports = rows(s); renderDesk(); }, () => {});
+  if (HOSTED) db.collection('referrals').onSnapshot(s => { S.referrals = rows(s); renderDesk(); }, () => {});
   db.collection('requests').onSnapshot(s => { S.requests = rows(s).filter(inLiveLang); renderDesk(); }, () => {});
   /* one record per job finished through the desk: the only source of the counts and reviews on a profile */
   db.collection('reviews').onSnapshot(s => {
@@ -3819,14 +3845,20 @@ $('refer-form').addEventListener('submit', async ev => {
   if (!name) { fieldError('ref-name', '업체 이름을 적어 주세요.'); ok = false; }
   if (!contact) { fieldError('ref-contact', '업체 연락처를 적어 주세요.'); ok = false; }
   if (!my) { fieldError('ref-my', '혜택 받을 연락처를 적어 주세요.'); ok = false; }
+  if (!why) { $('refer-status').textContent = '왜 좋은지 한두 줄만 적어 주세요.'; $('ref-why').focus(); ok = false; }
   if (!ok) return;
   $('btn-refer').disabled = true; $('refer-status').textContent = '보내는 중…';
   try {
     if (HOSTED) await db.submit('submit_referral', { name, cat, area, contact, why, referrer_contact: my, lang: S.lang });
-    $('refer-form').hidden = true; $('refer-done').hidden = false;
-  } catch (e) { $('refer-status').textContent = '전송 실패: ' + e.message; }
+    $('refer-form').hidden = true; $('refer-done').hidden = false; $('refer-status').textContent = '';
+  } catch (e) { $('refer-status').textContent = /429|rate/.test(String(e && e.message)) ? '잠시 뒤에 다시 보내 주세요.' : '보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.'; }
   $('btn-refer').disabled = false;
 });
+document.querySelectorAll('.gem-cat-btn').forEach(b => b.addEventListener('click', () => {
+  $('ref-cat').value = b.dataset.gem;
+  document.querySelectorAll('.gem-cat-btn').forEach(x => { const on = x === b; x.setAttribute('aria-pressed', on); x.style.borderColor = on ? 'var(--accent)' : 'var(--line)'; x.style.background = on ? 'var(--soft)' : 'var(--bg)'; });
+  $('ref-name').focus(); $('refer-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
 $('btn-refer-again').addEventListener('click', () => { $('refer-form').hidden = false; $('refer-done').hidden = true; $('refer-form').reset(); $('ref-name').focus(); });
 [['req-cat', 'cat'], ['req-area', 'area'], ['req-when', 'when'], ['req-budget', 'budget']].forEach(([id, key]) => $(id).addEventListener('change', () => {
   delete S.aiFilled[key]; S.picked = null; renderQuick(); renderSummary(); renderMatches();
