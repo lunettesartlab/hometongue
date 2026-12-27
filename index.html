@@ -222,7 +222,7 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .all-reviews{font-size:16px}
 .all-reviews summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
 .all-reviews p{margin:0 0 var(--s2);max-width:60ch}
-.tier-good{border-color:var(--ink);color:var(--ink)}
+.tier-good{border-color:#F9A825;background:#FFF8E1;color:#5D4037}
 .tier-top{border-color:var(--gold);background:var(--gold);color:#2B1C0C}
 .rv{border:0;margin:0;padding:0}
 .rv legend{font-weight:600;padding:0}
@@ -1370,7 +1370,7 @@ const I18N = {
     'jb.payQ': '돈은 언제 받으시나요?', 'jb.pay.after': '끝난 뒤에 모두 냄', 'jb.pay.stages': '단계가 끝날 때마다 나누어 냄', 'jb.pay.dep': '예약금 {a} ({p}%) 먼저, 나머지는 끝난 뒤', 'jb.pay.depQ': '예약금 {p}% 먼저, 나머지는 끝난 뒤', 'mn.title': '대표 서비스', 'mn.from': '{p}부터', 'mn.note': '업체가 알려 준 시작 가격입니다 ({d}). 실제 금액은 견적으로 정합니다.',
     'jb.redoOpt': '네, {n}일 안에',
     'td.title': '오늘의 시드니', 'td.time': '시드니 시각 {t}', 'td.next': '다가오는 날', 'td.src': 'NSW 정부 발표 기준입니다. 학기 날짜는 시드니를 포함한 동부 지역 기준입니다.', 'td.tips': '오늘 챙기면 좋은 생활 정보', 'td.more': '정착 안내 모두 보기', 'td.left': '{n}일 뒤', 'td.today': '오늘', 'td.from': '공식 안내: {s}', 'td.open': '공식 사이트 열기',
-    'tier.fresh': '새 업체', 'tier.good': '우수 업체', 'tier.top': '최우수 업체', 'tier.care': '개선 필요', 'tier.title': '등급과 혜택', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 세 곳을 소개할 때 새 업체에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 지역과 확인 상태가 먼저이고, 등급은 그다음입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 우수 업체는 알점 후기 5개와 평점 4.6 이상, 최우수 업체는 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '우수 업체만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
+    'tier.fresh': '🥚 알 등급', 'tier.good': '🐣 병아리 등급', 'tier.top': '🐥 참새 등급', 'tier.care': '💔 깨진 알', 'tier.title': '알에서 새까지 — 성장 등급', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 알에서 시작해 후기가 쌓이면 부화합니다. 세 곳을 소개할 때 알 등급에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 알이 부화해 병아리가 됩니다. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 병아리가 참새로 성장합니다. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 알이 깨져 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 알에서 병아리, 참새로 성장하는 길은 오직 좋은 서비스뿐입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 병아리 등급은 알점 후기 5개와 평점 4.6 이상, 참새 등급은 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '병아리 이상만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
     'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '시드니에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '시드니(NSW) 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
@@ -1917,13 +1917,25 @@ function tierOf(e) {
   return { id, rank: TIER_RANK[id], done, missed, rated: rated.length, avg };
 }
 const isGood = e => ['good', 'top'].includes(tierOf(e).id);
-function eggSvg(fill, w, h) {
-  const uid = 'e' + (Math.random()*1e6|0);
-  if (fill === 'full') return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#8B6914"/><ellipse cx="18" cy="24" rx="13" ry="17" fill="#F5DEB3"/><ellipse cx="14" cy="17" rx="4" ry="2.5" fill="#fff" opacity=".45"/></svg>`;
-  if (fill === 'half') return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><defs><clipPath id="${uid}"><rect x="0" y="0" width="18" height="46"/></clipPath></defs><ellipse cx="18" cy="25" rx="15" ry="19" fill="#e0d8c8" opacity=".5"/><g clip-path="url(#${uid})"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#8B6914"/><ellipse cx="18" cy="24" rx="13" ry="17" fill="#F5DEB3"/></g></svg>`;
-  return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#e0d8c8" opacity=".3" stroke="#ccc" stroke-width="1"/></svg>`;
+function brandEgg(fill) {
+  if (fill === 'full') return `<svg viewBox="0 0 24 30" width="18" height="22"><defs><linearGradient id="eg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#2B7637"/></linearGradient></defs><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="url(#eg1)"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#2B7637"/></svg>`;
+  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 0 24 30" width="18" height="22"><defs><linearGradient id="eg1h" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#2B7637"/></linearGradient><clipPath id="${uid}"><rect x="0" y="0" width="12" height="30"/></clipPath></defs><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="#ddd" opacity=".35"/><g clip-path="url(#${uid})"><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="url(#eg1h)"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#2B7637"/></g></svg>`; }
+  return `<svg viewBox="0 0 24 30" width="18" height="22"><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width=".5"/></svg>`;
 }
-function stars(n) { let s=''; const full=Math.floor(n), half=n%1>=0.5?1:0; for(let i=0;i<full;i++) s+=eggSvg('full'); if(half) s+=eggSvg('half'); for(let i=full+half;i<5;i++) s+=eggSvg('empty'); return s; }
+function nestRating(n, big) {
+  const full = Math.floor(n), half = n % 1 >= 0.5 ? 1 : 0;
+  const sz = big ? 'width="22" height="27"' : '';
+  let eggs = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < full) eggs += brandEgg('full');
+    else if (i === full && half) eggs += brandEgg('half');
+    else eggs += brandEgg('empty');
+  }
+  const nestW = big ? 130 : 110, nestH = big ? 10 : 8;
+  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-4px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#A0724A" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>`;
+  return `<span class="egg-row" style="display:inline-flex;flex-direction:column;align-items:center"><span style="display:flex;gap:2px">${eggs}</span>${nest}</span>`;
+}
+function stars(n) { return nestRating(n); }
 function tierTag(e) {
   const id = tierOf(e).id;
   return id === 'top' || id === 'good' ? h('span', { class: 'tag tier-' + id, text: t('tier.' + id) }) : id === 'fresh' ? h('span', { class: 'tag', text: t('tier.fresh') }) : null;
@@ -2993,9 +3005,9 @@ function menuForm(e) {
   box.open = !!S.menuOpen[e.id]; box.addEventListener('toggle', () => { S.menuOpen[e.id] = box.open; });
   return box;
 }
-const TIER_KO = { top: '최우수', good: '우수', none: '일반', fresh: '새 업체', care: '개선 필요' };
+const TIER_KO = { top: '🐥 참새', good: '🐣 병아리', none: '일반', fresh: '🥚 알', care: '💔 깨진 알' };
 function tierLine(e) {
-  const x = tierOf(e), goal = x.id === 'top' ? null : x.id === 'good' ? ['최우수', TIER.top] : ['우수', TIER.good];
+  const x = tierOf(e), goal = x.id === 'top' ? null : x.id === 'good' ? ['🐥 참새', TIER.top] : ['🐣 병아리', TIER.good];
   return h('div', null,
     h('div', { class: 'kv' }, h('span', null, h('b', { text: '등급' }), h('span', { class: 'tag' + (x.id === 'care' ? ' tag-warn' : ''), text: TIER_KO[x.id] })),
       kv('최근 12개월', '완료 ' + x.done + '건 · ' + (x.rated ? '평점 ' + x.avg.toFixed(1) + ' (' + x.rated + '개)' : '평점 없음') + ' · 약속 어김 ' + x.missed + '건'),
