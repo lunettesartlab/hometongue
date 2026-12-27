@@ -13,9 +13,9 @@
 :root{
   /* layout: the promise in the reader's own language over a harbour scene, beside one guided card; how it works and trust follow in full-width bands */
   --bg:#FAFAF5; --surface:#FFFFFF; --soft:#F0F3E8; --ink:#1E2E18; --muted:#4A5A3F; --line:#DDE3D0; --field:#6C7D60;
-  --gold:#D4913D; --star:#A85200; --accent:#2B6B3A; --on-accent:#FFFFFF; --deep:#F0F3E8; --on-deep:#1E2E18; --deep-muted:#4A5A3F; --egg:#D4913D; --nest:#2B6B3A;
+  --gold:#E7A550; --star:#A85200; --accent:#2B7637; --on-accent:#FFFFFF; --deep:#F0F3E8; --on-deep:#1E2E18; --deep-muted:#4A5A3F; --egg:#E7A550; --nest:#2B7637;
   --sky:#EDF4DD; --on-sky:#22401F; --on-sky-2:#41603A; --sun:#FCD9A2; --far:#CBE0AC; --city:#B4D191; --win:#FFF1B8; --steel:#5F9A6B; --steel-2:#4B8259; --stone:#F3EBD6; --stone-2:#D8CDB0;
-  --sail:#FAFAF5; --sail-2:#E4EFD2; --sea:#A6D5CD; --sea-2:#8AC5BB; --foam:#D5F1E8; --hull:#2B6B3A; --cream:#FFF8F0; --lit:#D4913D; --bub:#FFFFFF; --bub-ink:#1E2E18; --wall-1:#FFF8F0; --wall-2:#F0C89A; --wall-3:#FFE3A6; --roof:#B85C32; --lawn:#A3CB74; --lawn-2:#8DBB5E; --leaf:#2B6B3A; --leaf-2:#3D8A4A; --peach:#FFE3CB; --butter:#FFEFBD; --mint:#E4F2D3; --stamp:#2B6B3A; --pin:#2B6B3A; --ok:#2B6B3A; --warn:#8A5300; --err:#B3261E; --on-ink:#FFFFFF;
+  --sail:#FAFAF5; --sail-2:#E4EFD2; --sea:#A6D5CD; --sea-2:#8AC5BB; --foam:#D5F1E8; --hull:#2B7637; --cream:#FFF8F0; --lit:#E7A550; --bub:#FFFFFF; --bub-ink:#1E2E18; --wall-1:#FFF8F0; --wall-2:#F0C89A; --wall-3:#FFE3A6; --roof:#B85C32; --lawn:#A3CB74; --lawn-2:#8DBB5E; --leaf:#2B7637; --leaf-2:#3D8A4A; --peach:#FFE3CB; --butter:#FFEFBD; --mint:#E4F2D3; --stamp:#2B7637; --pin:#2B7637; --ok:#2B7637; --warn:#8A5300; --err:#B3261E; --on-ink:#FFFFFF;
   --font-display:'Be Vietnam Pro','IBM Plex Sans KR','Noto Sans SC',system-ui,sans-serif;
   --font-body:'Be Vietnam Pro','IBM Plex Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
@@ -241,7 +241,7 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .streak-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:12px;background:linear-gradient(135deg,#FF6B35,#FF9F1C);color:#fff;font-size:13px;font-weight:700;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .leaderboard{margin-top:var(--s5);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.leaderboard .lb-head{padding:var(--s4);background:linear-gradient(135deg,#2B6B3A,#1B4E28);color:#fff;font-weight:700}
+.leaderboard .lb-head{padding:var(--s4);background:linear-gradient(135deg,#2B7637,#1B4E28);color:#fff;font-weight:700}
 .leaderboard table{width:100%;border-collapse:collapse;font-size:15px}
 .leaderboard td,.leaderboard th{padding:var(--s3) var(--s4);text-align:left;border-top:1px solid var(--line)}
 .leaderboard tr:first-child td{border-top:0}
@@ -659,17 +659,15 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
 <claude-header>
   <div class="bar">
     <a class="brand" href="#request">
-      <svg viewBox="0 0 380 100" role="img" aria-label="Settlo">
-  <g transform="translate(42,2)">
-    <!-- The Nest: three soft curves (ends tilt up, center dips — dish/hammock shape) -->
-    <path d="M-40 54 C-32 48,-14 70,0 70 C14 70,32 48,40 54" fill="none" stroke="#2B6B3A" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M-38 63 C-30 57,-13 78,0 78 C13 78,30 57,38 63" fill="none" stroke="#2B6B3A" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M-36 72 C-28 66,-12 86,0 86 C12 86,28 66,36 72" fill="none" stroke="#2B6B3A" stroke-width="4.5" stroke-linecap="round"/>
-    <!-- The Egg: warm orange oval nestled inside the curves -->
-    <ellipse cx="0" cy="42" rx="20" ry="25" fill="#D4913D"/>
+      <svg viewBox="0 0 400 120" role="img" aria-label="Settlo">
+  <g transform="translate(0 -1)">
+    <ellipse cx="60" cy="52" rx="34" ry="39" fill="#E7A550"/>
+    <g fill="none" stroke="#2B7637" stroke-width="8" stroke-linecap="round">
+      <path d="M7 75 Q60 110 113 75"/>
+      <path d="M17 96 Q60 124 103 96"/>
+    </g>
   </g>
-  <!-- "Settlo" wordmark -->
-  <text x="100" y="62" font-family="'IBM Plex Sans KR','Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif" font-size="50" font-weight="700" letter-spacing="-0.5" fill="var(--ink,#22331F)">Settlo</text>
+  <path d="m 158.574,85.14 q -6.004,0 -10.83,-2.09 -4.788,-2.09 -7.904,-5.966 -3.078,-3.914 -3.914,-9.272 l 9.5,-1.444 q 1.216,4.864 4.978,7.524 3.8,2.66 8.74,2.66 2.926,0 5.51,-0.912 2.584,-0.912 4.18,-2.66 1.634,-1.748 1.634,-4.294 0,-1.14 -0.38,-2.09 -0.38,-0.988 -1.14,-1.748 -0.722,-0.76 -1.9,-1.368 -1.14,-0.646 -2.66,-1.102 l -14.136,-4.18 q -1.824,-0.532 -3.952,-1.406 -2.09,-0.912 -3.99,-2.47 -1.862,-1.596 -3.078,-4.028 -1.178,-2.47 -1.178,-6.08 0,-5.282 2.66,-8.854 2.698,-3.61 7.22,-5.396 4.56,-1.786 10.108,-1.748 5.624,0.038 10.032,1.938 4.408,1.862 7.372,5.434 2.964,3.572 4.18,8.626 l -9.842,1.71 q -0.608,-2.888 -2.356,-4.902 -1.71,-2.052 -4.218,-3.116 -2.47,-1.064 -5.282,-1.14 -2.736,-0.038 -5.092,0.836 -2.318,0.836 -3.762,2.432 -1.406,1.596 -1.406,3.724 0,2.014 1.216,3.306 1.216,1.254 3.002,2.014 1.824,0.722 3.686,1.216 l 9.804,2.736 q 2.014,0.532 4.522,1.444 2.508,0.912 4.826,2.546 2.318,1.634 3.8,4.294 1.52,2.66 1.52,6.764 0,4.256 -1.786,7.486 -1.748,3.192 -4.75,5.32 -3.002,2.128 -6.878,3.192 -3.838,1.064 -8.056,1.064 z m 48.37395,0 q -6.232,0 -10.944,-2.698 -4.712,-2.698 -7.372,-7.486 -2.622,-4.788 -2.622,-11.02 0,-6.726 2.584,-11.666 2.584,-4.978 7.182,-7.714 4.598,-2.736 10.64,-2.736 6.384,0 10.83,3.002 4.484,2.964 6.65,8.398 2.166,5.434 1.634,12.806 h -9.082 v -3.344 q -0.038,-6.688 -2.356,-9.766 -2.318,-3.078 -7.296,-3.078 -5.624,0 -8.36,3.496 -2.736,3.458 -2.736,10.146 0,6.232 2.736,9.652 2.736,3.42 7.98,3.42 3.382,0 5.814,-1.482 2.47,-1.52 3.8,-4.37 l 9.044,2.736 q -2.356,5.548 -7.296,8.626 -4.902,3.078 -10.83,3.078 z m -14.136,-19.114 V 59.11 h 28.234 v 6.916 z M 258.09589,84 q -4.066,0.76 -7.98,0.646 -3.876,-0.076 -6.954,-1.406 -3.078,-1.368 -4.674,-4.294 -1.406,-2.66 -1.482,-5.434 -0.076,-2.774 -0.076,-6.27 V 31.56 h 9.12 v 35.15 q 0,2.47 0.038,4.332 0.076,1.862 0.798,3.04 1.368,2.28 4.37,2.546 3.002,0.266 6.84,-0.304 z m -28.614,-33.858 V 42.96 h 28.614 v 7.182 z M 286.44389,84 q -4.066,0.76 -7.98,0.646 -3.876,-0.076 -6.954,-1.406 -3.078,-1.368 -4.674,-4.294 -1.406,-2.66 -1.482,-5.434 -0.076,-2.774 -0.076,-6.27 V 31.56 h 9.12 v 35.15 q 0,2.47 0.038,4.332 0.076,1.862 0.798,3.04 1.368,2.28 4.37,2.546 3.002,0.266 6.84,-0.304 z m -28.614,-33.858 V 42.96 h 28.614 v 7.182 z M 296.09585,84 V 28.14 h 9.158 V 84 Z m 38.68404,1.14 q -6.156,0 -10.754,-2.774 -4.598,-2.774 -7.144,-7.638 -2.508,-4.902 -2.508,-11.248 0,-6.46 2.584,-11.324 2.584,-4.864 7.182,-7.6 4.598,-2.736 10.64,-2.736 6.194,0 10.792,2.774 4.598,2.774 7.144,7.676 2.546,4.864 2.546,11.21 0,6.384 -2.584,11.286 -2.546,4.864 -7.144,7.638 -4.598,2.736 -10.754,2.736 z m 0,-8.588 q 5.472,0 8.132,-3.648 2.66,-3.648 2.66,-9.424 0,-5.966 -2.698,-9.5 -2.698,-3.572 -8.094,-3.572 -3.686,0 -6.08,1.672 -2.356,1.634 -3.496,4.598 -1.14,2.926 -1.14,6.802 0,5.966 2.698,9.538 2.736,3.534 8.018,3.534 z" fill="#183c27" aria-label="Settlo"/>
 </svg>
     </a>
     <nav class="nav" aria-label="메뉴">
@@ -1024,7 +1022,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <p data-i18n="join.sub">검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 담당자의 신원, ABN, 면허를 확인합니다.</p>
     </div>
     <!-- 베타 무료 안내 (전문가 등록 내) -->
-    <div style="background:linear-gradient(135deg,#2B6B3A,#1B4E28);color:#fff;border-radius:12px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
+    <div style="background:linear-gradient(135deg,#2B7637,#1B4E28);color:#fff;border-radius:12px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
       <div>
         <strong style="font-size:1.1rem" data-i18n="beta.joinT">BETA 기간 혜택</strong><br>
         <span data-i18n="beta.joinD">지금 등록하시면 <strong>첫 3개월 구독료 무료</strong>. 월 A$39를 아끼면서 플랫폼과 고객을 먼저 만나 보세요.</span>
@@ -2052,9 +2050,9 @@ function tierOf(e) {
 }
 const isGood = e => ['good', 'top'].includes(tierOf(e).id);
 function brandEgg(fill) {
-  if (fill === 'full') return `<svg viewBox="0 0 24 32" width="18" height="24"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#D4913D"/><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#2B6B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M4 29 Q8 32 12 29.5 Q16 27 20 30" fill="none" stroke="#2B6B3A" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 0 24 32" width="18" height="24"><defs><clipPath id="${uid}"><rect x="0" y="0" width="12" height="32"/></clipPath></defs><ellipse cx="12" cy="12" rx="8" ry="10" fill="#e0d5c5" opacity=".35"/><g clip-path="url(#${uid})"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#D4913D"/></g><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#2B6B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M4 29 Q8 32 12 29.5 Q16 27 20 30" fill="none" stroke="#2B6B3A" stroke-width="1.8" stroke-linecap="round"/></svg>`; }
-  return `<svg viewBox="0 0 24 32" width="18" height="24"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width=".5"/><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" opacity=".3"/></svg>`;
+  if (fill === 'full') return `<svg viewBox="0 6 120 116" width="18" height="24"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#E7A550"/><g fill="none" stroke="#2B7637" stroke-width="8" stroke-linecap="round"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`;
+  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 6 120 116" width="18" height="24"><defs><clipPath id="${uid}"><rect x="0" y="0" width="60" height="130"/></clipPath></defs><ellipse cx="60" cy="52" rx="34" ry="39" fill="#e0d5c5" opacity=".35"/><g clip-path="url(#${uid})"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#E7A550"/></g><g fill="none" stroke="#2B7637" stroke-width="8" stroke-linecap="round"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`; }
+  return `<svg viewBox="0 6 120 116" width="18" height="24"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width="1"/><g fill="none" stroke="#ccc" stroke-width="6" stroke-linecap="round" opacity=".3"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`;
 }
 function nestRating(n, big) {
   const full = Math.floor(n), half = n % 1 >= 0.5 ? 1 : 0;
@@ -2066,7 +2064,7 @@ function nestRating(n, big) {
     else eggs += brandEgg('empty');
   }
   const nestW = big ? 130 : 110, nestH = big ? 10 : 8;
-  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-6px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#2B6B3A" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#2B6B3A" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg>`;
+  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-6px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#2B7637" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#2B7637" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg>`;
   return `<span class="egg-row" style="display:inline-flex;flex-direction:column;align-items:center"><span style="display:flex;gap:2px">${eggs}</span>${nest}</span>`;
 }
 function stars(n) { return nestRating(n); }
