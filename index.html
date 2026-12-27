@@ -226,13 +226,13 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .tier-top{border-color:var(--gold);background:var(--gold);color:#2B1C0C}
 .rv{border:0;margin:0;padding:0}
 .rv legend{font-weight:600;padding:0}
-.star-row{display:flex;gap:var(--s1)}
-.star-row label{position:relative;display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+.star-row{display:flex;gap:6px;align-items:center}
+.star-row label{position:relative;display:grid;place-items:center;width:44px;height:52px;cursor:pointer}
 .star-row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.star-row span{font-size:34px;line-height:1;color:var(--star)}
-.star-row label:has(input:checked)~label span{color:var(--line)}
-.star-row:not(:has(input:checked)) span{color:var(--field)}
+.star-row .egg-svg{width:36px;height:46px;transition:transform .15s}
+.star-row label:hover .egg-svg{transform:scale(1.12)}
 .star-row label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-2px;border-radius:10px}
+.egg-row{display:inline-flex;gap:1px;vertical-align:middle}
 .ver-col{display:grid;gap:var(--s5);align-content:start}
 .notice{margin-top:var(--s5);padding:var(--s4) var(--s5);border-left:4px solid var(--warn);background:var(--soft);font-weight:600}
 .role-card{margin-top:var(--s6);display:grid;gap:var(--s3)}
@@ -639,6 +639,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <a href="#guide" data-view="guide" data-i18n="nav.guide">정착 안내</a>
       <a href="#experts" data-view="experts" data-i18n="nav.experts">전문가 둘러보기</a>
       <a href="#join" data-view="join" data-i18n="nav.join">전문가 등록</a>
+      <a href="#refer" data-view="refer" data-i18n="nav.refer">좋은 곳 알리기</a>
       <a href="#desk" data-view="desk" id="nav-desk" class="nav-op">운영</a>
     </nav>
     <label class="langpick" id="langpick" hidden>
@@ -653,6 +654,12 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
 
 <main>
   <p class="note-preview" id="note-preview" data-i18n="preview" hidden></p>
+
+  <!-- 베타 배너 -->
+  <div id="beta-banner" style="background:linear-gradient(135deg,var(--accent),#1a6b25);color:#fff;text-align:center;padding:10px var(--s3);font-size:.9rem;border-radius:10px;margin:0 var(--s3) var(--s3)">
+    <strong>BETA</strong> &nbsp; 베타 기간 한정 — 모든 업체 첫 3개월 구독료 무료! &nbsp;
+    <a href="#join" data-view="join" style="color:#fff;text-decoration:underline;font-weight:600">지금 등록 →</a>
+  </div>
 
   <!-- 요청하기 -->
   <section class="view" id="view-request">
@@ -878,6 +885,51 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div class="listing" id="ex-list"></div>
     <details class="fold"><summary data-i18n="ex.meanT">'확인 기록 있음'은 무슨 뜻인가요?</summary><p data-i18n="ex.mean"></p></details>
     <details class="fold"><summary data-i18n="tier.whatT">업체 등급은 어떻게 정하나요?</summary><p data-i18n="tier.what"></p></details>
+
+    <!-- 양방향 알점 시스템 안내 -->
+    <details class="fold"><summary data-i18n="rate.howT">알점은 어떻게 매기나요?</summary>
+      <div data-i18n="rate.how">
+        <p><strong>양방향 평가 시스템</strong> — 우버처럼 고객과 업체가 서로 알점을 줍니다. 🥚</p>
+        <ul style="padding-left:1.2em;margin:.5em 0">
+          <li><strong>고객 → 업체:</strong> 일이 끝나면 시간 약속, 소통, 작업 품질, 가격 정확도를 1~5점으로 평가합니다.</li>
+          <li><strong>업체 → 고객:</strong> 업체도 고객의 응답 속도, 예의, 약속 준수를 1~5점으로 평가합니다.</li>
+        </ul>
+        <p><strong>알점이 높으면 좋은 점</strong></p>
+        <ul style="padding-left:1.2em;margin:.5em 0">
+          <li>업체: 알점 4.5 이상이면 검색 상위 노출 + '우수 업체' 뱃지 + 의뢰 우선 배정</li>
+          <li>고객: 알점 4.5 이상이면 견적 응답이 더 빠르고, 인기 업체 우선 배정</li>
+        </ul>
+        <p><strong>알점이 낮으면</strong></p>
+        <ul style="padding-left:1.2em;margin:.5em 0">
+          <li>업체: 3.5 미만이면 운영자가 개선 사항을 안내하고, 3.0 미만이 계속되면 목록에서 비공개 처리</li>
+          <li>고객: 3.0 미만이면 업체가 의뢰를 거절할 수 있음</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold"><summary data-i18n="rate.safeT">알점 조작은 어떻게 막나요?</summary>
+      <div data-i18n="rate.safe">
+        <ul style="padding-left:1.2em;margin:.5em 0">
+          <li><strong>실제 거래만:</strong> Settlo를 통해 성사된 의뢰만 알점을 남길 수 있습니다. 외부 거래나 가짜 계정으로는 평가 불가.</li>
+          <li><strong>양방향 블라인드:</strong> 쌍방이 모두 제출해야 알점이 공개됩니다. 보복 평가를 막습니다.</li>
+          <li><strong>텍스트 리뷰 검토:</strong> 운영자가 비방·광고·허위 내용을 확인하고 걸러냅니다.</li>
+          <li><strong>이상 패턴 감지:</strong> 같은 IP, 단기 대량 평가, 경쟁사 견제 등 비정상 패턴은 자동 플래그 → 운영자 확인.</li>
+          <li><strong>이의 신청:</strong> 부당하다고 느끼면 7일 내 이의 신청. 운영자가 양쪽 이야기를 듣고 판단합니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold"><summary data-i18n="rate.growT">알점으로 성장하는 법</summary>
+      <div data-i18n="rate.grow">
+        <p>Settlo의 알점(🥚)은 구글 별점(★)과 다릅니다. 단순 점수가 아니라 <strong>업체 성장 도구</strong>입니다.</p>
+        <ul style="padding-left:1.2em;margin:.5em 0">
+          <li><strong>월간 리포트:</strong> 매달 항목별 평균 점수와 고객 코멘트를 정리해서 보내 드립니다.</li>
+          <li><strong>개선 제안:</strong> "시간 약속 점수가 낮습니다 → 도착 10분 전 알림을 보내 보세요" 같은 맞춤 제안.</li>
+          <li><strong>등급 연동:</strong> 알점이 꾸준히 4.5 이상이면 Rising → Trusted → Premium 등급 승급이 빨라집니다.</li>
+          <li><strong>고객 뱃지:</strong> 매너 좋은 고객에게 '매너 고객' 뱃지를 달아, 업체가 먼저 응답하고 싶게 만듭니다.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <!-- 전문가 등록 -->
@@ -885,6 +937,13 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     <div class="page-head">
       <h1 tabindex="-1" data-i18n="join.title">전문가로 등록하기</h1>
       <p data-i18n="join.sub">검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 담당자의 신원, ABN, 면허를 확인합니다.</p>
+    </div>
+    <!-- 베타 무료 안내 (전문가 등록 내) -->
+    <div style="background:linear-gradient(135deg,var(--accent),#1a6b25);color:#fff;border-radius:12px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
+      <div>
+        <strong style="font-size:1.1rem" data-i18n="beta.joinT">BETA 기간 혜택</strong><br>
+        <span data-i18n="beta.joinD">지금 등록하시면 <strong>첫 3개월 구독료 무료</strong>. 월 A$39를 아끼면서 플랫폼과 고객을 먼저 만나 보세요.</span>
+      </div>
     </div>
     <div class="join">
       <div class="card">
@@ -942,6 +1001,66 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
         </tbody>
       </table>
       <p class="hint" data-i18n="tier.fair"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 좋은 곳 알리기 (추천) -->
+  <section class="view" id="view-refer" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1" data-i18n="ref.title">내가 아는 좋은 곳 알리기</h1>
+      <p data-i18n="ref.sub">직접 경험한 좋은 업체나 전문가를 알려 주세요. 다른 분이 실제로 연결되면 혜택을 드립니다.</p>
+    </div>
+    <div class="join">
+      <div class="card">
+        <!-- 혜택 안내 -->
+        <div class="ref-benefits" style="background:var(--soft);border-radius:12px;padding:var(--s4);margin-bottom:var(--s4)">
+          <h3 style="margin:0 0 var(--s2);color:var(--accent)" data-i18n="ref.whyT">알려 주면 돌아오는 혜택</h3>
+          <div style="display:grid;gap:var(--s2)">
+            <div style="display:flex;gap:var(--s2);align-items:start">
+              <span style="font-size:1.3rem">1</span>
+              <div><strong data-i18n="ref.b1t">내 요청 우선 처리</strong><br><small data-i18n="ref.b1">추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.</small></div>
+            </div>
+            <div style="display:flex;gap:var(--s2);align-items:start">
+              <span style="font-size:1.3rem">2</span>
+              <div><strong data-i18n="ref.b2t">추천인 크레딧</strong><br><small data-i18n="ref.b2">추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.</small></div>
+            </div>
+            <div style="display:flex;gap:var(--s2);align-items:start">
+              <span style="font-size:1.3rem">3</span>
+              <div><strong data-i18n="ref.b3t">커뮤니티 기여자 뱃지</strong><br><small data-i18n="ref.b3">추천 3건 이상이면 프로필에 '동네 길잡이' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.</small></div>
+            </div>
+          </div>
+          <p style="margin:var(--s2) 0 0;font-size:.85rem;color:var(--muted)" data-i18n="ref.compare">혼자 알고 계시면 언제나 그 한 곳뿐이지만, 알려 주시면 우선 처리 + 크레딧 + 뱃지가 쌓여 갈수록 좋은 서비스를 먼저 받으실 수 있습니다.</p>
+        </div>
+        <!-- 업체 추천 form -->
+        <form id="refer-form" class="step" novalidate>
+          <div class="field"><label for="ref-name" data-i18n="ref.name">업체 또는 전문가 이름</label><input type="text" id="ref-name" required><p class="ferr" id="err-ref-name" hidden></p></div>
+          <div class="grid2">
+            <div class="field"><label for="ref-cat" data-i18n="ref.cat">분야</label><select id="ref-cat"></select></div>
+            <div class="field"><label for="ref-area" data-i18n="ref.area">지역</label><select id="ref-area"></select></div>
+          </div>
+          <div class="field"><label for="ref-contact" data-i18n="ref.contact">업체 연락처</label><input type="text" id="ref-contact" placeholder="전화, 카카오, 이메일 등" required><p class="ferr" id="err-ref-contact" hidden></p></div>
+          <div class="field"><label for="ref-why" data-i18n="ref.why">어떤 점이 좋았나요?</label><textarea id="ref-why" rows="2" placeholder="직접 이용한 경험을 한두 줄로 적어 주세요." required></textarea></div>
+          <div class="field"><label for="ref-my" data-i18n="ref.my">내 연락처 (혜택 받을 곳)</label><input type="text" id="ref-my" placeholder="카카오 ID, 전화번호 또는 이메일" required><p class="ferr" id="err-ref-my" hidden></p></div>
+          <div class="actions"><button type="submit" class="btn" id="btn-refer" data-i18n="btn.refer">추천하기</button></div>
+          <p class="status" id="refer-status" role="status"></p>
+        </form>
+        <div class="done" id="refer-done" hidden>
+          <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3 data-i18n="ref.sentTitle">추천이 접수되었습니다!</h3>
+          <p data-i18n="ref.sent">운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 혜택을 보내 드립니다.</p>
+          <button type="button" class="btn ghost" id="btn-refer-again" data-i18n="btn.referAgain">다른 곳도 추천하기</button>
+        </div>
+      </div>
+      <!-- 업체 혜택 안내 -->
+      <div class="ver-col" style="margin-top:var(--s4)">
+        <h3 data-i18n="ref.bizT">업체·전문가에게도 좋습니다</h3>
+        <ul style="list-style:none;padding:0;display:grid;gap:var(--s2)">
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="font-size:1.1rem">🥚</span><span data-i18n="ref.biz0">베타 기간 중 가입하는 모든 업체 <strong>첫 3개월 구독료 무료</strong>. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz1">고객이 직접 추천한 업체는 <strong>신뢰도 점수</strong>가 높아져 검색 상위에 노출됩니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz2">추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.</span></li>
+          <li style="display:flex;gap:var(--s2);align-items:start"><span style="color:var(--accent);font-weight:700">+</span><span data-i18n="ref.biz3">추천 3건 이상 받은 업체는 <strong>'동네 추천'</strong> 뱃지를 달아 차별화할 수 있습니다.</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1251,11 +1370,12 @@ const I18N = {
     'jb.payQ': '돈은 언제 받으시나요?', 'jb.pay.after': '끝난 뒤에 모두 냄', 'jb.pay.stages': '단계가 끝날 때마다 나누어 냄', 'jb.pay.dep': '예약금 {a} ({p}%) 먼저, 나머지는 끝난 뒤', 'jb.pay.depQ': '예약금 {p}% 먼저, 나머지는 끝난 뒤', 'mn.title': '대표 서비스', 'mn.from': '{p}부터', 'mn.note': '업체가 알려 준 시작 가격입니다 ({d}). 실제 금액은 견적으로 정합니다.',
     'jb.redoOpt': '네, {n}일 안에',
     'td.title': '오늘의 시드니', 'td.time': '시드니 시각 {t}', 'td.next': '다가오는 날', 'td.src': 'NSW 정부 발표 기준입니다. 학기 날짜는 시드니를 포함한 동부 지역 기준입니다.', 'td.tips': '오늘 챙기면 좋은 생활 정보', 'td.more': '정착 안내 모두 보기', 'td.left': '{n}일 뒤', 'td.today': '오늘', 'td.from': '공식 안내: {s}', 'td.open': '공식 사이트 열기',
-    'tier.fresh': '새 업체', 'tier.good': '우수 업체', 'tier.top': '최우수 업체', 'tier.care': '개선 필요', 'tier.title': '등급과 혜택', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 세 곳을 소개할 때 새 업체에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 별점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '별점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '별점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 지역과 확인 상태가 먼저이고, 등급은 그다음입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 우수 업체는 별점 후기 5개와 평점 4.6 이상, 최우수 업체는 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '우수 업체만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '별점은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '별점을 골라 주세요', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 별점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
+    'tier.fresh': '새 업체', 'tier.good': '우수 업체', 'tier.top': '최우수 업체', 'tier.care': '개선 필요', 'tier.title': '등급과 혜택', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 세 곳을 소개할 때 새 업체에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 지역과 확인 상태가 먼저이고, 등급은 그다음입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 우수 업체는 알점 후기 5개와 평점 4.6 이상, 최우수 업체는 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '우수 업체만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
     'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '시드니에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '시드니(NSW) 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
-    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록',
+    'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '좋은 곳 알리기',
+    'ref.title': '내가 아는 좋은 곳 알리기', 'ref.sub': '직접 경험한 좋은 업체나 전문가를 알려 주세요. 다른 분이 실제로 연결되면 혜택을 드립니다.', 'ref.whyT': '알려 주면 돌아오는 혜택', 'ref.b1t': '내 요청 우선 처리', 'ref.b1': '추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.', 'ref.b2t': '추천인 크레딧', 'ref.b2': '추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.', 'ref.b3t': '커뮤니티 기여자 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.', 'ref.compare': '혼자 알고 계시면 언제나 그 한 곳뿐이지만, 알려 주시면 우선 처리 + 크레딧 + 뱃지가 쌓여 갈수록 좋은 서비스를 먼저 받으실 수 있습니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '추천하기', 'ref.sentTitle': '추천이 접수되었습니다!', 'ref.sent': '운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 혜택을 보내 드립니다.', 'btn.referAgain': '다른 곳도 추천하기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천받은 업체가 가입하면 첫 3개월 구독료 무료. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'동네 추천\' 뱃지를 달아 차별화할 수 있습니다.',
     'hero.a': '{country} 생활,', 'hero.b': '모국어로 맡기세요.',
     'hero.sub': '필요한 일을 한 번만 적으세요. 언어와 ABN을 확인한 업체 최대 3곳에 전달하고, 받은 견적을 한 장으로 정리해 드립니다.',
     'soon': '다음 언어',
@@ -1797,7 +1917,13 @@ function tierOf(e) {
   return { id, rank: TIER_RANK[id], done, missed, rated: rated.length, avg };
 }
 const isGood = e => ['good', 'top'].includes(tierOf(e).id);
-const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+function eggSvg(fill, w, h) {
+  const uid = 'e' + (Math.random()*1e6|0);
+  if (fill === 'full') return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#8B6914"/><ellipse cx="18" cy="24" rx="13" ry="17" fill="#F5DEB3"/><ellipse cx="14" cy="17" rx="4" ry="2.5" fill="#fff" opacity=".45"/></svg>`;
+  if (fill === 'half') return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><defs><clipPath id="${uid}"><rect x="0" y="0" width="18" height="46"/></clipPath></defs><ellipse cx="18" cy="25" rx="15" ry="19" fill="#e0d8c8" opacity=".5"/><g clip-path="url(#${uid})"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#8B6914"/><ellipse cx="18" cy="24" rx="13" ry="17" fill="#F5DEB3"/></g></svg>`;
+  return `<svg class="egg-svg" viewBox="0 0 36 46" width="${w||16}" height="${h||20}"><ellipse cx="18" cy="25" rx="15" ry="19" fill="#e0d8c8" opacity=".3" stroke="#ccc" stroke-width="1"/></svg>`;
+}
+function stars(n) { let s=''; const full=Math.floor(n), half=n%1>=0.5?1:0; for(let i=0;i<full;i++) s+=eggSvg('full'); if(half) s+=eggSvg('half'); for(let i=full+half;i<5;i++) s+=eggSvg('empty'); return s; }
 function tierTag(e) {
   const id = tierOf(e).id;
   return id === 'top' || id === 'good' ? h('span', { class: 'tag tier-' + id, text: t('tier.' + id) }) : id === 'fresh' ? h('span', { class: 'tag', text: t('tier.fresh') }) : null;
@@ -1830,7 +1956,7 @@ function expertNode(e, extra) {
   const listed = rated.slice().sort((a, b) => b.at - a.at);
   const proof = all.length ? h('div', { class: 'proof' },
     h('p', { class: 'proof-line' },
-      rated.length ? h('b', { class: 'stars', 'aria-hidden': 'true', text: '★' }) : null,
+      rated.length ? h('b', { class: 'stars', 'aria-hidden': 'true', text: '🥚' }) : null,
       h('b', { text: t('proof.done').replace('{n}', String(jobs.length)) }),
       rated.length ? h('span', { text: t('proof.rating').replace('{r}', (rated.reduce((a, v) => a + v.rating, 0) / rated.length).toFixed(1)).replace('{n}', String(rated.length)) }) : null,
       missed ? h('span', { class: 'missed', text: t('proof.missed').replace('{n}', String(missed)) }) : null,
@@ -1838,7 +1964,7 @@ function expertNode(e, extra) {
     voice ? h('blockquote', { text: voice.text }) : null,
     voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null,
     listed.length > 1 ? h('details', { class: 'all-reviews' }, h('summary', { text: t('proof.all').replace('{n}', String(listed.length)) }),
-      listed.map(v => h('p', null, h('span', { class: 'stars', role: 'img', 'aria-label': v.rating + ' / 5', text: stars(v.rating) }), ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')))) : null,
+      listed.map(v => { const sp = h('span', { class: 'stars egg-row', role: 'img', 'aria-label': v.rating + ' / 5' }); sp.innerHTML = stars(v.rating); return h('p', null, sp, ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')); })) : null,
     h('p', { class: 'proof-src', text: t('proof.pay') })) : null;
   const body = h('div', { class: 'pro-body' },
     h('div', { class: 'pro-head' },
@@ -2484,7 +2610,24 @@ function renderJob() {
 const refreshJob = () => { if (jobLink() && document.visibilityState === 'visible' && S.job && !Object.values(S.job.draft).some(Boolean)) openJob(); };
 
 function drawStars() {
-  $('rv-stars').replaceChildren(...[1, 2, 3, 4, 5].map(n => h('label', null, h('input', { type: 'radio', name: 'rv-rating', value: String(n), 'aria-label': n + ' / 5' }), h('span', { 'aria-hidden': 'true', text: '★' }))));
+  const row = $('rv-stars'); row.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const wrap = document.createElement('label'); wrap.style.cssText = 'position:relative;display:inline-block;width:44px;height:52px;cursor:pointer';
+    const half = document.createElement('input'); half.type = 'radio'; half.name = 'rv-rating'; half.value = String(i - 0.5); half.setAttribute('aria-label', (i-0.5)+' / 5'); half.style.cssText = 'position:absolute;left:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
+    const full = document.createElement('input'); full.type = 'radio'; full.name = 'rv-rating'; full.value = String(i); full.setAttribute('aria-label', i+' / 5'); full.style.cssText = 'position:absolute;right:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
+    const svg = document.createElement('span'); svg.innerHTML = eggSvg('empty', 36, 46); svg.style.cssText = 'display:block;pointer-events:none';
+    wrap.append(half, full, svg); row.append(wrap);
+  }
+  row.addEventListener('change', () => {
+    const val = Number(rvPick('rv-rating')) || 0;
+    row.querySelectorAll('label').forEach((lb, idx) => {
+      const pos = idx + 1;
+      let type = 'empty';
+      if (val >= pos) type = 'full';
+      else if (val >= pos - 0.5) type = 'half';
+      lb.querySelector('span').innerHTML = eggSvg(type, 36, 46);
+    });
+  });
 }
 const rvPick = name => (document.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
 async function sendReview(ev) {
@@ -2694,7 +2837,7 @@ function requestItem(r) {
     hired ? h('p', { class: 'hint', text: '완료 처리한 요청만 그 전문가의 완료 건수와 후기로 공개됩니다. 후기는 고객이 한 말만 적어 주세요.' }) : null,
     was ? h('p', { class: 'hint' }, (own ? '고객이 직접 남긴 후기: ' : '저장된 후기: ') + (was.noshow ? '업체가 오지 않거나 취소함 ' : was.rating ? was.rating + '점 ' : '평점 없음 ') + (str(was.text, 300) ? '“' + str(was.text, 300) + '” ' : ''),
       quietDelete(async () => { await db.doc('reviews/' + r.id).delete(); await db.doc('requests/' + r.id).update({ review: null }); delete drafts[r.id]; })) : null,
-    own && str(was.text) && shown && !shown.text ? h('div', { class: 'actions' }, release, h('span', { class: 'hint', text: '별점은 이미 반영되었습니다. 글은 이름, 연락처, 욕설이 없는지만 보고 공개하세요.' })) : null,
+    own && str(was.text) && shown && !shown.text ? h('div', { class: 'actions' }, release, h('span', { class: 'hint', text: '알점은 이미 반영되었습니다. 글은 이름, 연락처, 욕설이 없는지만 보고 공개하세요.' })) : null,
     was ? h('p', { class: 'hint', text: '점수가 낮다는 이유로 후기를 지우거나 숨기지 마세요. 가짜이거나 개인정보가 있을 때만 지웁니다.' }) : null);
   const korean = str(r.summaryOp || r.summary, 500);
   const news = r.news && typeof r.news === 'object' && NEWS[r.news.act] ? r.news : null, who = news && news.by !== 'customer' ? (S.experts.find(e => e.id === news.by) || {}).name : '고객';
@@ -2781,7 +2924,7 @@ function vetForm(e) {
       h('div', { class: 'vet-grid' }, field('insBy', '보험사'), field('insNo', '증권 번호', '', 60), field('insCover', '보장 종류와 금액', '', 120), field('insAt', '증서를 본 날', 'date'), field('insUntil', '만료일', 'date'))),
     h('fieldset', null, h('legend', { text: '6. 이전 고객 (선택)' }),
       h('div', { class: 'vet-grid' }, field('refN', '통화로 확인한 이전 고객 수', '', 2), field('refAt', '마지막으로 통화한 날', 'date'), field('refNote', '들은 내용', '', 300)),
-      h('p', { class: 'hint', text: '업체가 고객에게 먼저 허락을 받은 뒤 소개한 분에게만 연락합니다. 고객의 이름과 연락처는 적지 마세요. 공개되는 것은 확인한 사람 수뿐이고, 별점에는 들어가지 않습니다.' })),
+      h('p', { class: 'hint', text: '업체가 고객에게 먼저 허락을 받은 뒤 소개한 분에게만 연락합니다. 고객의 이름과 연락처는 적지 마세요. 공개되는 것은 확인한 사람 수뿐이고, 알점에는 들어가지 않습니다.' })),
     h('fieldset', null, h('legend', { text: '메모' }), field('note', '운영자만 보는 메모', '', 300)),
     h('p', { class: 'hint', text: '공개되는 것은 신원을 확인했다는 표시, 확인한 언어, ABN, 면허 번호, 확인일과 만료일입니다. 신분증 종류, 통화 메모, 보험사, 증권 번호, 메모는 운영자만 봅니다.' }),
     h('div', { class: 'actions' }, btn, msg));
@@ -2856,7 +2999,7 @@ function tierLine(e) {
   return h('div', null,
     h('div', { class: 'kv' }, h('span', null, h('b', { text: '등급' }), h('span', { class: 'tag' + (x.id === 'care' ? ' tag-warn' : ''), text: TIER_KO[x.id] })),
       kv('최근 12개월', '완료 ' + x.done + '건 · ' + (x.rated ? '평점 ' + x.avg.toFixed(1) + ' (' + x.rated + '개)' : '평점 없음') + ' · 약속 어김 ' + x.missed + '건'),
-      kv('다음 등급', goal ? goal[0] + ': 별점 후기 ' + goal[1].jobs + '개, 평점 ' + goal[1].avg + ' 이상, 약속 어김 3% 이하' : '')),
+      kv('다음 등급', goal ? goal[0] + ': 알점 후기 ' + goal[1].jobs + '개, 평점 ' + goal[1].avg + ' 이상, 약속 어김 3% 이하' : '')),
     x.id === 'care' ? h('p', { class: 'hint', text: '연결 순서가 맨 뒤로 갑니다. 업체에 이유를 알리고 고칠 기회를 준 뒤, 나아지지 않으면 공개를 멈추세요.' }) : null);
 }
 function expertItem(e) {
@@ -3023,6 +3166,7 @@ function applyLang() {
   fillSelect($('req-cat'), openCats().map(c => [c.id, c[S.lang] || c.ko]), t('opt.choose')); fillSelect($('req-area'), areas, t('area.any'));
   fillSelect($('ex-cat'), pros, t('ex.allCats')); fillSelect($('ex-area'), areas, t('ex.allAreas'));
   fillSelect($('j-cat'), pros, t('opt.choose')); fillSelect($('j-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
+  fillSelect($('ref-cat'), pros, t('opt.choose')); fillSelect($('ref-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
   $('ex-cat').setAttribute('aria-label', t('f.cat')); $('ex-area').setAttribute('aria-label', t('f.area'));
   $('lang-stack').replaceChildren(...LIVE_LANGS.filter(l => l !== S.lang).map(l => {
     const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, S.mode === 'request' ? 'hero.b' : 'n.heroB') }));
@@ -3244,6 +3388,25 @@ $('join-form').addEventListener('submit', sendJoin);
 drawStars(); $('review-form').addEventListener('submit', sendReview);
 $('review-form').addEventListener('change', () => { $('rv-stars-box').hidden = rvPick('rv-outcome') !== 'done'; });
 $('btn-join-again').addEventListener('click', () => { S.joined = false; renderJoin(); $('j-name').focus(); });
+
+/* ── 추천 폼 ── */
+$('refer-form').addEventListener('submit', async ev => {
+  ev.preventDefault(); clearErrors($('refer-form'));
+  const name = $('ref-name').value.trim(), cat = $('ref-cat').value, area = $('ref-area').value;
+  const contact = $('ref-contact').value.trim(), why = $('ref-why').value.trim(), my = $('ref-my').value.trim();
+  let ok = true;
+  if (!name) { fieldError('ref-name', '업체 이름을 적어 주세요.'); ok = false; }
+  if (!contact) { fieldError('ref-contact', '업체 연락처를 적어 주세요.'); ok = false; }
+  if (!my) { fieldError('ref-my', '혜택 받을 연락처를 적어 주세요.'); ok = false; }
+  if (!ok) return;
+  $('btn-refer').disabled = true; $('refer-status').textContent = '보내는 중…';
+  try {
+    if (HOSTED) await db.submit('submit_referral', { name, cat, area, contact, why, referrer_contact: my, lang: S.lang });
+    $('refer-form').hidden = true; $('refer-done').hidden = false;
+  } catch (e) { $('refer-status').textContent = '전송 실패: ' + e.message; }
+  $('btn-refer').disabled = false;
+});
+$('btn-refer-again').addEventListener('click', () => { $('refer-form').hidden = false; $('refer-done').hidden = true; $('refer-form').reset(); $('ref-name').focus(); });
 [['req-cat', 'cat'], ['req-area', 'area'], ['req-when', 'when'], ['req-budget', 'budget']].forEach(([id, key]) => $(id).addEventListener('change', () => {
   delete S.aiFilled[key]; S.picked = null; renderQuick(); renderSummary(); renderMatches();
 }));
