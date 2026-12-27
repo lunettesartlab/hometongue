@@ -226,13 +226,14 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .tier-top{border-color:var(--gold);background:var(--gold);color:#2B1C0C}
 .rv{border:0;margin:0;padding:0}
 .rv legend{font-weight:600;padding:0}
-.star-row{display:flex;gap:6px;align-items:center}
-.star-row label{position:relative;display:grid;place-items:center;width:44px;height:52px;cursor:pointer}
-.star-row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.star-row .egg-svg,.star-row svg{width:36px;height:46px;transition:transform .15s}
-.star-row svg [opacity]{opacity:.75}
-.star-row label:hover .egg-svg{transform:scale(1.12)}
-.star-row label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-2px;border-radius:10px}
+.nest{display:block;width:88px;height:36px;flex:none}
+.nest-line{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;white-space:nowrap}
+.nest-line b{color:var(--ink)}
+.nest-pick{position:relative;width:100%;max-width:340px;aspect-ratio:220/90;margin-top:var(--s2)}
+.nest-pick .nest{width:100%;height:100%}
+.nest-pick input{position:absolute;top:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.nest-pick:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
+.nest-num{margin:var(--s1,4px) 0 0;font-weight:600}
 .egg-row{display:inline-flex;gap:1px;vertical-align:middle}
 .ver-col{display:grid;gap:var(--s5);align-content:start}
 .notice{margin-top:var(--s5);padding:var(--s4) var(--s5);border-left:4px solid var(--warn);background:var(--soft);font-weight:600}
@@ -1213,7 +1214,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <label class="pick"><input type="radio" name="rv-outcome" id="rv-done" value="done"><span data-i18n="rv.done"></span></label>
           <label class="pick"><input type="radio" name="rv-outcome" id="rv-noshow" value="noshow"><span data-i18n="rv.noshow"></span></label>
         </fieldset>
-        <fieldset class="rv" id="rv-stars-box" hidden><legend data-i18n="rv.stars"></legend><div class="star-row" id="rv-stars"></div></fieldset>
+        <fieldset class="rv" id="rv-stars-box" hidden><legend data-i18n="rv.stars"></legend><div id="rv-stars"></div></fieldset>
         <div class="field"><label for="rv-text" data-i18n="rv.text"></label><textarea id="rv-text" class="short" maxlength="300"></textarea><p class="hint" data-i18n="rv.hint"></p></div>
         <div class="actions"><button type="submit" class="btn" id="btn-review" data-i18n="rv.send"></button></div>
         <p class="status" id="review-status" role="status"></p>
@@ -1554,7 +1555,7 @@ const I18N = {
     'jb.payQ': '돈은 언제 받으시나요?', 'jb.pay.after': '끝난 뒤에 모두 냄', 'jb.pay.stages': '단계가 끝날 때마다 나누어 냄', 'jb.pay.dep': '예약금 {a} ({p}%) 먼저, 나머지는 끝난 뒤', 'jb.pay.depQ': '예약금 {p}% 먼저, 나머지는 끝난 뒤', 'mn.title': '대표 서비스', 'mn.from': '{p}부터', 'mn.note': '업체가 알려 준 시작 가격입니다 ({d}). 실제 금액은 견적으로 정합니다.',
     'jb.redoOpt': '네, {n}일 안에',
     'td.title': '오늘의 호주', 'td.time': '호주 동부 시각 {t}', 'td.next': '다가오는 날', 'td.src': '호주 연방 및 각 주 정부 발표 기준입니다.', 'td.tips': '오늘 챙기면 좋은 생활 정보', 'td.more': '정착 안내 모두 보기', 'td.left': '{n}일 뒤', 'td.today': '오늘', 'td.from': '공식 안내: {s}', 'td.open': '공식 사이트 열기',
-    'tier.fresh': '🥚 알 등급', 'tier.good': '🐣 병아리 등급', 'tier.top': '🐥 참새 등급', 'tier.care': '💔 깨진 알', 'tier.title': '알에서 새까지 — 성장 등급', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 알에서 시작해 후기가 쌓이면 부화합니다. 세 곳을 소개할 때 알 등급에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하이고 후기 5개를 전화로 확인한 경우. 알이 부화해 병아리가 됩니다. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 병아리가 참새로 성장합니다. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 알이 깨져 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 알에서 병아리, 참새로 성장하는 길은 오직 좋은 서비스뿐입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 병아리 등급은 알점 후기 5개와 평점 4.6 이상, 참새 등급은 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 또 운영자가 고객에게 전화해 후기 5개를 확인해야 부화합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '병아리 이상만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다. 실제 고객이 남긴 후기인지 확인하려고 운영자가 전화드릴 수 있습니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.notYet': '아직 후기가 열리지 않았습니다. 내 요청 화면에서 일이 끝났다고 눌러 주세요. 업체도 확인하거나 3일이 지나면 열립니다.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
+    'tier.fresh': '🥚 알 등급', 'tier.good': '🐣 병아리 등급', 'tier.top': '🐥 참새 등급', 'tier.care': '💔 깨진 알', 'tier.title': '알에서 새까지 — 성장 등급', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 알에서 시작해 후기가 쌓이면 부화합니다. 세 곳을 소개할 때 알 등급에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하이고 후기 5개를 전화로 확인한 경우. 알이 부화해 병아리가 됩니다. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 병아리가 참새로 성장합니다. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 알이 깨져 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 알에서 병아리, 참새로 성장하는 길은 오직 좋은 서비스뿐입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 병아리 등급은 알점 후기 5개와 평점 4.6 이상, 참새 등급은 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 또 운영자가 고객에게 전화해 후기 5개를 확인해야 부화합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '병아리 이상만', 'proof.new': '새 업체', 'proof.none': '아직 후기가 없습니다', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다. 실제 고객이 남긴 후기인지 확인하려고 운영자가 전화드릴 수 있습니다.', 'rv.send': '후기 보내기', 'rv.how': '알의 왼쪽을 누르면 반 개, 오른쪽을 누르면 한 개입니다.', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.notYet': '아직 후기가 열리지 않았습니다. 내 요청 화면에서 일이 끝났다고 눌러 주세요. 업체도 확인하거나 3일이 지나면 열립니다.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
     'rate.howT': '알점은 어떻게 매기나요?', 'rate.how': '고객과 업체가 모두 일이 끝났다고 눌러야 후기가 열립니다. 업체가 누르지 않아도 고객이 누른 지 3일이 지나면 열립니다. 고객이 알 1개부터 5개까지 반 개 단위로 점수를 고르고, 원하면 한 줄 후기를 적습니다. 좋은 점수도 낮은 점수도 똑같이 반영합니다.', 'rate.growT': '알 온도는 어떻게 오르나요?', 'rate.grow': '모든 업체는 20도의 알에서 시작합니다. 후기가 좋으면 온도가 오르고 나쁘면 식습니다. 최근 12개월 후기 5개와 평균 4.6점, 약속 어김 3% 이하를 모두 채우고, 운영자가 고객에게 전화해 후기 5개를 확인해야만 100도가 되어 병아리로 부화합니다. 평균이 모자라거나 전화 확인이 끝나지 않으면 후기가 많아도 100도가 되지 않습니다. 부화한 뒤에는 다시 20도에서 다음 등급을 향해 갑니다.', 'rate.safeT': '알점 조작은 어떻게 막나요?', 'rate.safe': 'Settlo에서 연결되어 일이 끝난 고객만 알점을 남길 수 있습니다. 운영자가 양쪽에 직접 확인하고 후기 링크를 보내기도 합니다. 업체가 오지 않았다면 고객이 바로 알릴 수 있습니다. 업체가 부화하기 전에 운영자가 고객에게 전화해 후기 5개가 진짜인지 확인합니다. 후기 링크는 14일 동안 한 번만 쓸 수 있습니다. 후기 글은 운영자가 개인정보가 없는지 확인한 뒤 공개하며, 점수가 낮다는 이유로 지우거나 숨기지 않습니다. 돈을 내도 알점과 온도는 오르지 않습니다.', 'egg.title': '업체는 알에서 자랍니다', 'egg.sub': '후기가 좋으면 알이 따뜻해지고 나쁘면 식습니다. 후기 5개와 평균 4.6점을 채우고 전화 확인까지 끝나면 100도에서 끓어 병아리가 나옵니다. 아래 버튼을 눌러 보세요.', 'egg.good': '좋은 후기 추가', 'egg.poor': '낮은 후기 추가', 'egg.again': '처음부터', 'egg.deg': '도', 'egg.temp': '알 온도 {n}도', 'egg.aria': '알 온도 {n}도', 'egg.tally': '후기 {n}개, 평균 {a}', 'egg.demoNote': '등급이 자라는 모습을 보여 주는 예시이며, 후기마다 전화 확인을 마친 것으로 칩니다. 실제 업체나 후기가 아닙니다.', 'egg.goal0': '후기 {n}/{j}개, 확인 전화 {c}/{k}통, 평균 {a}점부터 부화', 'egg.goal1': '후기 {n}/{j}개, 평균 {a}점부터 참새', 'egg.rest': '잠시 쉬는 중', 'egg.mStart': '후기가 쌓이면 알에 금이 갑니다.', 'egg.mSoon': '눈이 보입니다. 곧 끓을 것 같습니다.', 'egg.mGood': '부화했습니다. 이제 같은 조건에서 먼저 소개됩니다.', 'egg.mTop': '다 자랐습니다. 이제 가장 먼저 소개됩니다.', 'egg.mCold': '알이 식었습니다. 좋은 후기가 오면 다시 따뜻해집니다.', 'egg.mHeld': '후기는 다 모였지만 평균이 모자라 100도가 되지 않고 기다립니다.', 'egg.mRest': '기준 아래로 내려가 잠들었습니다. 다시 기준을 채우면 깨어납니다.', 'egg.boil': '보글보글, 100도입니다!', 'egg.cool': '식었어요', 'egg.up1': '병아리가 깨어났어요!', 'egg.up2': '참새가 됐어요!', 'egg.s0': '그냥 알', 'egg.s1': '따뜻한 알', 'egg.s2': '흔들리는 알', 'egg.s3': '금 간 알', 'egg.s4': '깨지는 알', 'egg.s5': '갓 깬 병아리', 'egg.s6': '솜털 병아리', 'egg.s7': '깃털 난 병아리', 'egg.s8': '날개 편 병아리', 'egg.s9': '날갯짓하는 병아리', 'egg.s10': '참새',
     'gm.xp': '경험치', 'gm.xpNext': '다음 등급까지 {n}XP', 'gm.streak': '연속 좋은 후기', 'gm.streakN': '🔥 {n}회 연속', 'gm.leaderT': '이달의 리더보드', 'gm.leaderSub': '카테고리별 월간 순위 — 알점·완료 건수·약속 이행률로 경쟁합니다', 'gm.rank': '순위', 'gm.score': '점수', 'gm.monthBest': '🏆 이달의 업체', 'gm.badge': '뱃지', 'gm.badgeT': '나의 뱃지', 'gm.b.first': '🥚 첫 알점', 'gm.b.firstD': '첫 번째 후기를 남겼습니다', 'gm.b.five': '🐣 다섯 알', 'gm.b.fiveD': '후기 5개 달성', 'gm.b.refer': '📢 알 전파자', 'gm.b.referD': '좋은 업체를 3명에게 추천', 'gm.b.guard': '🛡️ 둥지 지킴이', 'gm.b.guardD': '솔직한 후기로 커뮤니티를 지켰습니다', 'gm.b.streak3': '🔥 3연속', 'gm.b.streak3D': '3회 연속 좋은 후기', 'gm.b.streak5': '🔥🔥 5연속', 'gm.b.streak5D': '5회 연속 좋은 후기 — 대단해요!', 'gm.b.ten': '🐥 열 알 마스터', 'gm.b.tenD': '후기 10개 달성 — 참새 등급 기여자', 'gm.level': '레벨 {n}', 'gm.custT': '나의 Settlo 활동', 'gm.custSub': '후기를 남기고, 추천하고, 뱃지를 모아 보세요',
     'cm.title': '둥지 커뮤니티', 'cm.sub': '호주 정착 정보를 나누고, 좋은 업체를 추천하고, 질문하세요', 'cm.post': '글쓰기', 'cm.ask': '질문하기', 'cm.tip': '꿀팁 공유', 'cm.rec': '업체 추천', 'cm.discuss': '자유 토론', 'cm.empty': '아직 글이 없습니다. 첫 번째 글을 남겨 보세요!', 'cm.login': '글을 쓰려면 카카오톡 또는 전화번호로 인증하세요', 'cm.rules': '커뮤니티 규칙', 'cm.rule1': '서로 존중하며 대화합니다', 'cm.rule2': '허위 정보나 광고성 글은 삭제됩니다', 'cm.rule3': '개인정보(전화번호, 주소)는 공개하지 마세요', 'cm.like': '도움돼요', 'cm.reply': '답글', 'cm.report': '신고', 'cm.hot': '인기글', 'cm.new': '최신글', 'cm.catAll': '전체', 'cm.verified': '인증 회원', 'cm.helper': '둥지 도우미', 'cm.helperD': '5개 이상 도움 답변을 남긴 회원', 'cm.xpPost': '+10 XP', 'cm.xpReply': '+5 XP', 'cm.xpLike': '+2 XP',
@@ -1682,7 +1683,7 @@ const I18N = {
     'jb.payQ': '何时收款？', 'jb.pay.after': '完工后一次付清', 'jb.pay.stages': '每完成一个阶段付一次', 'jb.pay.dep': '先付定金 {a}（{p}%），余款完工后付', 'jb.pay.depQ': '先付定金 {p}%，余款完工后付', 'mn.title': '主要服务', 'mn.from': '{p} 起', 'mn.note': '商家提供的起始价格（{d}）。实际金额以报价为准。',
     'jb.redoOpt': '是，{n} 天内',
     'td.title': '今日悉尼', 'td.time': '悉尼时间 {t}', 'td.next': '即将到来的日子', 'td.src': '依据 NSW 政府公布的信息。学期日期适用于包括悉尼在内的东部地区。', 'td.tips': '今天值得了解的生活信息', 'td.more': '查看全部安家指南', 'td.left': '{n} 天后', 'td.today': '今天', 'td.from': '官方信息：{s}', 'td.open': '打开官方网站',
-    'tier.fresh': '新商家', 'tier.good': '优秀商家', 'tier.top': '顶级商家', 'tier.care': '需要改进', 'tier.title': '等级与权益', 'tier.freshHow': '完成核实后的起始等级。每次推荐三家时，也会为新商家留一个名额', 'tier.goodHow': '近 12 个月有 5 条星级评价，平均 4.6 分以上，失约率不超过 3%，且有 5 条评价经电话核实。显示徽章，同等条件下优先推荐', 'tier.topHow': '15 条星级评价，平均 4.8 分以上，失约率不超过 3%。显示金色徽章，最先推荐', 'tier.careHow': '有 3 条以上星级评价且平均低于 4.0 分，或两次失约。排在最后推荐，若无改善将停止公开', 'tier.fair': '等级只由客户评价决定，不能花钱购买。地区和核实情况优先，其次才是等级。', 'tier.whatT': '商家等级如何确定？', 'tier.what': '根据通过本平台联系的客户在近 12 个月内的评价确定。优秀商家需要 5 条星级评价且平均 4.6 分以上，顶级商家需要 15 条且 4.8 分以上，失约率均不超过 3%。此外，运营者须致电客户核实 5 条评价。等级高的商家在同等条件下优先显示。等级不能购买，也不代表质量保证。', 'ex.onlyGood': '仅看优秀商家', 'proof.missed': '失约 {n} 次', 'proof.all': '查看全部 {n} 条评价', 'rv.title': '您的体验如何？', 'rv.sub': '星级会立即计入商家等级。满意或不满意，都请如实告诉我们。', 'rv.outcome': '工作完成了吗？', 'rv.done': '是的，已完成', 'rv.noshow': '商家没有来或取消了', 'rv.stars': '请选择星级', 'rv.text': '一句话评价（选填）', 'rv.hint': '请不要填写姓名、地址或联系方式。文字经运营者确认不含个人信息后公开。运营者可能会致电核实评价是否由真实客户留下。', 'rv.send': '提交评价', 'rv.need': '请选择完成情况和星级。', 'rv.notYet': '评价尚未开放。请在我的需求页面点击工作已完成。商家确认或 3 天后即可评价。', 'rv.closed': '您已提交过评价，或链接已过期。', 'rv.thanksT': '谢谢', 'rv.thanks': '您的评价会帮助下一位客户选择商家。', 'ask.head': '您对这家商家满意吗？', 'ask.tail': '链接 14 天内有效，只能使用一次。好评和差评都会同样计入。',
+    'tier.fresh': '新商家', 'tier.good': '优秀商家', 'tier.top': '顶级商家', 'tier.care': '需要改进', 'tier.title': '等级与权益', 'tier.freshHow': '完成核实后的起始等级。每次推荐三家时，也会为新商家留一个名额', 'tier.goodHow': '近 12 个月有 5 条星级评价，平均 4.6 分以上，失约率不超过 3%，且有 5 条评价经电话核实。显示徽章，同等条件下优先推荐', 'tier.topHow': '15 条星级评价，平均 4.8 分以上，失约率不超过 3%。显示金色徽章，最先推荐', 'tier.careHow': '有 3 条以上星级评价且平均低于 4.0 分，或两次失约。排在最后推荐，若无改善将停止公开', 'tier.fair': '等级只由客户评价决定，不能花钱购买。地区和核实情况优先，其次才是等级。', 'tier.whatT': '商家等级如何确定？', 'tier.what': '根据通过本平台联系的客户在近 12 个月内的评价确定。优秀商家需要 5 条星级评价且平均 4.6 分以上，顶级商家需要 15 条且 4.8 分以上，失约率均不超过 3%。此外，运营者须致电客户核实 5 条评价。等级高的商家在同等条件下优先显示。等级不能购买，也不代表质量保证。', 'ex.onlyGood': '仅看优秀商家', 'proof.new': '新商家', 'proof.none': '暂无评价', 'proof.missed': '失约 {n} 次', 'proof.all': '查看全部 {n} 条评价', 'rv.title': '您的体验如何？', 'rv.sub': '星级会立即计入商家等级。满意或不满意，都请如实告诉我们。', 'rv.outcome': '工作完成了吗？', 'rv.done': '是的，已完成', 'rv.noshow': '商家没有来或取消了', 'rv.stars': '请选择星级', 'rv.text': '一句话评价（选填）', 'rv.hint': '请不要填写姓名、地址或联系方式。文字经运营者确认不含个人信息后公开。运营者可能会致电核实评价是否由真实客户留下。', 'rv.send': '提交评价', 'rv.how': '点击蛋的左侧为半个，右侧为一个。', 'rv.need': '请选择完成情况和星级。', 'rv.notYet': '评价尚未开放。请在我的需求页面点击工作已完成。商家确认或 3 天后即可评价。', 'rv.closed': '您已提交过评价，或链接已过期。', 'rv.thanksT': '谢谢', 'rv.thanks': '您的评价会帮助下一位客户选择商家。', 'ask.head': '您对这家商家满意吗？', 'ask.tail': '链接 14 天内有效，只能使用一次。好评和差评都会同样计入。',
     'why.id': '负责人身份已核实', 'ver.id': '负责人身份', 'ver.idHow': '视频通话核对本人与证件，不保留副本', 'visit.head': '以下商家将与您联系', 'visit.code': '上门核对码', 'visit.how': '商家到达或来电时，请询问此号码。若对方不知道，请不要开门，并告诉我们。', 'visit.pro': '到达或致电时，请向客户说出此号码。', 'visit.tail': '支付订金前，请取得书面的价格和工作范围。',
     'ver.ins': '保险', 'ver.lang': '服务语言', 'ver.langHow': '由运营人员通话确认', 'why.lang': '已通话确认语言', 'why.until': '有效至 {d}',
     'nav.guide': '安家指南', 'hub.title': '澳洲生活所需，尽在一处', 'hub.sub': '先开放现在能用的，其余的将根据大家的反馈决定顺序。', 'hub.now': '现在可用', 'hub.check': '正在核实商家', 'hub.ask': '正在征求意见', 'faq.title': '常见问题', 'g.title': '在澳洲的头三个月', 'g.sub': '如果您刚到悉尼，可以按这个顺序进行。完成后打勾，勾选只保存在本设备上。', 'g.count': '{n} 项中已完成 {d} 项', 'g.all': '全部', 'g.week': '第一周', 'g.month': '第一个月', 'g.three': '三个月内', 'g.done': '已完成', 'g.official': '官方说明', 'g.stuck': '这件事很难办', 'g.note': '以悉尼（新州）为准的一般信息，不构成法律、税务或移民建议。规定可能变动，请以官方说明为准。整理日期：2026 年 12 月 26 日。', 'ex.q': '按名称或服务搜索', 'ex.lang': '服务语言', 'ex.titleAny': '用您的语言服务的专业人士', 'ex.meanT': '“有核对记录”是什么意思？', 'ex.mean': '我们只公开运营者已核实负责人身份、用服务语言通话并核实 ABN 的商家。需要执照的类别还会在登记册上查询执照。保险仅在查看凭证后显示。以上为核实当日的情况，不保证质量或价格。委托前请取得书面的价格和范围。', 'r.open': '反映问题', 'r.why': '遇到了什么问题？', 'r.lang': '语言不通', 'r.licence': '执照或信息不属实', 'r.price': '价格与约定不符', 'r.noshow': '联系不上或没有来', 'r.other': '其他问题', 'r.raw': '具体是什么事？', 'r.send': '发送', 'r.done': '谢谢。运营者会查看并重新核实该商家。',
@@ -1805,7 +1806,7 @@ const I18N = {
     'jb.payQ': 'Khi nào bạn nhận tiền?', 'jb.pay.after': 'Trả hết sau khi xong', 'jb.pay.stages': 'Trả theo từng giai đoạn hoàn thành', 'jb.pay.dep': 'Đặt cọc {a} ({p}%), phần còn lại sau khi xong', 'jb.pay.depQ': 'Đặt cọc {p}%, phần còn lại sau khi xong', 'mn.title': 'Dịch vụ chính', 'mn.from': 'Từ {p}', 'mn.note': 'Giá khởi điểm do doanh nghiệp cung cấp ({d}). Số tiền thật theo báo giá.',
     'jb.redoOpt': 'Có, trong {n} ngày',
     'td.title': 'Úc hôm nay', 'td.time': 'Giờ Đông Úc {t}', 'td.next': 'Những ngày sắp tới', 'td.src': 'Theo thông báo của chính phủ liên bang và các bang Úc.', 'td.tips': 'Thông tin đời sống nên biết hôm nay', 'td.more': 'Xem toàn bộ hướng dẫn', 'td.left': 'Còn {n} ngày', 'td.today': 'Hôm nay', 'td.from': 'Nguồn chính thức: {s}', 'td.open': 'Mở trang chính thức',
-    'tier.fresh': 'Mới tham gia', 'tier.good': 'Xuất sắc', 'tier.top': 'Hàng đầu', 'tier.care': 'Cần cải thiện', 'tier.title': 'Cấp bậc và quyền lợi', 'tier.freshHow': 'Cấp khởi đầu sau khi được xác minh. Mỗi lần giới thiệu ba nơi, chúng tôi dành một chỗ cho nơi mới', 'tier.goodHow': 'Trong 12 tháng có 5 đánh giá sao, trung bình từ 4.6, tỷ lệ lỡ hẹn không quá 3% và 5 đánh giá đã được xác minh qua điện thoại. Có huy hiệu và được giới thiệu trước khi điều kiện ngang nhau', 'tier.topHow': '15 đánh giá sao, trung bình từ 4.8, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu vàng và được giới thiệu đầu tiên', 'tier.careHow': 'Từ 3 đánh giá sao với trung bình dưới 4.0, hoặc lỡ hẹn hai lần. Được giới thiệu sau cùng và ngừng hiển thị nếu không cải thiện', 'tier.fair': 'Cấp bậc chỉ dựa trên đánh giá của khách và không thể mua bằng tiền. Khu vực và tình trạng xác minh được xét trước, sau đó mới đến cấp bậc.', 'tier.whatT': 'Cấp bậc được xác định thế nào?', 'tier.what': 'Dựa trên đánh giá trong 12 tháng gần đây của khách được kết nối tại đây. Xuất sắc cần 5 đánh giá sao và trung bình từ 4.6. Hàng đầu cần 15 đánh giá và từ 4.8. Cả hai phải có tỷ lệ lỡ hẹn không quá 3%. Ngoài ra, người vận hành phải gọi điện cho khách để xác minh 5 đánh giá. Cấp cao hơn được hiển thị trước khi điều kiện ngang nhau. Cấp bậc không thể mua và không phải là bảo đảm chất lượng.', 'ex.onlyGood': 'Chỉ nơi xuất sắc', 'proof.missed': 'Lỡ hẹn {n} lần', 'proof.all': 'Xem tất cả {n} đánh giá', 'rv.title': 'Bạn thấy thế nào?', 'rv.sub': 'Số sao được tính ngay vào cấp bậc của doanh nghiệp. Hài lòng hay chưa, xin hãy nói thật.', 'rv.outcome': 'Công việc đã được thực hiện chưa?', 'rv.done': 'Rồi, đã xong', 'rv.noshow': 'Họ không đến hoặc đã hủy', 'rv.stars': 'Hãy chọn số sao', 'rv.text': 'Nhận xét ngắn (không bắt buộc)', 'rv.hint': 'Đừng ghi tên, địa chỉ hay thông tin liên hệ. Nhận xét được hiển thị sau khi người vận hành kiểm tra không có thông tin cá nhân. Người vận hành có thể gọi điện để xác minh đánh giá là của khách thật.', 'rv.send': 'Gửi đánh giá', 'rv.need': 'Hãy chọn tình trạng công việc và số sao.', 'rv.notYet': 'Chưa thể đánh giá. Hãy bấm công việc đã xong ở trang yêu cầu của bạn. Bạn có thể đánh giá khi doanh nghiệp xác nhận hoặc sau 3 ngày.', 'rv.closed': 'Bạn đã gửi đánh giá hoặc liên kết đã hết hạn.', 'rv.thanksT': 'Cảm ơn bạn', 'rv.thanks': 'Đánh giá của bạn giúp người sau chọn nơi phù hợp.', 'ask.head': 'Bạn thấy doanh nghiệp vừa rồi thế nào?', 'ask.tail': 'Liên kết dùng được một lần trong 14 ngày. Đánh giá tốt hay xấu đều được tính như nhau.',
+    'tier.fresh': 'Mới tham gia', 'tier.good': 'Xuất sắc', 'tier.top': 'Hàng đầu', 'tier.care': 'Cần cải thiện', 'tier.title': 'Cấp bậc và quyền lợi', 'tier.freshHow': 'Cấp khởi đầu sau khi được xác minh. Mỗi lần giới thiệu ba nơi, chúng tôi dành một chỗ cho nơi mới', 'tier.goodHow': 'Trong 12 tháng có 5 đánh giá sao, trung bình từ 4.6, tỷ lệ lỡ hẹn không quá 3% và 5 đánh giá đã được xác minh qua điện thoại. Có huy hiệu và được giới thiệu trước khi điều kiện ngang nhau', 'tier.topHow': '15 đánh giá sao, trung bình từ 4.8, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu vàng và được giới thiệu đầu tiên', 'tier.careHow': 'Từ 3 đánh giá sao với trung bình dưới 4.0, hoặc lỡ hẹn hai lần. Được giới thiệu sau cùng và ngừng hiển thị nếu không cải thiện', 'tier.fair': 'Cấp bậc chỉ dựa trên đánh giá của khách và không thể mua bằng tiền. Khu vực và tình trạng xác minh được xét trước, sau đó mới đến cấp bậc.', 'tier.whatT': 'Cấp bậc được xác định thế nào?', 'tier.what': 'Dựa trên đánh giá trong 12 tháng gần đây của khách được kết nối tại đây. Xuất sắc cần 5 đánh giá sao và trung bình từ 4.6. Hàng đầu cần 15 đánh giá và từ 4.8. Cả hai phải có tỷ lệ lỡ hẹn không quá 3%. Ngoài ra, người vận hành phải gọi điện cho khách để xác minh 5 đánh giá. Cấp cao hơn được hiển thị trước khi điều kiện ngang nhau. Cấp bậc không thể mua và không phải là bảo đảm chất lượng.', 'ex.onlyGood': 'Chỉ nơi xuất sắc', 'proof.new': 'Doanh nghiệp mới', 'proof.none': 'Chưa có đánh giá', 'proof.missed': 'Lỡ hẹn {n} lần', 'proof.all': 'Xem tất cả {n} đánh giá', 'rv.title': 'Bạn thấy thế nào?', 'rv.sub': 'Số sao được tính ngay vào cấp bậc của doanh nghiệp. Hài lòng hay chưa, xin hãy nói thật.', 'rv.outcome': 'Công việc đã được thực hiện chưa?', 'rv.done': 'Rồi, đã xong', 'rv.noshow': 'Họ không đến hoặc đã hủy', 'rv.stars': 'Hãy chọn số sao', 'rv.text': 'Nhận xét ngắn (không bắt buộc)', 'rv.hint': 'Đừng ghi tên, địa chỉ hay thông tin liên hệ. Nhận xét được hiển thị sau khi người vận hành kiểm tra không có thông tin cá nhân. Người vận hành có thể gọi điện để xác minh đánh giá là của khách thật.', 'rv.send': 'Gửi đánh giá', 'rv.how': 'Bấm nửa trái quả trứng là nửa điểm, nửa phải là một điểm.', 'rv.need': 'Hãy chọn tình trạng công việc và số sao.', 'rv.notYet': 'Chưa thể đánh giá. Hãy bấm công việc đã xong ở trang yêu cầu của bạn. Bạn có thể đánh giá khi doanh nghiệp xác nhận hoặc sau 3 ngày.', 'rv.closed': 'Bạn đã gửi đánh giá hoặc liên kết đã hết hạn.', 'rv.thanksT': 'Cảm ơn bạn', 'rv.thanks': 'Đánh giá của bạn giúp người sau chọn nơi phù hợp.', 'ask.head': 'Bạn thấy doanh nghiệp vừa rồi thế nào?', 'ask.tail': 'Liên kết dùng được một lần trong 14 ngày. Đánh giá tốt hay xấu đều được tính như nhau.',
     'why.id': 'Đã xác minh danh tính người phụ trách', 'ver.id': 'Danh tính người phụ trách', 'ver.idHow': 'Đối chiếu khuôn mặt và giấy tờ qua gọi video, không lưu bản sao', 'visit.head': 'Doanh nghiệp này sẽ liên hệ với bạn', 'visit.code': 'Mã xác nhận khi đến', 'visit.how': 'Khi họ đến hoặc gọi điện, hãy hỏi mã này. Nếu họ không biết, đừng mở cửa và hãy báo cho chúng tôi.', 'visit.pro': 'Khi đến hoặc gọi điện, hãy đọc mã này cho khách.', 'visit.tail': 'Trước khi trả tiền cọc, hãy nhận giá và phạm vi công việc bằng văn bản.',
     'ver.ins': 'Bảo hiểm', 'ver.lang': 'Ngôn ngữ tư vấn', 'ver.langHow': 'Nhân viên gọi điện xác nhận trực tiếp', 'why.lang': 'Đã gọi xác nhận ngôn ngữ', 'why.until': 'đến {d}',
     'nav.guide': 'Hướng dẫn', 'hub.title': 'Mọi thứ cho cuộc sống ở Úc, tại một nơi', 'hub.sub': 'Chúng tôi mở trước những gì dùng được ngay. Phần còn lại sẽ theo thứ tự mọi người cần.', 'hub.now': 'Dùng được ngay', 'hub.check': 'Đang kiểm tra doanh nghiệp', 'hub.ask': 'Đang lắng nghe', 'faq.title': 'Câu hỏi thường gặp', 'g.title': 'Ba tháng đầu ở Úc', 'g.sub': 'Nếu bạn vừa đến Úc, hãy làm theo thứ tự này. Xong việc nào đánh dấu việc đó. Dấu tích chỉ lưu trên thiết bị này.', 'g.count': 'Đã xong {d}/{n} việc', 'g.all': 'Tất cả', 'g.week': 'Tuần đầu', 'g.month': 'Tháng đầu', 'g.three': 'Trong ba tháng', 'g.done': 'Đã xong', 'g.official': 'Trang chính thức', 'g.stuck': 'Việc này khó với tôi', 'g.note': 'Thông tin chung cho Úc, không phải tư vấn pháp lý, thuế hay di trú. Quy định có thể thay đổi, hãy xem lại trang chính thức. Ngày soạn: 26/12/2026.', 'ex.q': 'Tìm theo tên hoặc công việc', 'ex.lang': 'Ngôn ngữ phục vụ', 'ex.titleAny': 'Chuyên gia phục vụ bằng ngôn ngữ của bạn', 'ex.meanT': '"Có hồ sơ kiểm tra" nghĩa là gì?', 'ex.mean': 'Chúng tôi chỉ hiển thị nơi mà người vận hành đã xác minh danh tính người phụ trách, gọi điện bằng ngôn ngữ phục vụ và kiểm tra ABN. Lĩnh vực cần giấy phép được tra trên sổ đăng ký. Bảo hiểm chỉ hiển thị khi đã xem giấy chứng nhận. Đây là tình trạng vào ngày kiểm tra, không bảo đảm chất lượng hay giá. Hãy nhận giá và phạm vi bằng văn bản trước khi thuê.', 'r.open': 'Báo vấn đề', 'r.why': 'Vấn đề là gì?', 'r.lang': 'Không nói được ngôn ngữ đã ghi', 'r.licence': 'Giấy phép hoặc thông tin không đúng', 'r.price': 'Giá khác với thỏa thuận', 'r.noshow': 'Không liên lạc được hoặc không đến', 'r.other': 'Vấn đề khác', 'r.raw': 'Đó là việc gì?', 'r.send': 'Gửi', 'r.done': 'Cảm ơn bạn. Người vận hành sẽ đọc và kiểm tra lại.',
@@ -2235,54 +2236,11 @@ const Egg = (() => {
   return { calc, card, demo, names: NAMES };
 })();
 
-function nestRating(n, big) {
-  const full = Math.floor(n), half = n % 1 >= 0.5 ? 1 : 0;
-  const w = big ? 64 : 48, ht = big ? 44 : 34;
-  const cx = w/2, cy = ht*0.52;
-  const eggRx = big ? 5.2 : 4, eggRy = eggRx*1.22;
-  const eggPos = [{x:cx,y:cy-eggRy*.9},{x:cx-eggRx*2.2,y:cy},{x:cx+eggRx*2.2,y:cy},{x:cx-eggRx*1.1,y:cy+eggRy*.7},{x:cx+eggRx*1.1,y:cy+eggRy*.7}];
-  const rX = w*0.42, rY = ht*0.36;
-  const tw = big ? 2.2 : 1.6;
-  const twigs = [];
-  for (let i = 0; i < 7; i++) {
-    const a = i * Math.PI * 2 / 7 + 0.3;
-    const x1 = cx + rX * Math.cos(a) * (0.9 + Math.sin(i*2.7)*0.15);
-    const y1 = cy + rY * Math.sin(a) * (0.9 + Math.cos(i*1.8)*0.12);
-    const a2 = a + 0.9 + Math.sin(i*3.1)*0.3;
-    const x2 = cx + rX * Math.cos(a2) * (1.05 + Math.sin(i*1.5)*0.1);
-    const y2 = cy + rY * Math.sin(a2) * (1.05 + Math.cos(i*2.3)*0.08);
-    const mx = (x1+x2)/2 + Math.sin(i*4.1)*rX*0.15;
-    const my = (y1+y2)/2 + Math.cos(i*3.7)*rY*0.12;
-    twigs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#8B6914" stroke-width="${tw}" stroke-linecap="round" opacity="${0.5+Math.sin(i*2)*0.15}"/>`);
-  }
-  for (let i = 0; i < 5; i++) {
-    const a = i * Math.PI * 2 / 5 + 0.1;
-    const x1 = cx + rX*0.75 * Math.cos(a);
-    const y1 = cy + rY*0.75 * Math.sin(a);
-    const a2 = a + 1.2;
-    const x2 = cx + rX*0.8 * Math.cos(a2);
-    const y2 = cy + rY*0.8 * Math.sin(a2);
-    twigs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#A07D2E" stroke-width="${tw*0.7}" stroke-linecap="round" opacity=".35"/>`);
-  }
-  let eggs = '';
-  for (let i = 0; i < 5; i++) {
-    const p = eggPos[i];
-    if (i < full) {
-      eggs += `<ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#E7A550"/><ellipse cx="${p.x-eggRx*.2}" cy="${p.y-eggRy*.25}" rx="${eggRx*.35}" ry="${eggRy*.3}" fill="#f0c878" opacity=".4"/>`;
-    } else if (i === full && half) {
-      const uid='nh'+(Math.random()*1e6|0);
-      eggs += `<defs><clipPath id="${uid}"><rect x="${p.x-eggRx}" y="${p.y-eggRy}" width="${eggRx}" height="${eggRy*2}"/></clipPath></defs><ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#e0d5c5" opacity=".3"/><ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#E7A550" clip-path="url(#${uid})"/>`;
-    } else {
-      eggs += `<ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#d5cfc4" opacity=".25" stroke="#c0b8a8" stroke-width=".5"/>`;
-    }
-  }
-  const nestFill = `<ellipse cx="${cx}" cy="${cy}" rx="${rX*.7}" ry="${rY*.7}" fill="#f0e8d4" opacity=".12"/>`;
-  return `<span class="egg-row" style="display:inline-block"><svg viewBox="0 0 ${w} ${ht}" width="${w}" height="${ht}">${nestFill}${twigs.join('')}${eggs}</svg></span>`;
-}
-function brandEgg(fill) {
-  if (fill === 'full') return nestRating(1);
-  if (fill === 'half') return nestRating(0.5);
-  return nestRating(0);
+/* the twig nest for 알점, drawn from the brand files settlo-rating-0.0 to 5.0. A half egg is its own shape, not a clip, so many can stand on one page */
+const NEST = [[34, 42], [72, 51], [110, 55], [148, 51], [186, 42]];
+function nestRating(n) {
+  const eggs = NEST.map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="15.3" ry="17.55" fill="#E9EAE2" stroke="#C9CDBE" stroke-width="1.5"/>` + (n >= i + 1 ? `<ellipse cx="${x}" cy="${y}" rx="15.3" ry="17.55" fill="#E7A550"/>` : n >= i + .5 ? `<path d="M${x} ${y - 17.55}A15.3 17.55 0 0 0 ${x} ${y + 17.55}Z" fill="#E7A550"/>` : '')).join('');
+  return `<svg class="nest" viewBox="0 10 220 90" aria-hidden="true">${eggs}<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#A58A59"><path d="M10 51C48 65 76 73 110 73C144 73 172 65 210 51" stroke-width="4.6"/><path d="M22 64Q112 93 198 64" stroke="#2B7637" stroke-width="4.2"/><path d="M39 77Q110 98 181 77" stroke-width="3.5"/><path d="M18 56L32 45M45 67L58 55M74 73L89 62M129 74L145 63M164 68L179 55M194 58L205 44" stroke-width="3"/></g></svg>`;
 }
 function stars(n) { return nestRating(n); }
 function tierTag(e) {
@@ -2314,19 +2272,20 @@ function expertNode(e, extra) {
   const nums = verified ? [c.abn && hasNum(e.abn) ? 'ABN ' + abnText(e.abn) : '', c.licence && hasNum(e.licence) ? t('f.licence') + ' ' + str(e.licence, 60) : ''].filter(Boolean).join('  ·  ') : '';
   const all = S.reviews.filter(v => v.expertId === e.id), jobs = all.filter(v => !v.noshow), missed = all.length - jobs.length, rated = jobs.filter(v => v.rating > 0);
   const voice = jobs.filter(v => v.text).sort((a, b) => b.at - a.at)[0];
-  const listed = rated.slice().sort((a, b) => b.at - a.at);
+  const listed = rated.slice().sort((a, b) => b.at - a.at), avg = rated.length ? rated.reduce((a, v) => a + v.rating, 0) / rated.length : 0;
+  /* the picture has half steps only and is cut like the number, so it never shows more than was earned; the exact figure stands beside it */
+  const nestLine = (n, words) => { const sp = h('span', { class: 'nest-line' }); sp.innerHTML = stars(n + 1e-9); sp.append(h('b', { text: words })); return sp; };
   const proof = all.length ? h('div', { class: 'proof' },
     h('p', { class: 'proof-line' },
-      rated.length ? h('b', { class: 'stars', 'aria-hidden': 'true', text: '🥚' }) : null,
+      rated.length ? nestLine(avg, t('proof.rating').replace('{r}', avgText(avg)).replace('{n}', String(rated.length))) : h('span', { text: t('proof.none') }),
       h('b', { text: t('proof.done').replace('{n}', String(jobs.length)) }),
-      rated.length ? h('span', { text: t('proof.rating').replace('{r}', avgText(rated.reduce((a, v) => a + v.rating, 0) / rated.length)).replace('{n}', String(rated.length)) }) : null,
       missed ? h('span', { class: 'missed', text: t('proof.missed').replace('{n}', String(missed)) }) : null,
       jobs.some(v => v.sample) ? h('span', { class: 'tag', text: t('sample.tag') }) : null),
     voice ? h('blockquote', { text: voice.text }) : null,
     voice ? h('p', { class: 'proof-src', text: [catLabel(voice.cat), ym(voice.at)].filter(Boolean).join(' · ') }) : null,
     listed.length > 1 ? h('details', { class: 'all-reviews' }, h('summary', { text: t('proof.all').replace('{n}', String(listed.length)) }),
-      listed.map(v => { const sp = h('span', { class: 'stars egg-row', role: 'img', 'aria-label': v.rating + ' / 5' }); sp.innerHTML = stars(v.rating); return h('p', null, sp, ' ' + [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · ')); })) : null,
-    h('p', { class: 'proof-src', text: t('proof.pay') })) : null;
+      listed.map(v => { const more = [v.text, catLabel(v.cat), ym(v.at)].filter(Boolean).join(' · '); return h('p', null, nestLine(v.rating, v.rating.toFixed(1)), more ? ' ' + more : null); })) : null,
+    h('p', { class: 'proof-src', text: t('proof.pay') })) : verified ? h('div', { class: 'proof' }, h('p', { class: 'proof-line' }, h('span', { class: 'tag', text: t('proof.new') }), h('span', { text: t('proof.none') }))) : null;
   const body = h('div', { class: 'pro-body' },
     h('div', { class: 'pro-head' },
       h('h3', { text: str(e.name, 80) || '—' }),
@@ -2982,27 +2941,14 @@ function renderJob() {
 /* a background refresh never wipes something half-typed */
 const refreshJob = () => { if (jobLink() && document.visibilityState === 'visible' && S.job && !Object.values(S.job.draft).some(Boolean)) openJob(); };
 
+/* one nest to press: the left of an egg is half, the right is whole. One egg is the lowest score, so the first egg has no half */
 function drawStars() {
-  const row = $('rv-stars'); row.innerHTML = '';
-  for (let i = 1; i <= 5; i++) {
-    const wrap = document.createElement('label'); wrap.style.cssText = 'position:relative;display:inline-block;width:44px;height:52px;cursor:pointer';
-    const half = document.createElement('input'); half.type = 'radio'; half.name = 'rv-rating'; half.value = String(i - 0.5); half.setAttribute('aria-label', (i-0.5)+' / 5'); half.style.cssText = 'position:absolute;left:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
-    const full = document.createElement('input'); full.type = 'radio'; full.name = 'rv-rating'; full.value = String(i); full.setAttribute('aria-label', i+' / 5'); full.style.cssText = 'position:absolute;left:' + (i === 1 ? '0;top:0;width:100%' : '50%;top:0;width:50%') + ';height:100%;opacity:0;cursor:pointer;z-index:2';
-    const svg = document.createElement('span'); svg.innerHTML = brandEgg('empty'); svg.style.cssText = 'display:block;text-align:center;pointer-events:none';
-    /* one egg is the lowest score, so the first egg has no half */
-    if (i > 1) wrap.append(half);
-    wrap.append(full, svg); row.append(wrap);
-  }
-  row.addEventListener('change', () => {
-    const val = Number(rvPick('rv-rating')) || 0;
-    row.querySelectorAll('label').forEach((lb, idx) => {
-      const pos = idx + 1;
-      let type = 'empty';
-      if (val >= pos) type = 'full';
-      else if (val >= pos - 0.5) type = 'half';
-      lb.querySelector('span').innerHTML = brandEgg(type);
-    });
-  });
+  const box = $('rv-stars'), art = h('div', { class: 'nest-art' }), num = h('p', { class: 'nest-num', role: 'status', 'data-i18n': 'rv.how', text: t('rv.how') });
+  const show = n => { art.innerHTML = nestRating(n); };
+  const zone = (value, from, to) => { const el = h('input', { type: 'radio', name: 'rv-rating', value: String(value), 'aria-label': value + ' / 5' }); el.style.left = from / 2.2 + '%'; el.style.width = (to - from) / 2.2 + '%'; return el; };
+  const zones = NEST.flatMap(([x], i) => i ? [zone(i + .5, x - 19, x), zone(i + 1, x, x + 19)] : [zone(1, x - 24, x + 19)]);
+  show(0); box.replaceChildren(h('div', { class: 'nest-pick' }, art, zones), num);
+  zones.forEach(el => el.addEventListener('change', () => { show(Number(el.value)); num.removeAttribute('data-i18n'); num.textContent = Number(el.value).toFixed(1) + ' / 5'; }));
 }
 const rvPick = name => (document.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
 async function sendReview(ev) {
