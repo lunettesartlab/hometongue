@@ -2138,14 +2138,14 @@ const Egg = (() => {
   }
   /* a worked example anyone can press. It holds no business and no real review, and says so */
   function demo(box) {
-    let list = [], timer = 0, shown = 20, frame = 0;
+    let list = [], timer = 0, shown = 20, frame = 0, late = 0;
     const stage = h('div', { class: 'egg-scene' }), pic = h('div', { class: 'egg-pic' }), th = thermo(), fx = h('div', { class: 'egg-fx', 'aria-hidden': 'true' }), shout = h('p', { class: 'egg-shout', 'aria-hidden': 'true' });
     stage.append(h('div', { class: 'egg-rays' }), h('div', { class: 'egg-hill' }), pic, th, fx, shout);
     const num = h('span', { text: '20' }), title = h('b'), tier = h('span', { class: 'tag' }), msg = h('p', { class: 'egg-msg', role: 'status' });
     const good = h('button', { type: 'button', class: 'btn' }), poor = h('button', { type: 'button', class: 'btn ghost' }), again = h('button', { type: 'button', class: 'link' });
     box.replaceChildren(stage, h('div', { class: 'egg-panel' }, h('p', null, h('span', { class: 'tag', text: t('sample.tag') }), ' ', tier), h('div', { class: 'egg-now' }, title, h('span', { class: 'egg-num' }, num, t('egg.deg'))), msg, h('div', { class: 'actions' }, good, poor, again), h('p', { class: 'hint', text: t('egg.demoNote') })));
     good.textContent = t('egg.good'); poor.textContent = t('egg.poor'); again.textContent = t('egg.again');
-    const count = to => { cancelAnimationFrame(frame); if (reduced) { shown = to; num.textContent = to; return; } const from = shown, t0 = performance.now(); const go = now => { const k = Math.max(0, Math.min(1, (now - t0) / 800)); shown = Math.round(from + (to - from) * k); num.textContent = shown; if (k < 1) frame = requestAnimationFrame(go); }; go(t0); };
+    const count = to => { cancelAnimationFrame(frame); if (reduced) { shown = to; num.textContent = to; return; } const from = shown, t0 = performance.now(); const go = now => { const k = Math.max(0, Math.min(1, (now - t0) / 800)); shown = Math.round(from + (to - from) * k); num.textContent = shown; if (k < 1) frame = requestAnimationFrame(go); }; go(t0); clearTimeout(late); late = setTimeout(() => { cancelAnimationFrame(frame); shown = to; num.textContent = to; }, 900); };
     const paint = (g, o) => { pic.innerHTML = art(g.stage, { sleep: g.rest, hot: g.peak === 2 ? 0 : g.temp, label: name(g.stage), ...o, cls: 'egg-live ' + ((o || {}).cls || '') }); };
     const show = o => {
       const g = calc(list); paint(g, o); th.set(g.temp); count(deg(g.temp));
