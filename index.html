@@ -229,7 +229,8 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .star-row{display:flex;gap:6px;align-items:center}
 .star-row label{position:relative;display:grid;place-items:center;width:44px;height:52px;cursor:pointer}
 .star-row input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.star-row .egg-svg{width:36px;height:46px;transition:transform .15s}
+.star-row .egg-svg,.star-row svg{width:36px;height:46px;transition:transform .15s}
+.star-row svg [opacity]{opacity:.75}
 .star-row label:hover .egg-svg{transform:scale(1.12)}
 .star-row label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:-2px;border-radius:10px}
 .egg-row{display:inline-flex;gap:1px;vertical-align:middle}
@@ -2896,8 +2897,8 @@ function drawStars() {
   for (let i = 1; i <= 5; i++) {
     const wrap = document.createElement('label'); wrap.style.cssText = 'position:relative;display:inline-block;width:44px;height:52px;cursor:pointer';
     const half = document.createElement('input'); half.type = 'radio'; half.name = 'rv-rating'; half.value = String(i - 0.5); half.setAttribute('aria-label', (i-0.5)+' / 5'); half.style.cssText = 'position:absolute;left:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
-    const full = document.createElement('input'); full.type = 'radio'; full.name = 'rv-rating'; full.value = String(i); full.setAttribute('aria-label', i+' / 5'); full.style.cssText = 'position:absolute;right:0;top:0;width:' + (i === 1 ? 100 : 50) + '%;height:100%;opacity:0;cursor:pointer;z-index:2';
-    const svg = document.createElement('span'); svg.innerHTML = brandEgg('empty'); svg.style.cssText = 'display:block;pointer-events:none';
+    const full = document.createElement('input'); full.type = 'radio'; full.name = 'rv-rating'; full.value = String(i); full.setAttribute('aria-label', i+' / 5'); full.style.cssText = 'position:absolute;left:' + (i === 1 ? '0;top:0;width:100%' : '50%;top:0;width:50%') + ';height:100%;opacity:0;cursor:pointer;z-index:2';
+    const svg = document.createElement('span'); svg.innerHTML = brandEgg('empty'); svg.style.cssText = 'display:block;text-align:center;pointer-events:none';
     /* one egg is the lowest score, so the first egg has no half */
     if (i > 1) wrap.append(half);
     wrap.append(full, svg); row.append(wrap);
