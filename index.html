@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settlo · 모국어 전문가 매칭</title>
-<meta name="description" content="호주 시드니에서 한국어로 생활 정보를 찾고, 어떤 서비스가 필요한지 알려 주세요. 세금 번호, 집 계약, 본드 돌려받기, 면허 조회를 공식 안내와 함께 정리했습니다.">
+<meta name="description" content="호주 어디서든 한국어로 생활 정보를 찾고, 어떤 서비스가 필요한지 알려 주세요. 세금 번호, 집 계약, 본드 돌려받기, 면허 조회를 공식 안내와 함께 정리했습니다.">
 <link rel="canonical" href="https://lunettesartlab.github.io/hometongue/">
-<meta name="claude:search" content="이민자가 사는 나라에서 필요한 서비스를 모국어로 찾게 돕는 플랫폼의 베타 버전. 호주 시드니에서 시작한다. 먼저 어떤 서비스를 찾기 어려웠는지 이름과 연락처 없이 기록하고, 수요와 확인을 마친 업체가 있는 분야만 운영자가 연다. 열린 분야는 요청을 최대 3명에게 전달하고 견적을 한 장으로 비교한다. 연락처는 고객이 고른 전문가에게만 전달한다. 한국어 화면, 전문가 목록과 등록 양식, 운영 데스크가 있다.">
+<meta name="claude:search" content="이민자가 사는 나라에서 필요한 서비스를 모국어로 찾게 돕는 플랫폼의 베타 버전. 호주 전역에서 운영한다. 먼저 어떤 서비스를 찾기 어려웠는지 이름과 연락처 없이 기록하고, 수요와 확인을 마친 업체가 있는 분야만 운영자가 연다. 열린 분야는 요청을 최대 3명에게 전달하고 견적을 한 장으로 비교한다. 연락처는 고객이 고른 전문가에게만 전달한다. 한국어 화면, 전문가 목록과 등록 양식, 운영 데스크가 있다.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cdefs%3E%3ClinearGradient%20id='a'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0%2525'%20stop-color='%25234CAF50'/%3E%3Cstop%20offset='100%2525'%20stop-color='%25232B7637'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M32%204%20C20%204%2010%2014%2010%2024%20C10%2036%2032%2056%2032%2056%20C32%2056%2054%2036%2054%2024%20C54%2014%2044%204%2032%204Z'%20fill='url(%2523a)'/%3E%3Ccircle%20cx='32'%20cy='22'%20r='12'%20fill='%2523fff'/%3E%3Ccircle%20cx='32'%20cy='22'%20r='5.5'%20fill='%25232B7637'/%3E%3Cpath%20d='M8%2048%20C16%2056%2024%2058%2032%2054%20C40%2050%2048%2056%2056%2048'%20fill='none'%20stroke='%25234CAF50'%20stroke-width='3'%20stroke-linecap='round'/%3E%3Cpath%20d='M5%2043%20C15%2053%2024%2055%2032%2050%20C40%2045%2049%2053%2059%2043'%20fill='none'%20stroke='%25232B7637'%20stroke-width='3.5'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   /* layout: the promise in the reader's own language over a harbour scene, beside one guided card; how it works and trust follow in full-width bands */
-  --bg:#FFFFFF; --surface:#FFFFFF; --soft:#F4F7EC; --ink:#22331F; --muted:#43533B; --line:#DFE5D3; --field:#6C7D60;
-  --gold:#FFA552; --star:#A85200; --accent:#2B7637; --on-accent:#FFFFFF; --deep:#F4F7EC; --on-deep:#22331F; --deep-muted:#43533B;
+  --bg:#FAFAF5; --surface:#FFFFFF; --soft:#F0F3E8; --ink:#1E2E18; --muted:#4A5A3F; --line:#DDE3D0; --field:#6C7D60;
+  --gold:#D4913D; --star:#A85200; --accent:#2B6B3A; --on-accent:#FFFFFF; --deep:#F0F3E8; --on-deep:#1E2E18; --deep-muted:#4A5A3F; --egg:#D4913D; --nest:#2B6B3A;
   --sky:#EDF4DD; --on-sky:#22401F; --on-sky-2:#41603A; --sun:#FCD9A2; --far:#CBE0AC; --city:#B4D191; --win:#FFF1B8; --steel:#5F9A6B; --steel-2:#4B8259; --stone:#F3EBD6; --stone-2:#D8CDB0;
-  --sail:#FFFFFF; --sail-2:#E4EFD2; --sea:#A6D5CD; --sea-2:#8AC5BB; --foam:#D5F1E8; --hull:#2F7D3B; --cream:#FFF6E0; --lit:#FFA552; --bub:#FFFFFF; --bub-ink:#22331F; --wall-1:#FFF6E0; --wall-2:#FFC9A0; --wall-3:#FFE3A6; --roof:#C9643A; --lawn:#A3CB74; --lawn-2:#8DBB5E; --leaf:#4E9A3A; --leaf-2:#69B34A; --peach:#FFE3CB; --butter:#FFEFBD; --mint:#E4F2D3; --stamp:#2F7D3B; --pin:#3A8F42; --ok:#2C7239; --warn:#8A5300; --err:#B3261E; --on-ink:#FFFFFF;
+  --sail:#FAFAF5; --sail-2:#E4EFD2; --sea:#A6D5CD; --sea-2:#8AC5BB; --foam:#D5F1E8; --hull:#2B6B3A; --cream:#FFF8F0; --lit:#D4913D; --bub:#FFFFFF; --bub-ink:#1E2E18; --wall-1:#FFF8F0; --wall-2:#F0C89A; --wall-3:#FFE3A6; --roof:#B85C32; --lawn:#A3CB74; --lawn-2:#8DBB5E; --leaf:#2B6B3A; --leaf-2:#3D8A4A; --peach:#FFE3CB; --butter:#FFEFBD; --mint:#E4F2D3; --stamp:#2B6B3A; --pin:#2B6B3A; --ok:#2B6B3A; --warn:#8A5300; --err:#B3261E; --on-ink:#FFFFFF;
   --font-display:'Be Vietnam Pro','IBM Plex Sans KR','Noto Sans SC',system-ui,sans-serif;
   --font-body:'Be Vietnam Pro','IBM Plex Sans KR','Noto Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
@@ -235,6 +235,57 @@ table.vs td:last-child{color:var(--ink);font-weight:500}
 .egg-row{display:inline-flex;gap:1px;vertical-align:middle}
 .ver-col{display:grid;gap:var(--s5);align-content:start}
 .notice{margin-top:var(--s5);padding:var(--s4) var(--s5);border-left:4px solid var(--warn);background:var(--soft);font-weight:600}
+.xp-bar{position:relative;height:18px;border-radius:9px;background:var(--field);overflow:hidden;margin-top:var(--s2)}
+.xp-bar .fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#4CAF50,#8BC34A);transition:width .6s ease}
+.xp-bar .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink)}
+.streak-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:12px;background:linear-gradient(135deg,#FF6B35,#FF9F1C);color:#fff;font-size:13px;font-weight:700;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.leaderboard{margin-top:var(--s5);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.leaderboard .lb-head{padding:var(--s4);background:linear-gradient(135deg,#2B6B3A,#1B4E28);color:#fff;font-weight:700}
+.leaderboard table{width:100%;border-collapse:collapse;font-size:15px}
+.leaderboard td,.leaderboard th{padding:var(--s3) var(--s4);text-align:left;border-top:1px solid var(--line)}
+.leaderboard tr:first-child td{border-top:0}
+.leaderboard .rank-1{background:#FFF8E1;font-weight:700}
+.leaderboard .rank-2{background:#FAFAFA}
+.leaderboard .rank-3{background:#FFF3E0}
+.badge-grid{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s3)}
+.badge-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:var(--s3);border-radius:12px;background:var(--soft);border:1px solid var(--line);min-width:80px;text-align:center;transition:transform .2s,box-shadow .2s}
+.badge-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.badge-card.locked{opacity:.4;filter:grayscale(1)}
+.badge-card .icon{font-size:28px}
+.badge-card .name{font-size:12px;font-weight:600}
+.badge-card .desc{font-size:10px;color:var(--muted)}
+.hatch-anim{animation:hatch .8s ease}
+@keyframes hatch{0%{transform:rotate(-5deg) scale(.9);opacity:.5}30%{transform:rotate(5deg) scale(1.1)}60%{transform:rotate(-3deg) scale(1.05)}100%{transform:rotate(0) scale(1);opacity:1}}
+.level-up{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;padding:var(--s5) var(--s6);border-radius:24px;background:linear-gradient(135deg,#4CAF50,#2B7637);color:#fff;text-align:center;font-size:24px;font-weight:800;animation:levelPop .6s ease;pointer-events:none}
+@keyframes levelPop{0%{transform:translate(-50%,-50%) scale(0);opacity:0}60%{transform:translate(-50%,-50%) scale(1.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+.cm-tabs{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+.cm-tab{padding:6px 16px;border-radius:20px;border:1px solid var(--line);background:var(--field);font-size:14px;cursor:pointer;transition:all .2s}
+.cm-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cm-sort{display:flex;gap:var(--s2);margin-bottom:var(--s4)}
+.cm-sort-btn{padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:13px;cursor:pointer}
+.cm-sort-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cm-list{display:grid;gap:var(--s3)}
+.cm-card{padding:var(--s4);border-radius:12px;border:1px solid var(--line);background:var(--bg);transition:box-shadow .2s}
+.cm-card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.cm-card .cm-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+.cm-card .cm-cat-tag{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.cm-cat-tag[data-cat="tip"]{background:#E8F5E9;color:#2E7D32}
+.cm-cat-tag[data-cat="rec"]{background:#E3F2FD;color:#1565C0}
+.cm-cat-tag[data-cat="ask"]{background:#FFF3E0;color:#E65100}
+.cm-cat-tag[data-cat="discuss"]{background:#F3E5F5;color:#7B1FA2}
+.cm-card .cm-author{font-size:13px;color:var(--muted)}
+.cm-card .cm-author .verified{color:var(--accent);font-weight:700}
+.cm-card h3{margin:0 0 var(--s2);font-size:16px}
+.cm-card .cm-body{font-size:14px;color:var(--muted);line-height:1.5;max-height:4.5em;overflow:hidden}
+.cm-card .cm-actions{display:flex;gap:var(--s4);margin-top:var(--s3);font-size:13px}
+.cm-card .cm-actions button{background:none;border:none;cursor:pointer;color:var(--muted);display:flex;align-items:center;gap:4px;transition:color .2s}
+.cm-card .cm-actions button:hover{color:var(--accent)}
+.cm-card .cm-actions .liked{color:var(--accent);font-weight:600}
+.cm-compose{padding:var(--s4);border-radius:12px;border:1px solid var(--line);background:var(--field);display:grid;gap:var(--s3);margin-bottom:var(--s4)}
+.cm-compose input,.cm-compose textarea,.cm-compose select{padding:var(--s3);border-radius:8px;border:1px solid var(--line);font-size:14px;width:100%;box-sizing:border-box}
+.cm-write-btn{position:sticky;bottom:var(--s4);width:100%;z-index:10}
+.cm-helper-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:10px;background:#E8F5E9;color:#2E7D32;font-size:11px;font-weight:600}
 .role-card{margin-top:var(--s6);display:grid;gap:var(--s3)}
 .role-card p{max-width:60ch}
 .listing .pro{align-content:start}
@@ -341,7 +392,7 @@ textarea.copy{min-height:150px;font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-/* poster look: a Sydney Harbour scene carries the first screen; its sky colour runs through the header and every page head */
+/* poster look: warm earthy tones carry the first screen; the nest green runs through the header and every page head */
 html{overflow-x:clip}
 body{overflow-x:clip;font-synthesis-weight:none}
 claude-header{padding-inline:max(var(--gutter),calc(50vw - 590px));background:var(--sky);color:var(--on-sky);border-bottom:0}
@@ -589,9 +640,9 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
 
 /* light glass and colour wash: CSS only, no script or extra download */
 .hero::before{content:"";position:absolute;inset:-12%;pointer-events:none;background:
-  radial-gradient(38% 42% at 14% 22%,rgba(255,196,150,.60),transparent 72%),
-  radial-gradient(42% 46% at 82% 16%,rgba(176,226,130,.62),transparent 72%),
-  radial-gradient(36% 40% at 48% 62%,rgba(255,244,205,.75),transparent 72%);
+  radial-gradient(38% 42% at 14% 22%,rgba(212,145,61,.35),transparent 72%),
+  radial-gradient(42% 46% at 82% 16%,rgba(43,107,58,.20),transparent 72%),
+  radial-gradient(36% 40% at 48% 62%,rgba(255,248,240,.55),transparent 72%);
   animation:wash 24s ease-in-out infinite alternate}
 @keyframes wash{to{transform:translate3d(3%,2%,0) scale(1.06)}}
 .hero .card{background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-color:color-mix(in srgb,var(--surface) 80%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 90%,transparent),0 24px 56px -24px rgba(34,70,30,.32)}
@@ -608,30 +659,16 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
 <claude-header>
   <div class="bar">
     <a class="brand" href="#request">
-      <svg viewBox="0 0 480 100" role="img" aria-label="Settlo">
-  <defs>
-    <linearGradient id="ng1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4CAF50"/>
-      <stop offset="100%" stop-color="#2B7637"/>
-    </linearGradient>
-    <linearGradient id="ng2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#43A047"/>
-      <stop offset="100%" stop-color="#1B5E20"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(6,2) scale(0.95)">
-    <!-- Pin body: teardrop/location-pin shape -->
-    <path d="M44 8 C26 8 12 22 12 38 C12 56 44 82 44 82 C44 82 76 56 76 38 C76 22 62 8 44 8Z" fill="url(#ng1)"/>
-    <!-- Inner white circle -->
-    <circle cx="44" cy="35" r="18" fill="#fff"/>
-    <!-- Location dot inside circle -->
-    <circle cx="44" cy="35" r="8" fill="#2B7637"/>
-    <!-- Nest curves below pin — organic wave shape -->
-    <path d="M10 76 C22 86 34 90 44 86 C54 82 66 86 78 76" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round"/>
-    <path d="M6 70 C20 82 32 86 44 80 C56 74 68 82 82 70" fill="none" stroke="#2B7637" stroke-width="4.5" stroke-linecap="round"/>
+      <svg viewBox="0 0 420 90" role="img" aria-label="Settlo">
+  <g transform="translate(45,4)">
+    <!-- The Egg: warm orange oval -->
+    <ellipse cx="0" cy="30" rx="20" ry="25" fill="#D4913D"/>
+    <!-- The Nest: two welcoming green curves -->
+    <path d="M-32 62 Q-16 72 0 66 Q16 60 32 68" fill="none" stroke="#2B6B3A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-28 70 Q-14 80 0 74 Q14 68 28 76" fill="none" stroke="#2B6B3A" stroke-width="4.5" stroke-linecap="round"/>
   </g>
-  <!-- "Settlo" text -->
-  <text x="100" y="64" font-family="'IBM Plex Sans KR','Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif" font-size="50" font-weight="700" letter-spacing="-0.5" fill="var(--ink,#22331F)">Settlo</text>
+  <!-- "Settlo" wordmark -->
+  <text x="100" y="60" font-family="'IBM Plex Sans KR','Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif" font-size="48" font-weight="700" letter-spacing="-0.5" fill="var(--ink,#22331F)">Settlo</text>
 </svg>
     </a>
     <nav class="nav" aria-label="메뉴">
@@ -702,7 +739,8 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           </div>
           <div class="grid2">
             <div class="field"><label for="n-cat" data-i18n="f.cat">분야</label><select id="n-cat" aria-describedby="err-n-cat"></select><p class="ferr" id="err-n-cat" hidden></p></div>
-            <div class="field"><label for="n-area"><span data-i18n="f.area">지역</span> <span class="opt" data-i18n="optional">(선택)</span></label><select id="n-area"></select></div>
+            <div class="field"><label for="n-state"><span data-i18n="f.state">주(State)</span> <span class="opt" data-i18n="optional">(선택)</span></label><select id="n-state"><option value="">전체</option></select></div>
+            <div class="field"><label for="n-area"><span data-i18n="f.area">세부 지역</span> <span class="opt" data-i18n="optional">(선택)</span></label><select id="n-area"></select></div>
           </div>
           <div class="field">
             <span class="lbl" id="n-pains-label" data-i18n="n.pains">무엇이 문제였나요? (여러 개 선택)</span>
@@ -749,7 +787,8 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
             </div>
             <div class="details" id="req-details" hidden>
               <div class="field"><label for="req-cat" data-i18n="f.cat">분야</label><select id="req-cat" aria-describedby="err-req-cat"></select><p class="ferr" id="err-req-cat" hidden></p></div>
-              <div class="field"><label for="req-area" data-i18n="f.area">지역</label><select id="req-area"></select></div>
+              <div class="field"><label for="req-area" data-i18n="f.area">지역</label><select id="req-state" aria-label="주(State)" style="margin-bottom:.5rem"></select>
+              <select id="req-area"></select></div>
               <div class="grid2">
                 <div class="field"><label for="req-when"><span data-i18n="f.when">시기</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="req-when" data-i18n-ph="f.whenPh" placeholder="예: 다음 주, 3월 2일"></div>
                 <div class="field"><label for="req-budget"><span data-i18n="f.budget">예산</span> <span class="opt" data-i18n="optional">(선택)</span></label><input type="text" id="req-budget" data-i18n-ph="f.budgetPh" placeholder="예: 400달러 안팎"></div>
@@ -800,7 +839,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     </div>
     <section class="today" aria-labelledby="today-title">
       <div class="today-now">
-        <h2 id="today-title" data-i18n="td.title">오늘의 시드니</h2>
+        <h2 id="today-title" data-i18n="td.title">오늘의 호주</h2>
         <p class="today-date" id="today-date"></p>
         <p class="today-time"><span class="dot" aria-hidden="true"></span><span id="today-time"></span></p>
         <h3 data-i18n="td.next">다가오는 날</h3>
@@ -832,7 +871,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
         <div>
           <div class="stack" id="lang-stack"></div>
           <p class="soon" id="soon-langs" hidden><span data-i18n="soon">다음 언어</span>: <span lang="ar">العربية</span> · <span lang="hi">हिन्दी</span> · <span lang="pa">ਪੰਜਾਬੀ</span> · <span lang="el">Ελληνικά</span> · <span lang="it">Italiano</span></p>
-          <p class="soon"><span data-i18n="place.now">지금 여는 곳</span>: <span id="place-now">호주 시드니</span> · <span data-i18n="place.next">다음 나라</span>: <span id="place-next">캐나다 · 미국 · 한국</span></p>
+          <p class="soon"><span data-i18n="place.now">지금 여는 곳</span>: <span id="place-now">호주 전역</span> · <span data-i18n="place.next">다음 나라</span>: <span id="place-next">캐나다 · 미국 · 한국</span></p>
         </div>
     </div>
     <section class="faq" aria-labelledby="faq-title">
@@ -877,7 +916,8 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <input type="text" id="ex-q" autocomplete="off">
       <select id="ex-lang"></select>
       <select id="ex-cat" aria-label="분야"></select>
-      <select id="ex-area" aria-label="지역"></select>
+      <select id="ex-state" aria-label="주(State)" style="margin-bottom:.5rem"></select>
+              <select id="ex-area" aria-label="지역"></select>
       <label class="pick flat"><input type="checkbox" id="ex-verified" checked><span data-i18n="ex.onlyVerified">확인 기록이 있는 업체만</span></label>
       <label class="pick flat" id="ex-good-wrap" hidden><input type="checkbox" id="ex-good"><span data-i18n="ex.onlyGood">우수 업체만</span></label>
       <span class="count" id="ex-count"></span>
@@ -932,6 +972,50 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
     </details>
   </section>
 
+  <!-- 둥지 커뮤니티 -->
+  <section class="view" id="view-community" hidden>
+    <div class="page-head">
+      <h1 tabindex="-1" data-i18n="cm.title">둥지 커뮤니티</h1>
+      <p data-i18n="cm.sub">호주 정착 정보를 나누고, 좋은 업체를 추천하고, 질문하세요</p>
+    </div>
+    <div class="cm-tabs">
+      <button class="cm-tab active" data-cat="all" data-i18n="cm.catAll">전체</button>
+      <button class="cm-tab" data-cat="tip" data-i18n="cm.tip">꿀팁 공유</button>
+      <button class="cm-tab" data-cat="rec" data-i18n="cm.rec">업체 추천</button>
+      <button class="cm-tab" data-cat="ask" data-i18n="cm.ask">질문하기</button>
+      <button class="cm-tab" data-cat="discuss" data-i18n="cm.discuss">자유 토론</button>
+    </div>
+    <div class="cm-sort">
+      <button class="cm-sort-btn active" data-sort="hot" data-i18n="cm.hot">인기글</button>
+      <button class="cm-sort-btn" data-sort="new" data-i18n="cm.new">최신글</button>
+    </div>
+    <div id="cm-list" class="cm-list"></div>
+    <div id="cm-compose" class="cm-compose" hidden>
+      <select id="cm-cat">
+        <option value="tip" data-i18n="cm.tip">꿀팁 공유</option>
+        <option value="rec" data-i18n="cm.rec">업체 추천</option>
+        <option value="ask" data-i18n="cm.ask">질문하기</option>
+        <option value="discuss" data-i18n="cm.discuss">자유 토론</option>
+      </select>
+      <input type="text" id="cm-title" placeholder="제목" maxlength="80">
+      <textarea id="cm-body" rows="4" placeholder="내용을 입력하세요" maxlength="2000"></textarea>
+      <div style="display:flex;gap:var(--s3);justify-content:flex-end">
+        <button type="button" class="btn ghost" id="cm-cancel">취소</button>
+        <button type="button" class="btn" id="cm-submit" data-i18n="cm.post">글쓰기</button>
+      </div>
+    </div>
+    <button type="button" class="btn cm-write-btn" id="cm-write-btn" data-i18n="cm.post">글쓰기</button>
+    <details class="fold" style="margin-top:var(--s5)">
+      <summary data-i18n="cm.rules">커뮤니티 규칙</summary>
+      <ul style="padding-left:1.2em">
+        <li data-i18n="cm.rule1">서로 존중하며 대화합니다</li>
+        <li data-i18n="cm.rule2">허위 정보나 광고성 글은 삭제됩니다</li>
+        <li data-i18n="cm.rule3">개인정보(전화번호, 주소)는 공개하지 마세요</li>
+      </ul>
+      <p style="font-size:13px;color:var(--muted)">커뮤니티 활동으로 XP를 얻을 수 있습니다: 글쓰기 +10 XP · 답글 +5 XP · 좋아요 받기 +2 XP</p>
+    </details>
+  </section>
+
   <!-- 전문가 등록 -->
   <section class="view" id="view-join" hidden>
     <div class="page-head">
@@ -939,7 +1023,7 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
       <p data-i18n="join.sub">검색에 뜨기를 기다리지 않아도 됩니다. 분야와 지역이 맞는 요청이 들어오면 정리해서 보내 드립니다. 공개 전에 담당자의 신원, ABN, 면허를 확인합니다.</p>
     </div>
     <!-- 베타 무료 안내 (전문가 등록 내) -->
-    <div style="background:linear-gradient(135deg,var(--accent),#1a6b25);color:#fff;border-radius:12px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
+    <div style="background:linear-gradient(135deg,#2B6B3A,#1B4E28);color:#fff;border-radius:12px;padding:var(--s3) var(--s4);margin:0 0 var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap">
       <div>
         <strong style="font-size:1.1rem" data-i18n="beta.joinT">BETA 기간 혜택</strong><br>
         <span data-i18n="beta.joinD">지금 등록하시면 <strong>첫 3개월 구독료 무료</strong>. 월 A$39를 아끼면서 플랫폼과 고객을 먼저 만나 보세요.</span>
@@ -951,7 +1035,8 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <div class="field"><label for="j-name" data-i18n="j.name">상호 또는 이름</label><input type="text" id="j-name" aria-describedby="err-j-name"><p class="ferr" id="err-j-name" hidden></p></div>
           <div class="grid2">
             <div class="field"><label for="j-cat" data-i18n="j.cat">주 분야</label><select id="j-cat" aria-describedby="err-j-cat"></select><p class="ferr" id="err-j-cat" hidden></p></div>
-            <div class="field"><label for="j-area" data-i18n="j.area">활동 지역</label><select id="j-area" aria-describedby="err-j-area"></select><p class="ferr" id="err-j-area" hidden></p></div>
+            <div class="field"><label for="j-area" data-i18n="j.area">활동 지역</label><select id="j-state" aria-label="주(State)" style="margin-bottom:.5rem"></select>
+              <select id="j-area" aria-describedby="err-j-area"></select><p class="ferr" id="err-j-area" hidden></p></div>
           </div>
           <div class="field">
             <span class="lbl" id="j-langs-label" data-i18n="j.langs">상담 가능한 언어</span>
@@ -1037,7 +1122,8 @@ input[type="date"],input[type="text"],input[type="email"],input[type="password"]
           <div class="field"><label for="ref-name" data-i18n="ref.name">업체 또는 전문가 이름</label><input type="text" id="ref-name" required><p class="ferr" id="err-ref-name" hidden></p></div>
           <div class="grid2">
             <div class="field"><label for="ref-cat" data-i18n="ref.cat">분야</label><select id="ref-cat"></select></div>
-            <div class="field"><label for="ref-area" data-i18n="ref.area">지역</label><select id="ref-area"></select></div>
+            <div class="field"><label for="ref-area" data-i18n="ref.area">지역</label><select id="ref-state" aria-label="주(State)" style="margin-bottom:.5rem"></select>
+              <select id="ref-area"></select></div>
           </div>
           <div class="field"><label for="ref-contact" data-i18n="ref.contact">업체 연락처</label><input type="text" id="ref-contact" placeholder="전화, 카카오, 이메일 등" required><p class="ferr" id="err-ref-contact" hidden></p></div>
           <div class="field"><label for="ref-why" data-i18n="ref.why">어떤 점이 좋았나요?</label><textarea id="ref-why" rows="2" placeholder="직접 이용한 경험을 한두 줄로 적어 주세요." required></textarea></div>
@@ -1169,7 +1255,7 @@ const JOIN_LANGS = ONE_LANG ? [...LIVE_LANGS, 'en'] : ['ko', 'zh', 'yue', 'vi', 
 const inLiveLang = x => !x.sample || (Array.isArray(x.langs) ? x.langs : [x.lang]).some(l => LIVE_LANGS.includes(l));
 /* the service opens country by country, city by city; every record carries its place */
 const COUNTRIES = {
-  au: { live: true, name: { ko: '호주', zh: '澳洲', vi: 'Úc' }, cities: { sydney: { ko: '시드니', zh: '悉尼', vi: 'Sydney' } } },
+  au: { live: true, name: { ko: '호주', zh: '澳洲', vi: 'Úc' }, states: { nsw: '뉴사우스웨일스', vic: '빅토리아', qld: '퀸즐랜드', wa: '서호주', sa: '남호주', tas: '태즈메이니아', act: '수도특별구', nt: '노던테리토리' } },
   kr: { live: false, name: { ko: '한국', zh: '韩国', vi: 'Hàn Quốc' }, cities: {} },
   jp: { live: false, name: { ko: '일본', zh: '日本', vi: 'Nhật Bản' }, cities: {} },
   ca: { live: false, name: { ko: '캐나다', zh: '加拿大', vi: 'Canada' }, cities: {} },
@@ -1314,17 +1400,62 @@ function renderHelp() {
   $('h-steps').replaceChildren(...[1, 2, 3, 4].map(n => h('div', { class: 'g-item' }, h('h3', { text: n + '. ' + t('h.s' + n + 't') }), h('p', { text: t('h.s' + n) }),
     HELP_LINKS[n - 1].length ? h('div', { class: 'actions' }, HELP_LINKS[n - 1].map(x => h('a', { href: x[1], target: '_blank', rel: 'noopener', text: x[0] }))) : null)));
 }
-const AREAS = [
-  { id: 'cbd', label: 'CBD, Inner Sydney' },
-  { id: 'iw', label: 'Inner West · Strathfield, Burwood' },
-  { id: 'nd', label: 'Northern District · Eastwood, Epping, Ryde' },
-  { id: 'ns', label: 'North Shore · Chatswood, Hornsby' },
-  { id: 'west', label: 'West · Parramatta, Lidcombe' },
-  { id: 'sw', label: 'South West · Bankstown, Cabramatta' },
-  { id: 'south', label: 'South · Hurstville, Campsie' },
-  { id: 'east', label: 'Eastern Suburbs' },
-  { id: 'hills', label: 'Hills District' },
+const STATES_AU = [
+  { id: 'nsw', label: 'NSW', capital: 'Sydney' },
+  { id: 'vic', label: 'VIC', capital: 'Melbourne' },
+  { id: 'qld', label: 'QLD', capital: 'Brisbane' },
+  { id: 'wa', label: 'WA', capital: 'Perth' },
+  { id: 'sa', label: 'SA', capital: 'Adelaide' },
+  { id: 'tas', label: 'TAS', capital: 'Hobart' },
+  { id: 'act', label: 'ACT', capital: 'Canberra' },
+  { id: 'nt', label: 'NT', capital: 'Darwin' },
 ];
+const AREAS = {
+  nsw: [
+    { id: 'syd-cbd', label: 'CBD, Inner Sydney' },
+    { id: 'syd-iw', label: 'Inner West · Strathfield, Burwood' },
+    { id: 'syd-nd', label: 'Northern · Eastwood, Epping, Ryde' },
+    { id: 'syd-ns', label: 'North Shore · Chatswood, Hornsby' },
+    { id: 'syd-west', label: 'West · Parramatta, Lidcombe' },
+    { id: 'syd-sw', label: 'South West · Bankstown, Cabramatta' },
+    { id: 'syd-south', label: 'South · Hurstville, Campsie' },
+    { id: 'syd-east', label: 'Eastern Suburbs' },
+    { id: 'syd-hills', label: 'Hills District' },
+    { id: 'nsw-newcastle', label: 'Newcastle · Hunter' },
+    { id: 'nsw-wollongong', label: 'Wollongong · Illawarra' },
+    { id: 'nsw-other', label: 'NSW 기타 지역' },
+  ],
+  vic: [
+    { id: 'mel-cbd', label: 'CBD, Inner Melbourne' },
+    { id: 'mel-east', label: 'Eastern · Box Hill, Glen Waverley' },
+    { id: 'mel-se', label: 'South East · Clayton, Dandenong' },
+    { id: 'mel-west', label: 'Western · Footscray, Werribee' },
+    { id: 'mel-north', label: 'Northern · Preston, Bundoora' },
+    { id: 'vic-geelong', label: 'Geelong' },
+    { id: 'vic-other', label: 'VIC 기타 지역' },
+  ],
+  qld: [
+    { id: 'bne-cbd', label: 'CBD, Inner Brisbane' },
+    { id: 'bne-south', label: 'South · Sunnybank, Eight Mile Plains' },
+    { id: 'bne-north', label: 'North · Chermside, Strathpine' },
+    { id: 'qld-gc', label: 'Gold Coast' },
+    { id: 'qld-sc', label: 'Sunshine Coast' },
+    { id: 'qld-other', label: 'QLD 기타 지역' },
+  ],
+  wa: [
+    { id: 'per-cbd', label: 'CBD, Inner Perth' },
+    { id: 'per-north', label: 'North · Joondalup, Stirling' },
+    { id: 'per-south', label: 'South · Cannington, Rockingham' },
+    { id: 'wa-other', label: 'WA 기타 지역' },
+  ],
+  sa: [
+    { id: 'adl-cbd', label: 'CBD, Inner Adelaide' },
+    { id: 'adl-other', label: 'SA 기타 지역' },
+  ],
+  tas: [{ id: 'tas-hobart', label: 'Hobart' }, { id: 'tas-other', label: 'TAS 기타 지역' }],
+  act: [{ id: 'act-canberra', label: 'Canberra' }],
+  nt: [{ id: 'nt-darwin', label: 'Darwin' }, { id: 'nt-other', label: 'NT 기타 지역' }],
+};
 const STATUSES = [['new', '새 요청'], ['sent', '전문가에게 전달함'], ['connected', '연결됨'], ['done', '완료'], ['closed', '닫음']];
 const RQ_GROUPS = [['new', '새 요청', ['new']], ['open', '진행 중', ['sent', 'connected']], ['closed', '끝남', ['done', 'closed']]];
 const EX_GROUPS = [['pending', '확인 대기'], ['verified', '공개 중'], ['rejected', '반려']];
@@ -1357,27 +1488,29 @@ const I18N = {
     'n.done': '어느 분야를 먼저 열지 정하는 데 씁니다. 연락처를 받지 않았으므로 따로 연락드리지는 않습니다.',
     'n.again': '하나 더 알려 주기',
     'n.nav': '불편 알리기',
-    'n.heroA': '시드니 생활,',
-    'n.heroB': '우리말로 함께해요.',
-    'n.sub': '반가워요! 오늘 필요한 생활 정보를 보고, 찾기 어려웠던 서비스를 알려 주세요. 많은 분이 어려워하는 분야부터 전문가를 확인해 엽니다.',
+    'n.heroA': '낯선 땅에서도,',
+    'n.heroB': '우리말이 있으면 집이 됩니다.',
+    'n.sub': '혼자서 모든 걸 해결해야 했던 그 막막함, 저희가 알고 있습니다. 호주 어디에서든, 우리말로 상담하는 확인된 전문가를 연결해 드립니다.',
     'n.after': '분야가 열리면 이렇게 진행합니다',
     'err.n.cat': '분야를 골라 주세요.',
     'err.n.pains': '하나 이상 골라 주세요.',
     'err.closed': '이 분야는 지금 접수하지 않습니다. 화면을 새로 고친 뒤 다시 확인해 주세요.',
-    'h.link': '문제가 생겼을 때', 'h.title': '업체와 문제가 생겼을 때', 'h.sub': '이 순서대로 하시면 됩니다. 시드니(NSW)의 일반 소비자 기준입니다.', 'h.danger': '다쳤거나 가스, 전기, 화재 위험이 있으면 먼저 000에 전화하세요. 사기가 의심되면 바로 은행에 알리세요.', 'h.s1t': '업체에 글로 알리기', 'h.s1': '무엇이 문제인지, 어떻게 해 주기를 바라는지, 언제까지인지 문자나 이메일로 보내세요. 견적, 영수증, 사진과 주고받은 메시지를 모두 보관하세요.', 'h.s2t': '저희에게 알리기', 'h.s2': '업체 소개 아래의 문제 알리기를 눌러 주세요. 동의하시면 업체에 내용을 묻고, 받은 답을 그대로 전해 드립니다. 업체의 신원과 면허도 다시 살핍니다.', 'h.s3t': 'NSW Fair Trading에 신고', 'h.s3': '업체와 풀리지 않으면 온라인이나 전화 13 32 20으로 신고할 수 있습니다. 상대방에게 연락해 해결을 돕기도 합니다. 통역은 13 14 50에 요청하세요.', 'h.s4t': 'NCAT에 신청', 'h.s4': '결정이 필요하면 NSW 민사행정심판소에 신청합니다. 소비자 청구는 10만 달러까지이고 보통 문제가 생긴 지 3년 안에 해야 합니다. 1만 달러 이하의 신청비는 64달러입니다(2026년 7월 기준). 주택 공사는 한도와 기한이 다릅니다.', 'h.roleT': 'Settlo가 하는 일과 하지 않는 일', 'h.role1': '작업 계약은 고객과 업체가 직접 맺습니다. 저희는 업체를 소개하고 확인 기록을 보여 드리며, 작업을 직접 하거나 결과를 보증하지 않습니다.', 'h.role2': '문제가 생기면 양쪽의 말을 전하고 공식 창구를 안내합니다. 누가 옳은지 판정하지 않고, 법률 조언이나 보상을 하지 않습니다.', 'h.role3': '이 안내는 호주 소비자법이 드리는 권리를 줄이지 않으며, 저희가 법에 따라 지는 책임을 없애지 않습니다.', 'h.note': '일반 정보이며 법률 조언이 아닙니다. 세무, 법률, 이민, 대출은 신고 창구가 다릅니다. 정리한 날: 2026년 12월 26일.', 'h.short': '작업 계약은 고객과 업체가 직접 맺으며, Settlo는 소개와 확인을 맡고 작업 결과를 보증하지 않습니다. 법이 정한 고객의 권리는 그대로입니다.', 'h.pro': '작업 계약은 고객과 직접 맺으시는 것이며, 호주 소비자법에 따른 책임은 업체에 있습니다. 문제가 접수되면 저희가 내용을 여쭙고 답변을 고객에게 전합니다.', 'r.quality': '작업 결과에 문제가 있어요', 'r.review': '후기 내용이 사실과 달라요', 'r.rawHint': '언제, 어떤 일이었는지 적어 주세요. 여권 번호나 카드 번호는 적지 마세요.', 'r.relay': '이 내용을 업체에 전하고 답변을 받아 주세요. (제 이름과 연락처는 빼 주세요)', 'r.needContact': '답변을 전해 드릴 연락처를 적어 주세요.', 'd.proHead': '고객이 알려 온 내용이 있어 사실을 여쭙니다.', 'd.proAsk': '어떤 일이 있었는지, 어떻게 하실 계획인지 {date}까지 답해 주세요. 받은 답은 고객에게 그대로 전합니다.', 'd.neutral': 'Settlo는 양쪽의 말을 전할 뿐, 누가 옳은지 판정하지 않습니다.', 'd.cusHead': '알려 주신 문제에 대한 안내입니다.', 'd.cusAns': '업체의 답변:', 'd.cusNone': '업체에 물었지만 아직 답변을 받지 못했습니다.', 'd.cusNext': '해결되지 않으면 NSW Fair Trading(13 32 20, 통역 13 14 50)에 신고하거나 NCAT에 신청할 수 있습니다. 신청 기한이 있으니 미루지 마세요.',
+    'h.link': '문제가 생겼을 때', 'h.title': '업체와 문제가 생겼을 때', 'h.sub': '이 순서대로 하시면 됩니다. 거주하시는 주의 소비자 보호법이 적용됩니다.', 'h.danger': '다쳤거나 가스, 전기, 화재 위험이 있으면 먼저 000에 전화하세요. 사기가 의심되면 바로 은행에 알리세요.', 'h.s1t': '업체에 글로 알리기', 'h.s1': '무엇이 문제인지, 어떻게 해 주기를 바라는지, 언제까지인지 문자나 이메일로 보내세요. 견적, 영수증, 사진과 주고받은 메시지를 모두 보관하세요.', 'h.s2t': '저희에게 알리기', 'h.s2': '업체 소개 아래의 문제 알리기를 눌러 주세요. 동의하시면 업체에 내용을 묻고, 받은 답을 그대로 전해 드립니다. 업체의 신원과 면허도 다시 살핍니다.', 'h.s3t': 'NSW Fair Trading에 신고', 'h.s3': '업체와 풀리지 않으면 온라인이나 전화 13 32 20으로 신고할 수 있습니다. 상대방에게 연락해 해결을 돕기도 합니다. 통역은 13 14 50에 요청하세요.', 'h.s4t': 'NCAT에 신청', 'h.s4': '결정이 필요하면 NSW 민사행정심판소에 신청합니다. 소비자 청구는 10만 달러까지이고 보통 문제가 생긴 지 3년 안에 해야 합니다. 1만 달러 이하의 신청비는 64달러입니다(2026년 7월 기준). 주택 공사는 한도와 기한이 다릅니다.', 'h.roleT': 'Settlo가 하는 일과 하지 않는 일', 'h.role1': '작업 계약은 고객과 업체가 직접 맺습니다. 저희는 업체를 소개하고 확인 기록을 보여 드리며, 작업을 직접 하거나 결과를 보증하지 않습니다.', 'h.role2': '문제가 생기면 양쪽의 말을 전하고 공식 창구를 안내합니다. 누가 옳은지 판정하지 않고, 법률 조언이나 보상을 하지 않습니다.', 'h.role3': '이 안내는 호주 소비자법이 드리는 권리를 줄이지 않으며, 저희가 법에 따라 지는 책임을 없애지 않습니다.', 'h.note': '일반 정보이며 법률 조언이 아닙니다. 세무, 법률, 이민, 대출은 신고 창구가 다릅니다. 정리한 날: 2026년 12월 26일.', 'h.short': '작업 계약은 고객과 업체가 직접 맺으며, Settlo는 소개와 확인을 맡고 작업 결과를 보증하지 않습니다. 법이 정한 고객의 권리는 그대로입니다.', 'h.pro': '작업 계약은 고객과 직접 맺으시는 것이며, 호주 소비자법에 따른 책임은 업체에 있습니다. 문제가 접수되면 저희가 내용을 여쭙고 답변을 고객에게 전합니다.', 'r.quality': '작업 결과에 문제가 있어요', 'r.review': '후기 내용이 사실과 달라요', 'r.rawHint': '언제, 어떤 일이었는지 적어 주세요. 여권 번호나 카드 번호는 적지 마세요.', 'r.relay': '이 내용을 업체에 전하고 답변을 받아 주세요. (제 이름과 연락처는 빼 주세요)', 'r.needContact': '답변을 전해 드릴 연락처를 적어 주세요.', 'd.proHead': '고객이 알려 온 내용이 있어 사실을 여쭙니다.', 'd.proAsk': '어떤 일이 있었는지, 어떻게 하실 계획인지 {date}까지 답해 주세요. 받은 답은 고객에게 그대로 전합니다.', 'd.neutral': 'Settlo는 양쪽의 말을 전할 뿐, 누가 옳은지 판정하지 않습니다.', 'd.cusHead': '알려 주신 문제에 대한 안내입니다.', 'd.cusAns': '업체의 답변:', 'd.cusNone': '업체에 물었지만 아직 답변을 받지 못했습니다.', 'd.cusNext': '해결되지 않으면 NSW Fair Trading(13 32 20, 통역 13 14 50)에 신고하거나 NCAT에 신청할 수 있습니다. 신청 기한이 있으니 미루지 마세요.',
     'jb.title': '내 요청', 'jb.sub': '견적을 비교하고, 궁금한 것을 묻고, 업체를 직접 고르세요.', 'jb.titlePro': '들어온 요청', 'jb.subPro': '내용을 보고 견적을 보내 주세요. 고객이 고르면 연락처가 열립니다.', 'jb.loading': '불러오는 중입니다.', 'jb.saved': '저장했습니다.', 'jb.copy': '링크 복사', 'jb.copied': '복사했습니다. 잃어버리지 않게 보관하세요.', 'jb.open': '내 요청 보기', 'jb.keep': '아래 링크로 견적을 보고 업체를 고를 수 있습니다. 링크를 가진 사람은 누구나 볼 수 있으니 다른 사람에게 보내지 마세요.', 'jb.custMsg': '아래 링크에서 견적을 비교하고 질문하거나 업체를 고를 수 있습니다. 다른 사람에게 보내지 마세요.', 'jb.proMsg': '아래 링크에서 내용을 보고 견적을 보내 주세요. 이 업체 전용 링크이니 다른 곳에 보내지 마세요.', 'jb.t1': '접수', 'jb.t2': '견적', 'jb.t3': '업체 선택', 'jb.t4': '방문', 'jb.t5': '완료', 'jb.p.onway': '출발함', 'jb.p.finished': '작업 마침', 'jb.offers': '받은 견적', 'jb.offersHint': '금액이 낮은 순서입니다. 싼 순서가 좋은 순서는 아니니 후기와 포함된 내용을 함께 보세요.', 'jb.noOffers': '아직 도착한 견적이 없습니다. 견적이 오면 운영자가 연락드립니다.', 'jb.notReady': '운영자가 먼저 연락드려 본인의 요청이 맞는지 확인합니다. 그 뒤에 업체에 전달합니다.', 'jb.gstYes': 'GST 포함', 'jb.gstNo': 'GST 별도', 'jb.visit': '현장을 본 뒤 금액 확정', 'jb.when': '가능한 날짜', 'jb.ask': '업체에 질문하기', 'jb.askBtn': '질문 보내기', 'jb.waitA': '답변을 기다리고 있습니다.', 'jb.pick': '이 업체 고르기', 'jb.sure': '고르시면 이름과 연락처가 이 업체에만 전달됩니다.', 'jb.sureBtn': '확인했습니다. 이 업체로 할게요', 'jb.mine': '고른 업체', 'jb.gone': '지금은 공개되지 않은 업체', 'jb.proCancelled': '업체가 취소했습니다.', 'jb.pickAgain': '다른 업체를 고르실 수 있습니다.', 'jb.codeT': '방문 확인 번호', 'jb.review': '일이 끝났어요, 후기 남기기', 'jb.date': '날짜를 바꾸고 싶으면 원하는 날짜를 적어 주세요', 'jb.dateBtn': '날짜 변경 요청', 'jb.dateOk': '업체가 날짜 변경에 동의했습니다:', 'jb.dateWait': '업체의 답을 기다리고 있습니다:', 'jb.dateAsk': '고객이 날짜 변경을 요청했습니다:', 'jb.dateYes': '이 날짜로 가능합니다', 'jb.cancelT': '취소하기', 'jb.cancelHint': 'Settlo는 취소 비용을 받지 않습니다. 이미 업체를 고르셨다면 업체와 한 약속은 따로 확인하세요.', 'jb.cancelWhy': '이유', 'jb.cancelBtn': '취소 보내기', 'jb.safe': '결제는 업체와 직접 하십니다. 큰돈을 미리 보내지 말고 견적과 영수증을 받아 두세요.', 'jb.over': '끝난 요청입니다.', 'jb.taken': '고객이 다른 업체를 골랐습니다. 견적을 보내 주셔서 고맙습니다.', 'jb.chosen': '고객이 선택했습니다', 'jb.onway': '출발합니다', 'jb.finished': '작업을 마쳤습니다', 'jb.finishedHint': '고객에게 후기를 부탁했습니다.', 'jb.proCancelHint': '선택된 뒤 취소하면 운영자가 이유를 확인하고, 정당한 사정이 없으면 약속 어김으로 기록됩니다.', 'jb.qaT': '고객 질문', 'jb.ans': '답변', 'jb.ansBtn': '답변 보내기', 'jb.offerT': '견적 보내기', 'jb.offerEdit': '견적 고치기', 'jb.amount': '총금액 (A$)', 'jb.note': '포함된 것과 포함되지 않은 것', 'jb.gst': 'GST가 포함된 금액입니다', 'jb.offerBtn': '견적 보내기', 'jb.decline': '이번에는 어렵습니다', 'jb.declined': '이번에는 어렵다고 답하셨습니다. 마음이 바뀌면 견적을 보내실 수 있습니다.', 'jb.proRule': '고객이 낼 총금액을 적어 주세요. 고객이 고르기 전에는 전화번호나 링크를 적을 수 없습니다.', 'jb.e.no_contact': '전화번호, 이메일, 링크는 적을 수 없습니다. 연락처는 고객이 업체를 고른 뒤에 전달됩니다.', 'jb.e.already_chosen': '이미 업체가 정해졌습니다.', 'jb.e.not_available': '이 업체는 지금 확인 기간이 지나 고를 수 없습니다. 운영자가 다시 확인합니다.', 'jb.e.job_closed': '끝난 요청이라 바꿀 수 없습니다.', 'jb.e.link_closed': '링크가 맞지 않거나 기간이 지났습니다. 운영자에게 새 링크를 부탁해 주세요.', 'jb.e.missing_fields': '빠진 내용이 있습니다. 다시 확인해 주세요.',
     'jb.redo': '미흡하면 {n}일 안에 다시 해 준다고 약속함', 'jb.redoNo': '다시 해 준다는 약속 없음', 'jb.redoQ': '미흡한 부분을 다시 해 드리나요?', 'jb.redoLeft': '이 업체는 다시 해 주기로 약속했습니다. 요청할 수 있는 날이 {n}일 남았습니다.', 'jb.redoWhat': '미흡한 부분을 적어 주세요', 'jb.redoBtn': '다시 해 달라고 요청', 'jb.redoSent': '업체에 다시 해 달라고 요청했습니다:', 'jb.redoAsk': '고객이 다시 해 달라고 요청했습니다. 견적에 약속하신 내용입니다:', 'jb.endT': '돈을 모두 내기 전에 확인하세요', 'jb.end1': '약속한 일이 모두 끝났는지 업체와 함께 둘러보세요.', 'jb.end2': '끝난 상태를 사진으로 찍어 두세요.', 'jb.end3': '최종 금액이 견적과 같은지 보고 영수증을 받으세요.', 'why.replyH': '보통 {n}시간 안에 답함', 'why.replyD': '보통 {n}일 안에 답함', 'why.refs': '이전 고객 {n}명과 통화함',
     'jb.payQ': '돈은 언제 받으시나요?', 'jb.pay.after': '끝난 뒤에 모두 냄', 'jb.pay.stages': '단계가 끝날 때마다 나누어 냄', 'jb.pay.dep': '예약금 {a} ({p}%) 먼저, 나머지는 끝난 뒤', 'jb.pay.depQ': '예약금 {p}% 먼저, 나머지는 끝난 뒤', 'mn.title': '대표 서비스', 'mn.from': '{p}부터', 'mn.note': '업체가 알려 준 시작 가격입니다 ({d}). 실제 금액은 견적으로 정합니다.',
     'jb.redoOpt': '네, {n}일 안에',
-    'td.title': '오늘의 시드니', 'td.time': '시드니 시각 {t}', 'td.next': '다가오는 날', 'td.src': 'NSW 정부 발표 기준입니다. 학기 날짜는 시드니를 포함한 동부 지역 기준입니다.', 'td.tips': '오늘 챙기면 좋은 생활 정보', 'td.more': '정착 안내 모두 보기', 'td.left': '{n}일 뒤', 'td.today': '오늘', 'td.from': '공식 안내: {s}', 'td.open': '공식 사이트 열기',
+    'td.title': '오늘의 호주', 'td.time': '호주 동부 시각 {t}', 'td.next': '다가오는 날', 'td.src': '호주 연방 및 각 주 정부 발표 기준입니다.', 'td.tips': '오늘 챙기면 좋은 생활 정보', 'td.more': '정착 안내 모두 보기', 'td.left': '{n}일 뒤', 'td.today': '오늘', 'td.from': '공식 안내: {s}', 'td.open': '공식 사이트 열기',
     'tier.fresh': '🥚 알 등급', 'tier.good': '🐣 병아리 등급', 'tier.top': '🐥 참새 등급', 'tier.care': '💔 깨진 알', 'tier.title': '알에서 새까지 — 성장 등급', 'tier.freshHow': '확인을 마친 업체의 시작 등급. 알에서 시작해 후기가 쌓이면 부화합니다. 세 곳을 소개할 때 알 등급에게도 한 자리를 드립니다', 'tier.goodHow': '최근 12개월 알점 후기 5개, 평점 4.6 이상, 약속 어김 3% 이하. 알이 부화해 병아리가 됩니다. 배지가 붙고 같은 조건에서 먼저 소개됩니다', 'tier.topHow': '알점 후기 15개, 평점 4.8 이상, 약속 어김 3% 이하. 병아리가 참새로 성장합니다. 금색 배지가 붙고 가장 먼저 소개됩니다', 'tier.careHow': '알점 후기 3개 이상에 평점 4.0 미만이거나 약속을 두 번 어긴 경우. 알이 깨져 맨 뒤에 소개되고, 나아지지 않으면 공개를 멈춥니다', 'tier.fair': '등급은 고객 후기로만 정하며 돈으로 살 수 없습니다. 알에서 병아리, 참새로 성장하는 길은 오직 좋은 서비스뿐입니다.', 'tier.whatT': '업체 등급은 어떻게 정하나요?', 'tier.what': '이곳에서 연결된 고객의 최근 12개월 후기로 정합니다. 병아리 등급은 알점 후기 5개와 평점 4.6 이상, 참새 등급은 15개와 4.8 이상이며, 둘 다 약속을 어긴 비율이 3% 이하여야 합니다. 등급이 높으면 같은 조건에서 먼저 보입니다. 돈으로 살 수 없고, 품질을 보증하는 것은 아닙니다.', 'ex.onlyGood': '병아리 이상만', 'proof.missed': '약속 어김 {n}건', 'proof.all': '후기 {n}개 모두 보기', 'rv.title': '어떠셨나요?', 'rv.sub': '알점(🥚)은 업체의 등급에 바로 반영됩니다. 좋았던 점도 아쉬웠던 점도 솔직하게 남겨 주세요.', 'rv.outcome': '일이 진행되었나요?', 'rv.done': '네, 일을 마쳤습니다', 'rv.noshow': '업체가 오지 않았거나 취소했습니다', 'rv.stars': '알점을 골라 주세요 🥚', 'rv.text': '한 줄 후기 (선택)', 'rv.hint': '이름, 주소, 연락처는 적지 마세요. 글은 운영자가 개인정보가 없는지 확인한 뒤 공개합니다.', 'rv.send': '후기 보내기', 'rv.need': '진행 여부와 알점을 골라 주세요.', 'rv.closed': '이미 후기를 남기셨거나 기간이 지난 링크입니다.', 'rv.thanksT': '고맙습니다', 'rv.thanks': '남겨 주신 후기는 다음 분이 업체를 고르는 데 도움이 됩니다.', 'ask.head': '이용하신 업체는 어떠셨나요?', 'ask.tail': '링크는 14일 동안 한 번만 쓸 수 있습니다. 좋은 후기도 나쁜 후기도 똑같이 반영됩니다.',
+    'gm.xp': '경험치', 'gm.xpNext': '다음 등급까지 {n}XP', 'gm.streak': '연속 좋은 후기', 'gm.streakN': '🔥 {n}회 연속', 'gm.leaderT': '이달의 리더보드', 'gm.leaderSub': '카테고리별 월간 순위 — 알점·완료 건수·약속 이행률로 경쟁합니다', 'gm.rank': '순위', 'gm.score': '점수', 'gm.monthBest': '🏆 이달의 업체', 'gm.badge': '뱃지', 'gm.badgeT': '나의 뱃지', 'gm.b.first': '🥚 첫 알점', 'gm.b.firstD': '첫 번째 후기를 남겼습니다', 'gm.b.five': '🐣 다섯 알', 'gm.b.fiveD': '후기 5개 달성', 'gm.b.refer': '📢 알 전파자', 'gm.b.referD': '좋은 업체를 3명에게 추천', 'gm.b.guard': '🛡️ 둥지 지킴이', 'gm.b.guardD': '솔직한 후기로 커뮤니티를 지켰습니다', 'gm.b.streak3': '🔥 3연속', 'gm.b.streak3D': '3회 연속 좋은 후기', 'gm.b.streak5': '🔥🔥 5연속', 'gm.b.streak5D': '5회 연속 좋은 후기 — 대단해요!', 'gm.b.ten': '🐥 열 알 마스터', 'gm.b.tenD': '후기 10개 달성 — 참새 등급 기여자', 'gm.level': '레벨 {n}', 'gm.custT': '나의 Settlo 활동', 'gm.custSub': '후기를 남기고, 추천하고, 뱃지를 모아 보세요',
+    'cm.title': '둥지 커뮤니티', 'cm.sub': '호주 정착 정보를 나누고, 좋은 업체를 추천하고, 질문하세요', 'cm.post': '글쓰기', 'cm.ask': '질문하기', 'cm.tip': '꿀팁 공유', 'cm.rec': '업체 추천', 'cm.discuss': '자유 토론', 'cm.empty': '아직 글이 없습니다. 첫 번째 글을 남겨 보세요!', 'cm.login': '글을 쓰려면 카카오톡 또는 전화번호로 인증하세요', 'cm.rules': '커뮤니티 규칙', 'cm.rule1': '서로 존중하며 대화합니다', 'cm.rule2': '허위 정보나 광고성 글은 삭제됩니다', 'cm.rule3': '개인정보(전화번호, 주소)는 공개하지 마세요', 'cm.like': '도움돼요', 'cm.reply': '답글', 'cm.report': '신고', 'cm.hot': '인기글', 'cm.new': '최신글', 'cm.catAll': '전체', 'cm.verified': '인증 회원', 'cm.helper': '둥지 도우미', 'cm.helperD': '5개 이상 도움 답변을 남긴 회원', 'cm.xpPost': '+10 XP', 'cm.xpReply': '+5 XP', 'cm.xpLike': '+2 XP',
     'why.id': '담당자 신원 확인', 'ver.id': '담당자 신원', 'ver.idHow': '영상통화로 얼굴과 신분증 확인, 사본은 보관하지 않음', 'visit.head': '이 업체가 연락드립니다', 'visit.code': '방문 확인 번호', 'visit.how': '업체가 도착하거나 전화하면 이 번호를 물어보세요. 번호를 모르면 문을 열지 말고 저희에게 알려 주세요.', 'visit.pro': '도착하거나 전화할 때 고객에게 이 번호를 말해 주세요.', 'visit.tail': '선금을 보내기 전에 금액과 작업 범위를 글로 받으세요.',
     'ver.ins': '보험', 'ver.lang': '상담 언어', 'ver.langHow': '운영자가 직접 통화해 확인', 'why.lang': '통화로 언어 확인', 'why.until': '{d}까지',
-    'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '시드니에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '시드니(NSW) 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
+    'nav.guide': '정착 안내', 'hub.title': '호주 생활에 필요한 것, 한곳에서', 'hub.sub': '지금 쓸 수 있는 것부터 엽니다. 나머지는 여러분의 이야기를 듣고 순서를 정합니다.', 'hub.now': '지금 이용 가능', 'hub.check': '업체 확인 중', 'hub.ask': '의견 듣는 중', 'faq.title': '자주 묻는 질문', 'g.title': '호주에서 첫 석 달', 'g.sub': '호주에 막 도착하셨다면 이 순서대로 해 보세요. 끝낸 일은 체크하세요. 체크 표시는 이 기기에만 저장됩니다.', 'g.count': '{n}개 중 {d}개 완료', 'g.all': '전체', 'g.week': '첫 주', 'g.month': '첫 달', 'g.three': '석 달 안에', 'g.done': '했어요', 'g.official': '공식 안내', 'g.stuck': '이 일이 어려웠어요', 'g.note': '호주 연방 및 각 주 기준의 일반 안내이며 법률, 세무, 이민 조언이 아닙니다. 규칙은 바뀔 수 있으니 공식 안내에서 다시 확인하세요. 정리한 날: 2026년 12월 26일.', 'ex.q': '이름이나 하는 일로 찾기', 'ex.lang': '상담 언어', 'ex.titleAny': '내 언어로 상담하는 전문가', 'ex.meanT': '\'확인 기록 있음\'은 무슨 뜻인가요?', 'ex.mean': '운영자가 담당자의 신원을 확인하고, 상담 언어로 직접 통화하고, ABN을 확인한 업체만 공개합니다. 면허가 필요한 분야는 면허도 등록부에서 조회합니다. 보험은 증서를 본 경우에만 표시합니다. 확인한 날의 상태이며, 품질이나 가격을 보증하지 않습니다. 일을 맡기기 전에 금액과 범위를 글로 받으세요.', 'r.open': '문제 알리기', 'r.why': '무엇이 문제였나요?', 'r.lang': '말이 통하지 않았어요', 'r.licence': '면허나 정보가 사실과 달라요', 'r.price': '금액이 약속과 달랐어요', 'r.noshow': '연락이 안 되거나 오지 않았어요', 'r.other': '다른 문제예요', 'r.raw': '어떤 일이었나요?', 'r.send': '보내기', 'r.done': '고맙습니다. 운영자가 읽고 업체를 다시 확인합니다.',
     'nav.request': '요청하기', 'nav.experts': '전문가 둘러보기', 'nav.join': '전문가 등록', 'nav.refer': '좋은 곳 알리기',
     'ref.title': '내가 아는 좋은 곳 알리기', 'ref.sub': '직접 경험한 좋은 업체나 전문가를 알려 주세요. 다른 분이 실제로 연결되면 혜택을 드립니다.', 'ref.whyT': '알려 주면 돌아오는 혜택', 'ref.b1t': '내 요청 우선 처리', 'ref.b1': '추천 1건마다 내 다음 의뢰가 가장 먼저 전문가에게 갑니다.', 'ref.b2t': '추천인 크레딧', 'ref.b2': '추천한 업체에 실제 의뢰가 성사되면 A$10 크레딧을 드립니다. 다른 서비스 이용 시 할인으로 쓸 수 있습니다.', 'ref.b3t': '커뮤니티 기여자 뱃지', 'ref.b3': '추천 3건 이상이면 프로필에 \'동네 길잡이\' 뱃지가 붙습니다. 업체도 기여자의 의뢰를 먼저 받고 싶어 합니다.', 'ref.compare': '혼자 알고 계시면 언제나 그 한 곳뿐이지만, 알려 주시면 우선 처리 + 크레딧 + 뱃지가 쌓여 갈수록 좋은 서비스를 먼저 받으실 수 있습니다.', 'ref.name': '업체 또는 전문가 이름', 'ref.cat': '분야', 'ref.area': '지역', 'ref.contact': '업체 연락처', 'ref.why': '어떤 점이 좋았나요?', 'ref.my': '내 연락처 (혜택 받을 곳)', 'btn.refer': '추천하기', 'ref.sentTitle': '추천이 접수되었습니다!', 'ref.sent': '운영자가 확인 후 등록합니다. 실제 의뢰가 성사되면 혜택을 보내 드립니다.', 'btn.referAgain': '다른 곳도 추천하기', 'ref.bizT': '업체·전문가에게도 좋습니다', 'ref.biz0': '추천받은 업체가 가입하면 첫 3개월 구독료 무료. 월 A$39를 아끼면서 플랫폼을 직접 체험할 수 있습니다.', 'ref.biz1': '고객이 직접 추천한 업체는 신뢰도 점수가 높아져 검색 상위에 노출됩니다.', 'ref.biz2': '추천 경로 고객은 전환율이 3배 높습니다. 광고비 없이 실제 고객이 옵니다.', 'ref.biz3': '추천 3건 이상 받은 업체는 \'동네 추천\' 뱃지를 달아 차별화할 수 있습니다.',
-    'hero.a': '{country} 생활,', 'hero.b': '모국어로 맡기세요.',
-    'hero.sub': '필요한 일을 한 번만 적으세요. 언어와 ABN을 확인한 업체 최대 3곳에 전달하고, 받은 견적을 한 장으로 정리해 드립니다.',
+    'hero.a': '낯선 곳에서도,', 'hero.b': '내 말로 맡기면, 여기가 집이 됩니다.',
+    'hero.sub': '아무것도 모르던 첫날의 막막함을 기억합니다. 필요한 일을 한 번만 적으세요. 우리말로 상담하는 확인된 전문가 최대 3곳의 견적을 한 장으로 정리해 드립니다.',
     'soon': '다음 언어',
     'after.title': '보낸 뒤에는 저희가 챙깁니다',
     'after1.t': '고르신 전문가에게 전달합니다', 'after1.d': '운영자가 요청을 확인하고 정리된 요청서를 보냅니다. 같은 설명을 반복하지 않아도 됩니다.',
@@ -1407,9 +1540,9 @@ const I18N = {
     'form.hintNoAi': '편한 말로 적고, 분야를 골라 주세요.',
     'form.ph': '예: 다음 달 초에 스트라스필드 2베드 아파트에서 이사 나가요. 본드 클리닝 견적을 받고 싶어요.',
     'quick.label': '자주 찾는 분야', 'optional': '(선택)',
-    'f.cat': '분야', 'f.area': '지역', 'f.when': '시기', 'f.budget': '예산',
+    'f.cat': '분야', 'f.state': '주(State)', 'f.area': '세부 지역', 'f.when': '시기', 'f.budget': '예산',
     'f.whenPh': '예: 다음 주, 3월 2일', 'f.budgetPh': '예: 400달러 안팎', 'opt.choose': '선택',
-    'area.any': '시드니 전 지역',
+    'area.any': '호주 전 지역',
     'btn.find': '맞는 전문가 찾기', 'btn.refind': '다시 찾기',
     'btn.details': '분야와 지역 직접 고르기', 'btn.detailsHide': '직접 고르기 접기',
     'btn.skip': '건너뛰고 직접 고르기', 'btn.edit': '수정',
@@ -1604,23 +1737,23 @@ const I18N = {
     'n.done': 'Chúng tôi dùng ý kiến này để quyết định mở lĩnh vực nào trước. Vì không thu thập thông tin liên hệ, chúng tôi sẽ không liên lạc riêng.',
     'n.again': 'Kể thêm một việc',
     'n.nav': 'Kể khó khăn',
-    'n.heroA': 'Sống ở Sydney,',
+    'n.heroA': 'Dù nơi đất khách,',
     'n.heroB': 'cùng nhau bằng tiếng Việt.',
     'n.sub': 'Chào bạn! Xem thông tin đời sống hôm nay và cho biết dịch vụ nào khó tìm. Chúng tôi xác minh chuyên gia và mở trước những lĩnh vực nhiều người gặp khó khăn.',
     'n.after': 'Khi lĩnh vực được mở, quy trình như sau',
     'err.n.cat': 'Hãy chọn lĩnh vực.',
     'err.n.pains': 'Hãy chọn ít nhất một mục.',
     'err.closed': 'Lĩnh vực này hiện không nhận yêu cầu. Hãy tải lại trang và kiểm tra lại.',
-    'h.link': 'Khi có vấn đề', 'h.title': 'Khi có vấn đề với doanh nghiệp', 'h.sub': 'Hãy làm theo thứ tự này. Áp dụng cho người tiêu dùng thông thường tại Sydney (NSW).', 'h.danger': 'Nếu có người bị thương hoặc nguy cơ về gas, điện, cháy, hãy gọi 000 trước. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng ngay.', 'h.s1t': 'Báo cho doanh nghiệp bằng văn bản', 'h.s1': 'Nhắn tin hoặc gửi email nêu rõ vấn đề, cách bạn muốn được giải quyết và thời hạn. Hãy giữ báo giá, hóa đơn, ảnh và mọi tin nhắn.', 'h.s2t': 'Báo cho chúng tôi', 'h.s2': 'Bấm Báo vấn đề dưới phần giới thiệu. Nếu bạn đồng ý, chúng tôi sẽ hỏi doanh nghiệp và chuyển nguyên văn câu trả lời cho bạn. Chúng tôi cũng xem lại danh tính và giấy phép của họ.', 'h.s3t': 'Khiếu nại với NSW Fair Trading', 'h.s3': 'Nếu không giải quyết được, bạn có thể khiếu nại trực tuyến hoặc gọi 13 32 20. Cơ quan này có thể liên hệ bên kia để giúp giải quyết. Cần phiên dịch, hãy gọi 13 14 50.', 'h.s4t': 'Nộp đơn lên NCAT', 'h.s4': 'Nếu cần một quyết định, hãy nộp đơn lên tòa hành chính và dân sự NSW. Yêu cầu của người tiêu dùng tối đa 100.000 đô la và thường phải nộp trong 3 năm từ khi có vấn đề. Phí nộp đơn cho yêu cầu đến 10.000 đô la là 64 đô la (từ tháng 7 năm 2026). Công trình nhà ở có mức và thời hạn khác.', 'h.roleT': 'Settlo làm gì và không làm gì', 'h.role1': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Chúng tôi giới thiệu và cho xem kết quả xác minh, không trực tiếp làm việc và không bảo đảm kết quả.', 'h.role2': 'Khi có vấn đề, chúng tôi chuyển lời của hai bên và chỉ dẫn cơ quan chính thức. Chúng tôi không phán xét ai đúng, không tư vấn pháp luật và không bồi thường.', 'h.role3': 'Thông tin này không làm giảm quyền của bạn theo Luật Người tiêu dùng Úc và không xóa bỏ trách nhiệm của chúng tôi theo pháp luật.', 'h.note': 'Đây là thông tin chung, không phải tư vấn pháp luật. Thuế, pháp lý, di trú và khoản vay có nơi khiếu nại khác. Cập nhật: 26 tháng 12 năm 2026.', 'h.short': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Settlo giới thiệu và xác minh, không bảo đảm kết quả công việc. Quyền theo luật của bạn vẫn giữ nguyên.', 'h.pro': 'Hợp đồng công việc là giữa bạn và khách hàng, và doanh nghiệp chịu trách nhiệm theo Luật Người tiêu dùng Úc. Khi có vấn đề được báo, chúng tôi sẽ hỏi bạn và chuyển câu trả lời cho khách.', 'r.quality': 'Kết quả công việc có vấn đề', 'r.review': 'Đánh giá không đúng sự thật', 'r.rawHint': 'Hãy ghi thời gian và diễn biến. Đừng ghi số hộ chiếu hay số thẻ.', 'r.relay': 'Hãy chuyển nội dung này cho doanh nghiệp và lấy câu trả lời (không nêu tên và liên hệ của tôi)', 'r.needContact': 'Hãy ghi thông tin liên hệ để chúng tôi chuyển câu trả lời.', 'd.proHead': 'Có khách hàng phản ánh sự việc sau, chúng tôi xin hỏi để rõ sự thật.', 'd.proAsk': 'Xin trả lời trước ngày {date}: việc đã diễn ra thế nào và bạn định xử lý ra sao. Câu trả lời sẽ được chuyển nguyên văn cho khách.', 'd.neutral': 'Settlo chỉ chuyển lời của hai bên, không phán xét ai đúng.', 'd.cusHead': 'Thông tin về vấn đề bạn đã báo.', 'd.cusAns': 'Câu trả lời của doanh nghiệp:', 'd.cusNone': 'Chúng tôi đã hỏi nhưng chưa nhận được câu trả lời.', 'd.cusNext': 'Nếu chưa giải quyết được, bạn có thể khiếu nại với NSW Fair Trading (13 32 20, phiên dịch 13 14 50) hoặc nộp đơn lên NCAT. Có thời hạn nộp đơn nên đừng để lâu.',
+    'h.link': 'Khi có vấn đề', 'h.title': 'Khi có vấn đề với doanh nghiệp', 'h.sub': 'Hãy làm theo thứ tự này. Áp dụng luật bảo vệ người tiêu dùng của bang bạn cư trú.', 'h.danger': 'Nếu có người bị thương hoặc nguy cơ về gas, điện, cháy, hãy gọi 000 trước. Nếu nghi ngờ lừa đảo, hãy báo ngân hàng ngay.', 'h.s1t': 'Báo cho doanh nghiệp bằng văn bản', 'h.s1': 'Nhắn tin hoặc gửi email nêu rõ vấn đề, cách bạn muốn được giải quyết và thời hạn. Hãy giữ báo giá, hóa đơn, ảnh và mọi tin nhắn.', 'h.s2t': 'Báo cho chúng tôi', 'h.s2': 'Bấm Báo vấn đề dưới phần giới thiệu. Nếu bạn đồng ý, chúng tôi sẽ hỏi doanh nghiệp và chuyển nguyên văn câu trả lời cho bạn. Chúng tôi cũng xem lại danh tính và giấy phép của họ.', 'h.s3t': 'Khiếu nại với NSW Fair Trading', 'h.s3': 'Nếu không giải quyết được, bạn có thể khiếu nại trực tuyến hoặc gọi 13 32 20. Cơ quan này có thể liên hệ bên kia để giúp giải quyết. Cần phiên dịch, hãy gọi 13 14 50.', 'h.s4t': 'Nộp đơn lên NCAT', 'h.s4': 'Nếu cần một quyết định, hãy nộp đơn lên tòa hành chính và dân sự NSW. Yêu cầu của người tiêu dùng tối đa 100.000 đô la và thường phải nộp trong 3 năm từ khi có vấn đề. Phí nộp đơn cho yêu cầu đến 10.000 đô la là 64 đô la (từ tháng 7 năm 2026). Công trình nhà ở có mức và thời hạn khác.', 'h.roleT': 'Settlo làm gì và không làm gì', 'h.role1': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Chúng tôi giới thiệu và cho xem kết quả xác minh, không trực tiếp làm việc và không bảo đảm kết quả.', 'h.role2': 'Khi có vấn đề, chúng tôi chuyển lời của hai bên và chỉ dẫn cơ quan chính thức. Chúng tôi không phán xét ai đúng, không tư vấn pháp luật và không bồi thường.', 'h.role3': 'Thông tin này không làm giảm quyền của bạn theo Luật Người tiêu dùng Úc và không xóa bỏ trách nhiệm của chúng tôi theo pháp luật.', 'h.note': 'Đây là thông tin chung, không phải tư vấn pháp luật. Thuế, pháp lý, di trú và khoản vay có nơi khiếu nại khác. Cập nhật: 26 tháng 12 năm 2026.', 'h.short': 'Hợp đồng công việc là giữa khách hàng và doanh nghiệp. Settlo giới thiệu và xác minh, không bảo đảm kết quả công việc. Quyền theo luật của bạn vẫn giữ nguyên.', 'h.pro': 'Hợp đồng công việc là giữa bạn và khách hàng, và doanh nghiệp chịu trách nhiệm theo Luật Người tiêu dùng Úc. Khi có vấn đề được báo, chúng tôi sẽ hỏi bạn và chuyển câu trả lời cho khách.', 'r.quality': 'Kết quả công việc có vấn đề', 'r.review': 'Đánh giá không đúng sự thật', 'r.rawHint': 'Hãy ghi thời gian và diễn biến. Đừng ghi số hộ chiếu hay số thẻ.', 'r.relay': 'Hãy chuyển nội dung này cho doanh nghiệp và lấy câu trả lời (không nêu tên và liên hệ của tôi)', 'r.needContact': 'Hãy ghi thông tin liên hệ để chúng tôi chuyển câu trả lời.', 'd.proHead': 'Có khách hàng phản ánh sự việc sau, chúng tôi xin hỏi để rõ sự thật.', 'd.proAsk': 'Xin trả lời trước ngày {date}: việc đã diễn ra thế nào và bạn định xử lý ra sao. Câu trả lời sẽ được chuyển nguyên văn cho khách.', 'd.neutral': 'Settlo chỉ chuyển lời của hai bên, không phán xét ai đúng.', 'd.cusHead': 'Thông tin về vấn đề bạn đã báo.', 'd.cusAns': 'Câu trả lời của doanh nghiệp:', 'd.cusNone': 'Chúng tôi đã hỏi nhưng chưa nhận được câu trả lời.', 'd.cusNext': 'Nếu chưa giải quyết được, bạn có thể khiếu nại với NSW Fair Trading (13 32 20, phiên dịch 13 14 50) hoặc nộp đơn lên NCAT. Có thời hạn nộp đơn nên đừng để lâu.',
     'jb.title': 'Yêu cầu của tôi', 'jb.sub': 'So sánh báo giá, đặt câu hỏi và tự chọn doanh nghiệp.', 'jb.titlePro': 'Yêu cầu mới', 'jb.subPro': 'Hãy xem nội dung và gửi báo giá. Khi khách chọn, bạn sẽ thấy thông tin liên hệ.', 'jb.loading': 'Đang tải.', 'jb.saved': 'Đã lưu.', 'jb.copy': 'Sao chép liên kết', 'jb.copied': 'Đã sao chép. Hãy giữ cẩn thận.', 'jb.open': 'Xem yêu cầu của tôi', 'jb.keep': 'Bạn có thể xem báo giá và chọn doanh nghiệp bằng liên kết dưới đây. Ai có liên kết đều xem được, nên đừng gửi cho người khác.', 'jb.custMsg': 'Bạn có thể so sánh báo giá, đặt câu hỏi hoặc chọn doanh nghiệp tại liên kết dưới đây. Đừng gửi cho người khác.', 'jb.proMsg': 'Hãy xem nội dung và gửi báo giá tại liên kết dưới đây. Liên kết này chỉ dành cho bạn, đừng gửi cho người khác.', 'jb.t1': 'Đã gửi', 'jb.t2': 'Báo giá', 'jb.t3': 'Chọn nơi làm', 'jb.t4': 'Đến nhà', 'jb.t5': 'Hoàn thành', 'jb.p.onway': 'Đang đến', 'jb.p.finished': 'Đã làm xong', 'jb.offers': 'Báo giá đã nhận', 'jb.offersHint': 'Xếp theo giá từ thấp đến cao. Rẻ nhất chưa chắc tốt nhất, hãy xem cả đánh giá và phần đã bao gồm.', 'jb.noOffers': 'Chưa có báo giá. Khi có, người vận hành sẽ liên hệ với bạn.', 'jb.notReady': 'Người vận hành sẽ liên hệ trước để xác nhận đúng là yêu cầu của bạn, rồi mới chuyển cho doanh nghiệp.', 'jb.gstYes': 'Đã gồm GST', 'jb.gstNo': 'Chưa gồm GST', 'jb.visit': 'Chốt giá sau khi xem tận nơi', 'jb.when': 'Ngày có thể làm', 'jb.ask': 'Hỏi doanh nghiệp', 'jb.askBtn': 'Gửi câu hỏi', 'jb.waitA': 'Đang chờ trả lời.', 'jb.pick': 'Chọn nơi này', 'jb.sure': 'Khi bạn chọn, tên và liên hệ của bạn chỉ được chuyển cho doanh nghiệp này.', 'jb.sureBtn': 'Tôi hiểu, chọn nơi này', 'jb.mine': 'Nơi đã chọn', 'jb.gone': 'Doanh nghiệp hiện không hiển thị', 'jb.proCancelled': 'Doanh nghiệp đã hủy.', 'jb.pickAgain': 'Bạn có thể chọn nơi khác.', 'jb.codeT': 'Mã xác nhận khi đến', 'jb.review': 'Đã xong, viết đánh giá', 'jb.date': 'Nếu muốn đổi ngày, hãy ghi ngày bạn muốn', 'jb.dateBtn': 'Xin đổi ngày', 'jb.dateOk': 'Doanh nghiệp đã đồng ý đổi ngày:', 'jb.dateWait': 'Đang chờ doanh nghiệp trả lời:', 'jb.dateAsk': 'Khách xin đổi ngày:', 'jb.dateYes': 'Tôi làm được ngày này', 'jb.cancelT': 'Hủy', 'jb.cancelHint': 'Settlo không thu phí hủy. Nếu bạn đã chọn doanh nghiệp, hãy kiểm tra riêng thỏa thuận với họ.', 'jb.cancelWhy': 'Lý do', 'jb.cancelBtn': 'Gửi yêu cầu hủy', 'jb.safe': 'Bạn trả tiền trực tiếp cho doanh nghiệp. Đừng trả trước số tiền lớn và hãy giữ báo giá, hóa đơn.', 'jb.over': 'Yêu cầu này đã kết thúc.', 'jb.taken': 'Khách đã chọn nơi khác. Cảm ơn bạn đã gửi báo giá.', 'jb.chosen': 'Khách đã chọn bạn', 'jb.onway': 'Tôi đang đến', 'jb.finished': 'Đã làm xong', 'jb.finishedHint': 'Đã nhờ khách viết đánh giá.', 'jb.proCancelHint': 'Nếu hủy sau khi được chọn, người vận hành sẽ hỏi lý do. Không có lý do chính đáng sẽ bị ghi là lỡ hẹn.', 'jb.qaT': 'Câu hỏi của khách', 'jb.ans': 'Trả lời', 'jb.ansBtn': 'Gửi trả lời', 'jb.offerT': 'Gửi báo giá', 'jb.offerEdit': 'Sửa báo giá', 'jb.amount': 'Tổng số tiền (A$)', 'jb.note': 'Đã gồm và chưa gồm những gì', 'jb.gst': 'Giá đã gồm GST', 'jb.offerBtn': 'Gửi báo giá', 'jb.decline': 'Lần này tôi không nhận được', 'jb.declined': 'Bạn đã trả lời là không nhận được. Nếu đổi ý, bạn vẫn có thể gửi báo giá.', 'jb.proRule': 'Hãy ghi tổng số tiền khách phải trả. Trước khi khách chọn, không được ghi số điện thoại hay liên kết.', 'jb.e.no_contact': 'Không được ghi số điện thoại, email hay liên kết. Thông tin liên hệ được chuyển sau khi khách chọn doanh nghiệp.', 'jb.e.already_chosen': 'Đã chọn doanh nghiệp rồi.', 'jb.e.not_available': 'Xác minh của doanh nghiệp này đã hết hạn nên chưa thể chọn. Người vận hành sẽ kiểm tra lại.', 'jb.e.job_closed': 'Yêu cầu đã kết thúc nên không thể thay đổi.', 'jb.e.link_closed': 'Liên kết không đúng hoặc đã hết hạn. Hãy xin người vận hành liên kết mới.', 'jb.e.missing_fields': 'Còn thiếu thông tin. Vui lòng kiểm tra lại.',
     'jb.redo': 'Hứa làm lại trong {n} ngày nếu chưa đạt', 'jb.redoNo': 'Không hứa làm lại', 'jb.redoQ': 'Bạn có làm lại phần chưa đạt không?', 'jb.redoLeft': 'Nơi này đã hứa làm lại. Bạn còn {n} ngày để yêu cầu.', 'jb.redoWhat': 'Hãy ghi phần chưa đạt', 'jb.redoBtn': 'Yêu cầu làm lại', 'jb.redoSent': 'Đã yêu cầu doanh nghiệp làm lại:', 'jb.redoAsk': 'Khách yêu cầu làm lại. Đây là điều bạn đã hứa trong báo giá:', 'jb.endT': 'Kiểm tra trước khi trả hết tiền', 'jb.end1': 'Cùng doanh nghiệp xem lại mọi việc đã hứa đã xong chưa.', 'jb.end2': 'Chụp ảnh lại tình trạng sau khi làm xong.', 'jb.end3': 'Xem số tiền cuối có đúng báo giá không và lấy hóa đơn.', 'why.replyH': 'Thường trả lời trong {n} giờ', 'why.replyD': 'Thường trả lời trong {n} ngày', 'why.refs': 'Đã gọi cho {n} khách cũ',
     'jb.payQ': 'Khi nào bạn nhận tiền?', 'jb.pay.after': 'Trả hết sau khi xong', 'jb.pay.stages': 'Trả theo từng giai đoạn hoàn thành', 'jb.pay.dep': 'Đặt cọc {a} ({p}%), phần còn lại sau khi xong', 'jb.pay.depQ': 'Đặt cọc {p}%, phần còn lại sau khi xong', 'mn.title': 'Dịch vụ chính', 'mn.from': 'Từ {p}', 'mn.note': 'Giá khởi điểm do doanh nghiệp cung cấp ({d}). Số tiền thật theo báo giá.',
     'jb.redoOpt': 'Có, trong {n} ngày',
-    'td.title': 'Sydney hôm nay', 'td.time': 'Giờ Sydney {t}', 'td.next': 'Những ngày sắp tới', 'td.src': 'Theo thông báo của chính quyền NSW. Ngày học áp dụng cho khu vực phía Đông, gồm Sydney.', 'td.tips': 'Thông tin đời sống nên biết hôm nay', 'td.more': 'Xem toàn bộ hướng dẫn', 'td.left': 'Còn {n} ngày', 'td.today': 'Hôm nay', 'td.from': 'Nguồn chính thức: {s}', 'td.open': 'Mở trang chính thức',
+    'td.title': 'Úc hôm nay', 'td.time': 'Giờ Đông Úc {t}', 'td.next': 'Những ngày sắp tới', 'td.src': 'Theo thông báo của chính phủ liên bang và các bang Úc.', 'td.tips': 'Thông tin đời sống nên biết hôm nay', 'td.more': 'Xem toàn bộ hướng dẫn', 'td.left': 'Còn {n} ngày', 'td.today': 'Hôm nay', 'td.from': 'Nguồn chính thức: {s}', 'td.open': 'Mở trang chính thức',
     'tier.fresh': 'Mới tham gia', 'tier.good': 'Xuất sắc', 'tier.top': 'Hàng đầu', 'tier.care': 'Cần cải thiện', 'tier.title': 'Cấp bậc và quyền lợi', 'tier.freshHow': 'Cấp khởi đầu sau khi được xác minh. Mỗi lần giới thiệu ba nơi, chúng tôi dành một chỗ cho nơi mới', 'tier.goodHow': 'Trong 12 tháng có 5 đánh giá sao, trung bình từ 4.6, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu và được giới thiệu trước khi điều kiện ngang nhau', 'tier.topHow': '15 đánh giá sao, trung bình từ 4.8, tỷ lệ lỡ hẹn không quá 3%. Có huy hiệu vàng và được giới thiệu đầu tiên', 'tier.careHow': 'Từ 3 đánh giá sao với trung bình dưới 4.0, hoặc lỡ hẹn hai lần. Được giới thiệu sau cùng và ngừng hiển thị nếu không cải thiện', 'tier.fair': 'Cấp bậc chỉ dựa trên đánh giá của khách và không thể mua bằng tiền. Khu vực và tình trạng xác minh được xét trước, sau đó mới đến cấp bậc.', 'tier.whatT': 'Cấp bậc được xác định thế nào?', 'tier.what': 'Dựa trên đánh giá trong 12 tháng gần đây của khách được kết nối tại đây. Xuất sắc cần 5 đánh giá sao và trung bình từ 4.6. Hàng đầu cần 15 đánh giá và từ 4.8. Cả hai phải có tỷ lệ lỡ hẹn không quá 3%. Cấp cao hơn được hiển thị trước khi điều kiện ngang nhau. Cấp bậc không thể mua và không phải là bảo đảm chất lượng.', 'ex.onlyGood': 'Chỉ nơi xuất sắc', 'proof.missed': 'Lỡ hẹn {n} lần', 'proof.all': 'Xem tất cả {n} đánh giá', 'rv.title': 'Bạn thấy thế nào?', 'rv.sub': 'Số sao được tính ngay vào cấp bậc của doanh nghiệp. Hài lòng hay chưa, xin hãy nói thật.', 'rv.outcome': 'Công việc đã được thực hiện chưa?', 'rv.done': 'Rồi, đã xong', 'rv.noshow': 'Họ không đến hoặc đã hủy', 'rv.stars': 'Hãy chọn số sao', 'rv.text': 'Nhận xét ngắn (không bắt buộc)', 'rv.hint': 'Đừng ghi tên, địa chỉ hay thông tin liên hệ. Nhận xét được hiển thị sau khi người vận hành kiểm tra không có thông tin cá nhân.', 'rv.send': 'Gửi đánh giá', 'rv.need': 'Hãy chọn tình trạng công việc và số sao.', 'rv.closed': 'Bạn đã gửi đánh giá hoặc liên kết đã hết hạn.', 'rv.thanksT': 'Cảm ơn bạn', 'rv.thanks': 'Đánh giá của bạn giúp người sau chọn nơi phù hợp.', 'ask.head': 'Bạn thấy doanh nghiệp vừa rồi thế nào?', 'ask.tail': 'Liên kết dùng được một lần trong 14 ngày. Đánh giá tốt hay xấu đều được tính như nhau.',
     'why.id': 'Đã xác minh danh tính người phụ trách', 'ver.id': 'Danh tính người phụ trách', 'ver.idHow': 'Đối chiếu khuôn mặt và giấy tờ qua gọi video, không lưu bản sao', 'visit.head': 'Doanh nghiệp này sẽ liên hệ với bạn', 'visit.code': 'Mã xác nhận khi đến', 'visit.how': 'Khi họ đến hoặc gọi điện, hãy hỏi mã này. Nếu họ không biết, đừng mở cửa và hãy báo cho chúng tôi.', 'visit.pro': 'Khi đến hoặc gọi điện, hãy đọc mã này cho khách.', 'visit.tail': 'Trước khi trả tiền cọc, hãy nhận giá và phạm vi công việc bằng văn bản.',
     'ver.ins': 'Bảo hiểm', 'ver.lang': 'Ngôn ngữ tư vấn', 'ver.langHow': 'Nhân viên gọi điện xác nhận trực tiếp', 'why.lang': 'Đã gọi xác nhận ngôn ngữ', 'why.until': 'đến {d}',
-    'nav.guide': 'Hướng dẫn', 'hub.title': 'Mọi thứ cho cuộc sống ở Úc, tại một nơi', 'hub.sub': 'Chúng tôi mở trước những gì dùng được ngay. Phần còn lại sẽ theo thứ tự mọi người cần.', 'hub.now': 'Dùng được ngay', 'hub.check': 'Đang kiểm tra doanh nghiệp', 'hub.ask': 'Đang lắng nghe', 'faq.title': 'Câu hỏi thường gặp', 'g.title': 'Ba tháng đầu ở Úc', 'g.sub': 'Nếu bạn vừa đến Sydney, hãy làm theo thứ tự này. Xong việc nào đánh dấu việc đó. Dấu tích chỉ lưu trên thiết bị này.', 'g.count': 'Đã xong {d}/{n} việc', 'g.all': 'Tất cả', 'g.week': 'Tuần đầu', 'g.month': 'Tháng đầu', 'g.three': 'Trong ba tháng', 'g.done': 'Đã xong', 'g.official': 'Trang chính thức', 'g.stuck': 'Việc này khó với tôi', 'g.note': 'Thông tin chung cho Sydney (NSW), không phải tư vấn pháp lý, thuế hay di trú. Quy định có thể thay đổi, hãy xem lại trang chính thức. Ngày soạn: 26/12/2026.', 'ex.q': 'Tìm theo tên hoặc công việc', 'ex.lang': 'Ngôn ngữ phục vụ', 'ex.titleAny': 'Chuyên gia phục vụ bằng ngôn ngữ của bạn', 'ex.meanT': '"Có hồ sơ kiểm tra" nghĩa là gì?', 'ex.mean': 'Chúng tôi chỉ hiển thị nơi mà người vận hành đã xác minh danh tính người phụ trách, gọi điện bằng ngôn ngữ phục vụ và kiểm tra ABN. Lĩnh vực cần giấy phép được tra trên sổ đăng ký. Bảo hiểm chỉ hiển thị khi đã xem giấy chứng nhận. Đây là tình trạng vào ngày kiểm tra, không bảo đảm chất lượng hay giá. Hãy nhận giá và phạm vi bằng văn bản trước khi thuê.', 'r.open': 'Báo vấn đề', 'r.why': 'Vấn đề là gì?', 'r.lang': 'Không nói được ngôn ngữ đã ghi', 'r.licence': 'Giấy phép hoặc thông tin không đúng', 'r.price': 'Giá khác với thỏa thuận', 'r.noshow': 'Không liên lạc được hoặc không đến', 'r.other': 'Vấn đề khác', 'r.raw': 'Đó là việc gì?', 'r.send': 'Gửi', 'r.done': 'Cảm ơn bạn. Người vận hành sẽ đọc và kiểm tra lại.',
+    'nav.guide': 'Hướng dẫn', 'hub.title': 'Mọi thứ cho cuộc sống ở Úc, tại một nơi', 'hub.sub': 'Chúng tôi mở trước những gì dùng được ngay. Phần còn lại sẽ theo thứ tự mọi người cần.', 'hub.now': 'Dùng được ngay', 'hub.check': 'Đang kiểm tra doanh nghiệp', 'hub.ask': 'Đang lắng nghe', 'faq.title': 'Câu hỏi thường gặp', 'g.title': 'Ba tháng đầu ở Úc', 'g.sub': 'Nếu bạn vừa đến Úc, hãy làm theo thứ tự này. Xong việc nào đánh dấu việc đó. Dấu tích chỉ lưu trên thiết bị này.', 'g.count': 'Đã xong {d}/{n} việc', 'g.all': 'Tất cả', 'g.week': 'Tuần đầu', 'g.month': 'Tháng đầu', 'g.three': 'Trong ba tháng', 'g.done': 'Đã xong', 'g.official': 'Trang chính thức', 'g.stuck': 'Việc này khó với tôi', 'g.note': 'Thông tin chung cho Úc, không phải tư vấn pháp lý, thuế hay di trú. Quy định có thể thay đổi, hãy xem lại trang chính thức. Ngày soạn: 26/12/2026.', 'ex.q': 'Tìm theo tên hoặc công việc', 'ex.lang': 'Ngôn ngữ phục vụ', 'ex.titleAny': 'Chuyên gia phục vụ bằng ngôn ngữ của bạn', 'ex.meanT': '"Có hồ sơ kiểm tra" nghĩa là gì?', 'ex.mean': 'Chúng tôi chỉ hiển thị nơi mà người vận hành đã xác minh danh tính người phụ trách, gọi điện bằng ngôn ngữ phục vụ và kiểm tra ABN. Lĩnh vực cần giấy phép được tra trên sổ đăng ký. Bảo hiểm chỉ hiển thị khi đã xem giấy chứng nhận. Đây là tình trạng vào ngày kiểm tra, không bảo đảm chất lượng hay giá. Hãy nhận giá và phạm vi bằng văn bản trước khi thuê.', 'r.open': 'Báo vấn đề', 'r.why': 'Vấn đề là gì?', 'r.lang': 'Không nói được ngôn ngữ đã ghi', 'r.licence': 'Giấy phép hoặc thông tin không đúng', 'r.price': 'Giá khác với thỏa thuận', 'r.noshow': 'Không liên lạc được hoặc không đến', 'r.other': 'Vấn đề khác', 'r.raw': 'Đó là việc gì?', 'r.send': 'Gửi', 'r.done': 'Cảm ơn bạn. Người vận hành sẽ đọc và kiểm tra lại.',
     'nav.request': 'Gửi yêu cầu', 'nav.experts': 'Xem chuyên gia', 'nav.join': 'Đăng ký chuyên gia',
     'hero.a': 'Sống ở {country},', 'hero.b': 'giao việc bằng tiếng mẹ đẻ.',
     'hero.sub': 'Chỉ cần viết yêu cầu một lần. Chúng tôi chuyển cho tối đa 3 nơi nói tiếng Việt đã được kiểm tra ABN và tổng hợp báo giá thành một trang cho bạn.',
@@ -1655,7 +1788,7 @@ const I18N = {
     'quick.label': 'Lĩnh vực phổ biến', 'optional': '(không bắt buộc)',
     'f.cat': 'Lĩnh vực', 'f.area': 'Khu vực', 'f.when': 'Thời gian', 'f.budget': 'Ngân sách',
     'f.whenPh': 'Ví dụ: tuần sau, ngày 2/3', 'f.budgetPh': 'Ví dụ: khoảng 400 đô', 'opt.choose': 'Chọn',
-    'area.any': 'Toàn Sydney',
+    'area.any': 'Toàn nước Úc',
     'btn.find': 'Tìm chuyên gia phù hợp', 'btn.refind': 'Tìm lại',
     'btn.details': 'Tự chọn lĩnh vực và khu vực', 'btn.detailsHide': 'Thu gọn phần tự chọn',
     'btn.skip': 'Bỏ qua, tự chọn', 'btn.edit': 'Sửa',
@@ -1665,7 +1798,7 @@ const I18N = {
     'match.title': 'Chuyên gia phù hợp',
     'match.none': 'Chưa có chuyên gia phù hợp. Hãy để lại liên hệ, chúng tôi sẽ báo khi tìm được.',
     'match.pick': 'Gửi yêu cầu cho chuyên gia này',
-    'why.area': 'Đúng khu vực', 'why.anyarea': 'Phục vụ toàn Sydney', 'why.lic': 'Đã xác minh giấy phép', 'why.abn': 'Đã xác minh ABN', 'why.ins': 'Đã xác minh bảo hiểm',
+    'why.area': 'Đúng khu vực', 'why.anyarea': 'Phục vụ toàn nước Úc', 'why.lic': 'Đã xác minh giấy phép', 'why.abn': 'Đã xác minh ABN', 'why.ins': 'Đã xác minh bảo hiểm',
     'seal.on': 'Có hồ sơ kiểm tra', 'seal.off': 'Chưa kiểm tra',
     'sample.tag': 'Mẫu', 'pending.tag': 'Chờ xác minh',
     'pin.label': 'Chuyên gia đã chọn', 'pin.remove': 'Bỏ chọn',
@@ -1704,7 +1837,7 @@ const I18N = {
 
 /* ---------- state ---------- */
 const S = {
-  lang: 'ko', country: 'au', city: 'sydney', states: {}, needs: [], mode: 'need', modeChosen: false, needSent: false, needCat: '', experts: [], requests: [], reviews: [], contacts: {}, reports: [], reportOpen: '', stage: 'all', vets: {}, vetDraft: {}, menuDraft: {}, menuOpen: {}, vetOpen: {}, dbState: 'loading', canWrite: null,
+  lang: 'ko', country: 'au', state: 'nsw', states: {}, needs: [], mode: 'need', modeChosen: false, needSent: false, needCat: '', experts: [], requests: [], reviews: [], contacts: {}, reports: [], reportOpen: '', stage: 'all', vets: {}, vetDraft: {}, menuDraft: {}, menuOpen: {}, vetOpen: {}, dbState: 'loading', canWrite: null,
   analysis: null, analysedText: '', aiOk: null, aiFilled: {}, extraDraft: '',
   matched: false, picked: null, pinned: null, inContact: false, sent: false, joined: false, open: false,
   rqFilter: 'new', exFilter: 'pending',
@@ -1795,7 +1928,7 @@ const stateOf = id => { const v = (S.states[id] || {}).state, c = catOf(id); ret
 const isOpen = id => !!catOf(id) && stateOf(id) === 'open';
 const openCats = () => CATS.filter(c => isOpen(c.id));
 const catLabel = (id, lang = S.lang) => { const c = catOf(id); return c ? (c[lang] || c.ko) : ''; };
-const areaLabel = (id, lang = S.lang) => (id === 'all' ? tIn(lang, 'area.any') : (AREAS.find(a => a.id === id) || {}).label || '');
+const areaLabel = (id, lang = S.lang) => (id === 'all' ? tIn(lang, 'area.any') : (Object.values(AREAS).flat().find(a => a.id === id) || {}).label || '');
 
 const ym = ts => { const d = new Date(ts); return isNaN(d) ? '' : d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
 const flash = {}, drafts = {};
@@ -1878,7 +2011,7 @@ document.addEventListener('pointerdown', () => { pressing = true; }, true);
 
 /* ---------- professionals ---------- */
 /* records made before places existed belong to the first place opened */
-const inPlace = e => !!e && (e.country || 'au') === S.country && (e.city || 'sydney') === S.city;
+const inPlace = e => !!e && (e.country || 'au') === S.country;
 /* a check counts only with the day it was made, and stops counting once the document behind it has run out */
 const isDay = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
@@ -1918,9 +2051,9 @@ function tierOf(e) {
 }
 const isGood = e => ['good', 'top'].includes(tierOf(e).id);
 function brandEgg(fill) {
-  if (fill === 'full') return `<svg viewBox="0 0 24 30" width="18" height="22"><defs><linearGradient id="eg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#2B7637"/></linearGradient></defs><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="url(#eg1)"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#2B7637"/></svg>`;
-  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 0 24 30" width="18" height="22"><defs><linearGradient id="eg1h" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#2B7637"/></linearGradient><clipPath id="${uid}"><rect x="0" y="0" width="12" height="30"/></clipPath></defs><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="#ddd" opacity=".35"/><g clip-path="url(#${uid})"><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="url(#eg1h)"/><circle cx="12" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#2B7637"/></g></svg>`; }
-  return `<svg viewBox="0 0 24 30" width="18" height="22"><path d="M12 2C7 2 3 7.5 3 13c0 6 9 15 9 15s9-9 9-15C21 7.5 17 2 12 2Z" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width=".5"/></svg>`;
+  if (fill === 'full') return `<svg viewBox="0 0 24 32" width="18" height="24"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#D4913D"/><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#2B6B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M4 29 Q8 32 12 29.5 Q16 27 20 30" fill="none" stroke="#2B6B3A" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 0 24 32" width="18" height="24"><defs><clipPath id="${uid}"><rect x="0" y="0" width="12" height="32"/></clipPath></defs><ellipse cx="12" cy="12" rx="8" ry="10" fill="#e0d5c5" opacity=".35"/><g clip-path="url(#${uid})"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#D4913D"/></g><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#2B6B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M4 29 Q8 32 12 29.5 Q16 27 20 30" fill="none" stroke="#2B6B3A" stroke-width="1.8" stroke-linecap="round"/></svg>`; }
+  return `<svg viewBox="0 0 24 32" width="18" height="24"><ellipse cx="12" cy="12" rx="8" ry="10" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width=".5"/><path d="M2 26 Q7 30 12 27 Q17 24 22 28" fill="none" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" opacity=".3"/></svg>`;
 }
 function nestRating(n, big) {
   const full = Math.floor(n), half = n % 1 >= 0.5 ? 1 : 0;
@@ -1932,7 +2065,7 @@ function nestRating(n, big) {
     else eggs += brandEgg('empty');
   }
   const nestW = big ? 130 : 110, nestH = big ? 10 : 8;
-  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-4px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#8B5E3C" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#A0724A" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg>`;
+  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-6px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#2B6B3A" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#2B6B3A" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg>`;
   return `<span class="egg-row" style="display:inline-flex;flex-direction:column;align-items:center"><span style="display:flex;gap:2px">${eggs}</span>${nest}</span>`;
 }
 function stars(n) { return nestRating(n); }
@@ -2348,10 +2481,10 @@ function renderRequestCard() {
 
 function buildPrompt(raw) {
   return [
-    'You organise one service request for a marketplace that connects immigrants in Sydney, Australia with professionals who speak their own language.',
+    'You organise one service request for a marketplace that connects immigrants across Australia with professionals who speak their own language.',
     'Customer language: ' + LANG_NAME[S.lang] + '. Operator language: Korean.',
     'Categories (id = meaning): ' + openCats().map(c => c.id + ' = ' + c.ko + ' / ' + c.zh).join('; '),
-    'Regions (id = meaning): ' + AREAS.map(a => a.id + ' = ' + a.label).join('; '),
+    'Regions (id = meaning): ' + Object.values(AREAS).flat().map(a => a.id + ' = ' + a.label).join('; '),
     'Only organise what the customer wrote. Do not invent details. Do not give legal, migration, tax or financial advice.',
     'Reply with only one JSON object with these keys:',
     '"cat": one category id, or "" if unclear; "area": one region id, or "" if unclear;',
@@ -2365,7 +2498,7 @@ function buildPrompt(raw) {
 function normaliseAnalysis(o) {
   o = o && typeof o === 'object' ? o : {};
   return {
-    cat: isOpen(o.cat) ? o.cat : '', area: AREAS.some(a => a.id === o.area) ? o.area : '',
+    cat: isOpen(o.cat) ? o.cat : '', area: Object.values(AREAS).flat().some(a => a.id === o.area) ? o.area : '',
     when: str(o.when, 80), budget: str(o.budget, 80), summary: str(o.summary, 500), summaryOp: str(o.summaryOp, 500),
     questions: arr(o.questions).slice(0, 3).map(q => q.slice(0, 160)),
   };
@@ -2446,7 +2579,7 @@ async function sendRequest() {
   const btn = $('btn-send'); btn.disabled = true;
   try {
     const record = {
-      lang: S.lang, country: S.country, city: S.city, raw: raw.slice(0, 3000), cat, area: $('req-area').value,
+      lang: S.lang, country: S.country, state: S.state, raw: raw.slice(0, 3000), cat, area: $('req-area').value,
       when: $('req-when').value.trim().slice(0, 80), budget: $('req-budget').value.trim().slice(0, 80),
       summary: a.summary || '', summaryOp: a.summaryOp || '', questions: a.questions || [], extra: extra.slice(0, 1000),
       matches: (S.picked || []).slice(0, 3), name: name.slice(0, 80), contact: contact.slice(0, 120), email: S.auto ? email.slice(0, 120) : '',
@@ -2491,7 +2624,7 @@ async function sendJoin(ev) {
   const btn = $('btn-join'); btn.disabled = true;
   try {
     const record = {
-      name: name.slice(0, 80), country: S.country, city: S.city, cats: [cat], areas: [area], langs, abn, licence: $('j-lic').value.trim().slice(0, 60),
+      name: name.slice(0, 80), country: S.country, state: S.state, cats: [cat], areas: [area], langs, abn, licence: $('j-lic').value.trim().slice(0, 60),
       insured: $('j-ins').checked, intro: $('j-intro').value.trim().slice(0, 400),
       status: 'pending', checks: { abn: false, licence: false, insurance: false }, createdAt: Date.now(),
     };
@@ -2627,7 +2760,7 @@ function drawStars() {
     const wrap = document.createElement('label'); wrap.style.cssText = 'position:relative;display:inline-block;width:44px;height:52px;cursor:pointer';
     const half = document.createElement('input'); half.type = 'radio'; half.name = 'rv-rating'; half.value = String(i - 0.5); half.setAttribute('aria-label', (i-0.5)+' / 5'); half.style.cssText = 'position:absolute;left:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
     const full = document.createElement('input'); full.type = 'radio'; full.name = 'rv-rating'; full.value = String(i); full.setAttribute('aria-label', i+' / 5'); full.style.cssText = 'position:absolute;right:0;top:0;width:50%;height:100%;opacity:0;cursor:pointer;z-index:2';
-    const svg = document.createElement('span'); svg.innerHTML = eggSvg('empty', 36, 46); svg.style.cssText = 'display:block;pointer-events:none';
+    const svg = document.createElement('span'); svg.innerHTML = brandEgg('empty'); svg.style.cssText = 'display:block;pointer-events:none';
     wrap.append(half, full, svg); row.append(wrap);
   }
   row.addEventListener('change', () => {
@@ -2637,7 +2770,7 @@ function drawStars() {
       let type = 'empty';
       if (val >= pos) type = 'full';
       else if (val >= pos - 0.5) type = 'half';
-      lb.querySelector('span').innerHTML = eggSvg(type, 36, 46);
+      lb.querySelector('span').innerHTML = brandEgg(type);
     });
   });
 }
@@ -2869,7 +3002,7 @@ function requestItem(r) {
     korean ? h('p', { text: korean }) : null,
     h('p', { class: 'raw', text: str(r.raw, 3000) }),
     h('div', { class: 'kv' },
-      kv('지역', areaLabel(r.area, 'ko') || '시드니 전 지역'), kv('시기', str(r.when)), kv('예산', str(r.budget)),
+      kv('지역', areaLabel(r.area, 'ko') || t('area.any')), kv('시기', str(r.when)), kv('예산', str(r.budget)),
       kv('추가 정보', str(r.extra, 1000)),
       kv('고객', [str(r.name, 80), str(r.contact, 120)].filter(Boolean).join(' · ')),
       kv('전달할 전문가', names.length ? names.join(', ') : '없음. 직접 찾아야 합니다')),
@@ -3005,13 +3138,92 @@ function menuForm(e) {
   box.open = !!S.menuOpen[e.id]; box.addEventListener('toggle', () => { S.menuOpen[e.id] = box.open; });
   return box;
 }
+/* ── gamification: XP, streak, leaderboard, badges ── */
+const TIER_XP = { fresh: { min: 0, max: 100 }, good: { min: 100, max: 300 }, top: { min: 300, max: 500 } };
+function calcXP(e) {
+  const x = tierOf(e), reviews = x.rated, avg = x.avg;
+  let xp = reviews * 15 + Math.round(avg * 8) + (x.done - x.missed) * 3;
+  return Math.min(xp, 500);
+}
+function xpBar(e) {
+  const xp = calcXP(e), x = tierOf(e);
+  const tier = TIER_XP[x.id] || TIER_XP.fresh;
+  const pct = Math.min(100, Math.round(((xp - tier.min) / (tier.max - tier.min)) * 100));
+  const next = x.id === 'top' ? '' : t('gm.xpNext').replace('{n}', tier.max - xp);
+  const bar = h('div', { class: 'xp-bar' });
+  bar.innerHTML = `<div class="fill" style="width:${pct}%"></div><div class="label">${xp} XP${next ? ' · ' + next : ''}</div>`;
+  return bar;
+}
+function streakBadge(e) {
+  const since = Date.now() - 365 * 864e5;
+  const recent = (S.reviews || []).filter(v => v.expertId === e.id && v.at >= since && !v.noshow && v.rating >= 4).sort((a, b) => b.at - a.at);
+  let streak = 0;
+  for (const v of recent) { if (v.rating >= 4) streak++; else break; }
+  if (streak < 3) return null;
+  const el = h('span', { class: 'streak-badge', text: t('gm.streakN').replace('{n}', streak) });
+  return el;
+}
+function leaderboard(cat) {
+  const experts = (S.experts || []).filter(e => e.status === 'verified' && (!cat || arr(e.cats).includes(cat)));
+  const ranked = experts.map(e => ({ e, xp: calcXP(e), tier: tierOf(e) }))
+    .sort((a, b) => b.xp - a.xp).slice(0, 5);
+  if (!ranked.length) return null;
+  const wrap = h('div', { class: 'leaderboard' });
+  const head = h('div', { class: 'lb-head' });
+  head.innerHTML = `<div style="font-size:18px">${t('gm.leaderT')}</div><div style="font-size:13px;opacity:.8;margin-top:4px">${t('gm.leaderSub')}</div>`;
+  const tbl = document.createElement('table');
+  ranked.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.className = i < 3 ? 'rank-' + (i + 1) : '';
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+    tr.innerHTML = `<td style="width:40px;text-align:center;font-size:18px">${medal}</td><td><b>${str(r.e.name, 40)}</b> <span style="font-size:12px;color:var(--muted)">${TIER_KO[r.tier.id] || ''}</span></td><td style="text-align:right;font-weight:600">${r.xp} XP</td>`;
+    const sk = streakBadge(r.e);
+    if (sk) { const td = tr.lastElementChild; td.appendChild(document.createTextNode(' ')); td.appendChild(sk); }
+    tbl.appendChild(tr);
+  });
+  wrap.append(head, tbl);
+  return wrap;
+}
+function customerBadges(reviews) {
+  const count = reviews.length, refs = 0;
+  const badges = [
+    { id: 'first', icon: '🥚', earned: count >= 1 },
+    { id: 'five', icon: '🐣', earned: count >= 5 },
+    { id: 'ten', icon: '🐥', earned: count >= 10 },
+    { id: 'streak3', icon: '🔥', earned: false },
+    { id: 'streak5', icon: '🔥🔥', earned: false },
+    { id: 'guard', icon: '🛡️', earned: reviews.some(v => v.rating <= 3) },
+    { id: 'refer', icon: '📢', earned: refs >= 3 },
+  ];
+  let streak = 0;
+  for (const v of reviews.sort((a, b) => b.at - a.at)) { if (v.rating >= 4) streak++; else break; }
+  badges.find(b => b.id === 'streak3').earned = streak >= 3;
+  badges.find(b => b.id === 'streak5').earned = streak >= 5;
+  const grid = h('div', { class: 'badge-grid' });
+  badges.forEach(b => {
+    const card = h('div', { class: 'badge-card' + (b.earned ? '' : ' locked') });
+    card.innerHTML = `<span class="icon">${b.icon}</span><span class="name">${t('gm.b.' + b.id)}</span><span class="desc">${t('gm.b.' + b.id + 'D')}</span>`;
+    if (b.earned) card.classList.add('hatch-anim');
+    grid.appendChild(card);
+  });
+  return grid;
+}
+function showLevelUp(tierName) {
+  const el = document.createElement('div');
+  el.className = 'level-up';
+  el.innerHTML = `<div style="font-size:40px;margin-bottom:8px">${tierName === '🐣 병아리' ? '🐣' : '🐥'}</div><div>등급 상승!</div><div style="font-size:16px;margin-top:4px">${tierName}</div>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
 const TIER_KO = { top: '🐥 참새', good: '🐣 병아리', none: '일반', fresh: '🥚 알', care: '💔 깨진 알' };
 function tierLine(e) {
   const x = tierOf(e), goal = x.id === 'top' ? null : x.id === 'good' ? ['🐥 참새', TIER.top] : ['🐣 병아리', TIER.good];
+  const sk = streakBadge(e);
   return h('div', null,
-    h('div', { class: 'kv' }, h('span', null, h('b', { text: '등급' }), h('span', { class: 'tag' + (x.id === 'care' ? ' tag-warn' : ''), text: TIER_KO[x.id] })),
+    h('div', { class: 'kv' }, h('span', null, h('b', { text: '등급' }), h('span', { class: 'tag' + (x.id === 'care' ? ' tag-warn' : ''), text: TIER_KO[x.id] }), sk),
       kv('최근 12개월', '완료 ' + x.done + '건 · ' + (x.rated ? '평점 ' + x.avg.toFixed(1) + ' (' + x.rated + '개)' : '평점 없음') + ' · 약속 어김 ' + x.missed + '건'),
       kv('다음 등급', goal ? goal[0] + ': 알점 후기 ' + goal[1].jobs + '개, 평점 ' + goal[1].avg + ' 이상, 약속 어김 3% 이하' : '')),
+    xpBar(e),
     x.id === 'care' ? h('p', { class: 'hint', text: '연결 순서가 맨 뒤로 갑니다. 업체에 이유를 알리고 고칠 기회를 준 뒤, 나아지지 않으면 공개를 멈추세요.' }) : null);
 }
 function expertItem(e) {
@@ -3166,19 +3378,35 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   $('lang-select').value = S.lang;
-  $('place-now').textContent = inLang(COUNTRIES[S.country].name, S.lang) + ' ' + inLang(COUNTRIES[S.country].cities[S.city], S.lang);
+  $('place-now').textContent = inLang(COUNTRIES[S.country].name, S.lang) + ' ' + t('area.any');
   $('place-next').textContent = Object.values(COUNTRIES).filter(c => !c.live).map(c => inLang(c.name, S.lang)).join(' · ');
   $('note-preview').hidden = !t('preview');
-  const cats = CATS.map(c => [c.id, c[S.lang] || c.ko]), areas = AREAS.map(a => [a.id, a.label]);
+  const cats = CATS.map(c => [c.id, c[S.lang] || c.ko]), allAreas = Object.values(AREAS).flat(), areas = allAreas.map(a => [a.id, a.label]);
   const pros = CATS.filter(c => !c.never).map(c => [c.id, c[S.lang] || c.ko]);
-  fillSelect($('n-cat'), cats, t('opt.choose')); fillSelect($('n-area'), areas, t('area.any'));
+  fillSelect($('n-cat'), cats, t('opt.choose'));
+  fillSelect($('n-state'), STATES_AU.map(st => [st.id, st.label + ' — ' + st.capital]), t('area.any'));
+  const fillAreaForState = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('n-area'), list, t('area.any')); };
+  fillAreaForState($('n-state').value);
+  $('n-state').addEventListener('change', () => fillAreaForState($('n-state').value));
   fillSelect($('n-from'), FROMS.map(o => [o, t('n.f.' + o)]), t('opt.choose'));
   fillSelect($('n-outcome'), OUTCOMES.map(o => [o, t('n.o.' + o)]), t('opt.choose'));
   PAINS.forEach(p => { $('n-pt-' + p).textContent = t('n.p.' + p); });
-  fillSelect($('req-cat'), openCats().map(c => [c.id, c[S.lang] || c.ko]), t('opt.choose')); fillSelect($('req-area'), areas, t('area.any'));
-  fillSelect($('ex-cat'), pros, t('ex.allCats')); fillSelect($('ex-area'), areas, t('ex.allAreas'));
-  fillSelect($('j-cat'), pros, t('opt.choose')); fillSelect($('j-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
-  fillSelect($('ref-cat'), pros, t('opt.choose')); fillSelect($('ref-area'), [['all', t('area.any')], ...areas], t('opt.choose'));
+  fillSelect($('req-cat'), openCats().map(c => [c.id, c[S.lang] || c.ko]), t('opt.choose'));
+  fillSelect($('req-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  const fillReqArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('req-area'), list, t('area.any')); };
+  fillReqArea($('req-state').value); $('req-state').addEventListener('change', () => fillReqArea($('req-state').value));
+  fillSelect($('ex-cat'), pros, t('ex.allCats'));
+  fillSelect($('ex-state'), STATES_AU.map(st => [st.id, st.label]), t('ex.allAreas'));
+  const fillExArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('ex-area'), list, t('ex.allAreas')); };
+  fillExArea($('ex-state').value); $('ex-state').addEventListener('change', () => { fillExArea($('ex-state').value); renderExperts(); });
+  fillSelect($('j-cat'), pros, t('opt.choose'));
+  fillSelect($('j-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  const fillJArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('j-area'), [['all', t('area.any')], ...list], t('opt.choose')); };
+  fillJArea($('j-state').value); $('j-state').addEventListener('change', () => fillJArea($('j-state').value));
+  fillSelect($('ref-cat'), pros, t('opt.choose'));
+  fillSelect($('ref-state'), STATES_AU.map(st => [st.id, st.label]), t('area.any'));
+  const fillRefArea = (stId) => { const list = stId ? (AREAS[stId] || []).map(a => [a.id, a.label]) : areas; fillSelect($('ref-area'), [['all', t('area.any')], ...list], t('opt.choose')); };
+  fillRefArea($('ref-state').value); $('ref-state').addEventListener('change', () => fillRefArea($('ref-state').value));
   $('ex-cat').setAttribute('aria-label', t('f.cat')); $('ex-area').setAttribute('aria-label', t('f.area'));
   $('lang-stack').replaceChildren(...LIVE_LANGS.filter(l => l !== S.lang).map(l => {
     const b = h('button', { type: 'button', lang: l }, h('small', { text: LANG_NAME[l] }), h('span', { text: tIn(l, S.mode === 'request' ? 'hero.b' : 'n.heroB') }));
