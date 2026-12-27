@@ -2187,23 +2187,54 @@ const Egg = (() => {
   return { calc, card, demo, names: NAMES };
 })();
 
-function brandEgg(fill) {
-  if (fill === 'full') return `<svg viewBox="0 6 120 116" width="18" height="24"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#E7A550"/><g fill="none" stroke="#2B7637" stroke-width="8" stroke-linecap="round"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`;
-  if (fill === 'half') { const uid='eh'+(Math.random()*1e6|0); return `<svg viewBox="0 6 120 116" width="18" height="24"><defs><clipPath id="${uid}"><rect x="0" y="0" width="60" height="130"/></clipPath></defs><ellipse cx="60" cy="52" rx="34" ry="39" fill="#e0d5c5" opacity=".35"/><g clip-path="url(#${uid})"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#E7A550"/></g><g fill="none" stroke="#2B7637" stroke-width="8" stroke-linecap="round"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`; }
-  return `<svg viewBox="0 6 120 116" width="18" height="24"><ellipse cx="60" cy="52" rx="34" ry="39" fill="#ddd" opacity=".25" stroke="#ccc" stroke-width="1"/><g fill="none" stroke="#ccc" stroke-width="6" stroke-linecap="round" opacity=".3"><path d="M7 75 Q60 110 113 75"/><path d="M17 96 Q60 124 103 96"/></g></svg>`;
-}
 function nestRating(n, big) {
   const full = Math.floor(n), half = n % 1 >= 0.5 ? 1 : 0;
-  const sz = big ? 'width="22" height="27"' : '';
+  const w = big ? 64 : 48, ht = big ? 44 : 34;
+  const cx = w/2, cy = ht*0.52;
+  const eggRx = big ? 5.2 : 4, eggRy = eggRx*1.22;
+  const eggPos = [{x:cx,y:cy-eggRy*.9},{x:cx-eggRx*2.2,y:cy},{x:cx+eggRx*2.2,y:cy},{x:cx-eggRx*1.1,y:cy+eggRy*.7},{x:cx+eggRx*1.1,y:cy+eggRy*.7}];
+  const rX = w*0.42, rY = ht*0.36;
+  const tw = big ? 2.2 : 1.6;
+  const twigs = [];
+  for (let i = 0; i < 7; i++) {
+    const a = i * Math.PI * 2 / 7 + 0.3;
+    const x1 = cx + rX * Math.cos(a) * (0.9 + Math.sin(i*2.7)*0.15);
+    const y1 = cy + rY * Math.sin(a) * (0.9 + Math.cos(i*1.8)*0.12);
+    const a2 = a + 0.9 + Math.sin(i*3.1)*0.3;
+    const x2 = cx + rX * Math.cos(a2) * (1.05 + Math.sin(i*1.5)*0.1);
+    const y2 = cy + rY * Math.sin(a2) * (1.05 + Math.cos(i*2.3)*0.08);
+    const mx = (x1+x2)/2 + Math.sin(i*4.1)*rX*0.15;
+    const my = (y1+y2)/2 + Math.cos(i*3.7)*rY*0.12;
+    twigs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#8B6914" stroke-width="${tw}" stroke-linecap="round" opacity="${0.5+Math.sin(i*2)*0.15}"/>`);
+  }
+  for (let i = 0; i < 5; i++) {
+    const a = i * Math.PI * 2 / 5 + 0.1;
+    const x1 = cx + rX*0.75 * Math.cos(a);
+    const y1 = cy + rY*0.75 * Math.sin(a);
+    const a2 = a + 1.2;
+    const x2 = cx + rX*0.8 * Math.cos(a2);
+    const y2 = cy + rY*0.8 * Math.sin(a2);
+    twigs.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#A07D2E" stroke-width="${tw*0.7}" stroke-linecap="round" opacity=".35"/>`);
+  }
   let eggs = '';
   for (let i = 0; i < 5; i++) {
-    if (i < full) eggs += brandEgg('full');
-    else if (i === full && half) eggs += brandEgg('half');
-    else eggs += brandEgg('empty');
+    const p = eggPos[i];
+    if (i < full) {
+      eggs += `<ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#E7A550"/><ellipse cx="${p.x-eggRx*.2}" cy="${p.y-eggRy*.25}" rx="${eggRx*.35}" ry="${eggRy*.3}" fill="#f0c878" opacity=".4"/>`;
+    } else if (i === full && half) {
+      const uid='nh'+(Math.random()*1e6|0);
+      eggs += `<defs><clipPath id="${uid}"><rect x="${p.x-eggRx}" y="${p.y-eggRy}" width="${eggRx}" height="${eggRy*2}"/></clipPath></defs><ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#e0d5c5" opacity=".3"/><ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#E7A550" clip-path="url(#${uid})"/>`;
+    } else {
+      eggs += `<ellipse cx="${p.x}" cy="${p.y}" rx="${eggRx}" ry="${eggRy}" fill="#d5cfc4" opacity=".25" stroke="#c0b8a8" stroke-width=".5"/>`;
+    }
   }
-  const nestW = big ? 130 : 110, nestH = big ? 10 : 8;
-  const nest = `<svg viewBox="0 0 ${nestW} ${nestH}" width="${nestW}" height="${nestH}" style="display:block;margin:-6px auto 0"><path d="M4 2 Q${nestW/4} ${nestH+2} ${nestW/2} ${nestH-1} Q${nestW*3/4} ${nestH+2} ${nestW-4} 2" fill="none" stroke="#2B7637" stroke-width="2.5" stroke-linecap="round"/><path d="M8 1 Q${nestW/4} ${nestH} ${nestW/2} ${nestH-2} Q${nestW*3/4} ${nestH} ${nestW-8} 1" fill="none" stroke="#2B7637" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg>`;
-  return `<span class="egg-row" style="display:inline-flex;flex-direction:column;align-items:center"><span style="display:flex;gap:2px">${eggs}</span>${nest}</span>`;
+  const nestFill = `<ellipse cx="${cx}" cy="${cy}" rx="${rX*.7}" ry="${rY*.7}" fill="#f0e8d4" opacity=".12"/>`;
+  return `<span class="egg-row" style="display:inline-block"><svg viewBox="0 0 ${w} ${ht}" width="${w}" height="${ht}">${nestFill}${twigs.join('')}${eggs}</svg></span>`;
+}
+function brandEgg(fill) {
+  if (fill === 'full') return nestRating(1);
+  if (fill === 'half') return nestRating(0.5);
+  return nestRating(0);
 }
 function stars(n) { return nestRating(n); }
 function tierTag(e) {
