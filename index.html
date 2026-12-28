@@ -458,7 +458,7 @@ h1,h2,.brand-ko,.today-date,.fig b{font-family:var(--font-display);font-weight:7
 .sash{display:block;height:9px;background:linear-gradient(var(--red) 0 3px,var(--gold) 3px 6px,var(--blue) 6px 9px)}
 
 /* header and phone tabs */
-claude-header{position:sticky;top:0;z-index:40;padding:0 var(--edge);background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+claude-header{position:sticky;top:0;z-index:40;padding:0 max(var(--gutter),calc((100% - 1200px)/2));background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
 .bar{flex-wrap:nowrap;min-height:68px;gap:var(--s5)}
 .brand{gap:10px;align-items:center;color:var(--ink)}
 .brand svg{width:40px;height:40px;flex:none}
@@ -517,7 +517,7 @@ claude-header{position:sticky;top:0;z-index:40;padding:0 var(--edge);background:
 .hero h1{font-size:clamp(2.6rem,4.7vw,4rem);line-height:1.22}
 .hero .sub{margin-top:16px;max-width:25em;font-size:20px;line-height:1.6;color:var(--on-sky-2)}
 .hero .actions{margin-top:24px;align-items:center}
-.hero .link{color:inherit;font-weight:600;padding:0 10px}
+.hero .link{display:inline-flex;align-items:center;color:inherit;font-weight:600;padding:0 10px}
 @media (max-width:880px){
   .hero-in{min-height:0;padding:28px 0 0}
   .hero-say{padding:0 var(--gutter)}
@@ -525,6 +525,7 @@ claude-header{position:sticky;top:0;z-index:40;padding:0 var(--edge);background:
   .hero h1{font-size:clamp(1.45rem,7.3vw,3rem);line-height:1.32}
   .hero .sub{margin-top:12px;max-width:34em;font-size:18px}
   .hero .actions{margin-top:18px}
+  .hero .link{padding:0}
   .scene{position:relative;display:block;inset:auto;height:clamp(250px,66vw,460px);margin-top:-26px}
 }
 
